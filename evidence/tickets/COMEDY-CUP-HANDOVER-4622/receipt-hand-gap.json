@@ -1,0 +1,3594 @@
+{
+  "manifest": ".scratch/3176/offer/performance-B-offer.json",
+  "fps": 24,
+  "frames": 278,
+  "ownership": {
+    "giverOnly": {
+      "first": 27,
+      "last": 118,
+      "count": 92
+    },
+    "receiverOnly": {
+      "first": 119,
+      "last": 277,
+      "count": 159
+    },
+    "both": 0,
+    "transferFrame": 119,
+    "transferT": 4.958,
+    "changesHands": true
+  },
+  "handGap": {
+    "widest": {
+      "frame": 49,
+      "t": 2.042,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        823.187194,
+        372.876123
+      ],
+      "receiverReach": [
+        998.829204,
+        459.310642
+      ],
+      "gapPx": 195.76
+    },
+    "atTransfer": 37.47,
+    "atF107": 35.74
+  },
+  "rows": [
+    {
+      "frame": 0,
+      "t": 0.0,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 1,
+      "t": 0.042,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 2,
+      "t": 0.083,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 3,
+      "t": 0.125,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 4,
+      "t": 0.167,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 5,
+      "t": 0.208,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 6,
+      "t": 0.25,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 7,
+      "t": 0.292,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 8,
+      "t": 0.333,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 9,
+      "t": 0.375,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 10,
+      "t": 0.417,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 11,
+      "t": 0.458,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 12,
+      "t": 0.5,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": null,
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 13,
+      "t": 0.542,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        825.189411,
+        461.757217
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 14,
+      "t": 0.583,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        825.715367,
+        461.425632
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 15,
+      "t": 0.625,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        827.864411,
+        460.097669
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 16,
+      "t": 0.667,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        832.284613,
+        457.437258
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 17,
+      "t": 0.708,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        839.06641,
+        453.497989
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 18,
+      "t": 0.75,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        847.74184,
+        448.722711
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 19,
+      "t": 0.792,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        857.321664,
+        441.908955
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 20,
+      "t": 0.833,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        866.981006,
+        433.510318
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 21,
+      "t": 0.875,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        876.640349,
+        425.11168
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 22,
+      "t": 0.917,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        886.299691,
+        416.713043
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 23,
+      "t": 0.958,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        895.959034,
+        408.314406
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 24,
+      "t": 1.0,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        905.652357,
+        399.886223
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 25,
+      "t": 1.042,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        916.235286,
+        390.684543
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 26,
+      "t": 1.083,
+      "giverHolds": null,
+      "receiverHolds": null,
+      "giverReach": [
+        929.030191,
+        379.559586
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 27,
+      "t": 1.125,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        929.330487,
+        370.214986
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 28,
+      "t": 1.167,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        922.440444,
+        365.747332
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 29,
+      "t": 1.208,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        912.320925,
+        363.979669
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 30,
+      "t": 1.25,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        899.951911,
+        364.039017
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 31,
+      "t": 1.292,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        886.212502,
+        365.258786
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 32,
+      "t": 1.333,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        871.917044,
+        367.149256
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 33,
+      "t": 1.375,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        859.927877,
+        369.029392
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 34,
+      "t": 1.417,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        847.321985,
+        371.156125
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 35,
+      "t": 1.458,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        839.103515,
+        372.552469
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 36,
+      "t": 1.5,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        832.647299,
+        373.587669
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 37,
+      "t": 1.542,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        828.388408,
+        374.134816
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 38,
+      "t": 1.583,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        826.707326,
+        373.996619
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 39,
+      "t": 1.625,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        826.289756,
+        373.561258
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 40,
+      "t": 1.667,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        825.90804,
+        373.297549
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 41,
+      "t": 1.708,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        825.639572,
+        373.159626
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 42,
+      "t": 1.75,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        825.414423,
+        373.066601
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 43,
+      "t": 1.792,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        825.196374,
+        372.993006
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 44,
+      "t": 1.833,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        824.97285,
+        372.932332
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 45,
+      "t": 1.875,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        824.745124,
+        372.884368
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 46,
+      "t": 1.917,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        824.514494,
+        372.848902
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 47,
+      "t": 1.958,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        824.204745,
+        372.820577
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 48,
+      "t": 2.0,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        823.787663,
+        372.815772
+      ],
+      "receiverReach": null,
+      "gapPx": null
+    },
+    {
+      "frame": 49,
+      "t": 2.042,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        823.187194,
+        372.876123
+      ],
+      "receiverReach": [
+        998.829204,
+        459.310642
+      ],
+      "gapPx": 195.76
+    },
+    {
+      "frame": 50,
+      "t": 2.083,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        822.629107,
+        373.011238
+      ],
+      "receiverReach": [
+        997.490204,
+        458.18809
+      ],
+      "gapPx": 194.5
+    },
+    {
+      "frame": 51,
+      "t": 2.125,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        822.135959,
+        373.212538
+      ],
+      "receiverReach": [
+        994.14642,
+        455.384397
+      ],
+      "gapPx": 190.63
+    },
+    {
+      "frame": 52,
+      "t": 2.167,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.727682,
+        373.469715
+      ],
+      "receiverReach": [
+        988.489542,
+        451.865022
+      ],
+      "gapPx": 184.27
+    },
+    {
+      "frame": 53,
+      "t": 2.208,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.420778,
+        373.770858
+      ],
+      "receiverReach": [
+        980.757567,
+        447.589897
+      ],
+      "gapPx": 175.61
+    },
+    {
+      "frame": 54,
+      "t": 2.25,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.227651,
+        374.092785
+      ],
+      "receiverReach": [
+        971.71849,
+        442.987993
+      ],
+      "gapPx": 165.51
+    },
+    {
+      "frame": 55,
+      "t": 2.292,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.156109,
+        374.444253
+      ],
+      "receiverReach": [
+        962.452932,
+        437.954436
+      ],
+      "gapPx": 154.91
+    },
+    {
+      "frame": 56,
+      "t": 2.333,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.209042,
+        374.796795
+      ],
+      "receiverReach": [
+        953.203266,
+        429.77115
+      ],
+      "gapPx": 142.98
+    },
+    {
+      "frame": 57,
+      "t": 2.375,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.384311,
+        375.136163
+      ],
+      "receiverReach": [
+        943.94024,
+        421.602992
+      ],
+      "gapPx": 131.07
+    },
+    {
+      "frame": 58,
+      "t": 2.417,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.674831,
+        375.448638
+      ],
+      "receiverReach": [
+        934.660848,
+        413.453432
+      ],
+      "gapPx": 119.21
+    },
+    {
+      "frame": 59,
+      "t": 2.458,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        822.068861,
+        375.721592
+      ],
+      "receiverReach": [
+        925.361662,
+        405.326469
+      ],
+      "gapPx": 107.45
+    },
+    {
+      "frame": 60,
+      "t": 2.5,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        822.550474,
+        375.943993
+      ],
+      "receiverReach": [
+        915.898833,
+        397.105886
+      ],
+      "gapPx": 95.72
+    },
+    {
+      "frame": 61,
+      "t": 2.542,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        823.085804,
+        376.103562
+      ],
+      "receiverReach": [
+        905.28848,
+        386.707316
+      ],
+      "gapPx": 82.88
+    },
+    {
+      "frame": 62,
+      "t": 2.583,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        823.559035,
+        376.187827
+      ],
+      "receiverReach": [
+        893.463426,
+        372.534619
+      ],
+      "gapPx": 70.0
+    },
+    {
+      "frame": 63,
+      "t": 2.625,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        823.833737,
+        376.215778
+      ],
+      "receiverReach": [
+        889.155176,
+        368.56495
+      ],
+      "gapPx": 65.77
+    },
+    {
+      "frame": 64,
+      "t": 2.667,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        824.45267,
+        376.226465
+      ],
+      "receiverReach": [
+        891.596384,
+        366.340999
+      ],
+      "gapPx": 67.87
+    },
+    {
+      "frame": 65,
+      "t": 2.708,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        825.062836,
+        376.166191
+      ],
+      "receiverReach": [
+        894.131063,
+        363.831643
+      ],
+      "gapPx": 70.16
+    },
+    {
+      "frame": 66,
+      "t": 2.75,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        825.570123,
+        376.057089
+      ],
+      "receiverReach": [
+        895.002569,
+        363.013466
+      ],
+      "gapPx": 70.65
+    },
+    {
+      "frame": 67,
+      "t": 2.792,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        826.098417,
+        375.872513
+      ],
+      "receiverReach": [
+        895.037328,
+        363.077296
+      ],
+      "gapPx": 70.12
+    },
+    {
+      "frame": 68,
+      "t": 2.833,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        826.551424,
+        375.631283
+      ],
+      "receiverReach": [
+        895.039221,
+        363.08077
+      ],
+      "gapPx": 69.63
+    },
+    {
+      "frame": 69,
+      "t": 2.875,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        826.910835,
+        375.34315
+      ],
+      "receiverReach": [
+        895.007909,
+        363.023276
+      ],
+      "gapPx": 69.2
+    },
+    {
+      "frame": 70,
+      "t": 2.917,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        827.162123,
+        375.019758
+      ],
+      "receiverReach": [
+        894.94454,
+        362.906744
+      ],
+      "gapPx": 68.86
+    },
+    {
+      "frame": 71,
+      "t": 2.958,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        827.295131,
+        374.67418
+      ],
+      "receiverReach": [
+        894.851722,
+        362.735634
+      ],
+      "gapPx": 68.6
+    },
+    {
+      "frame": 72,
+      "t": 3.0,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        827.304483,
+        374.320383
+      ],
+      "receiverReach": [
+        894.733418,
+        362.5168
+      ],
+      "gapPx": 68.45
+    },
+    {
+      "frame": 73,
+      "t": 3.042,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        827.189802,
+        373.972667
+      ],
+      "receiverReach": [
+        894.594744,
+        362.259228
+      ],
+      "gapPx": 68.42
+    },
+    {
+      "frame": 74,
+      "t": 3.083,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        826.955721,
+        373.645086
+      ],
+      "receiverReach": [
+        894.441713,
+        361.973646
+      ],
+      "gapPx": 68.49
+    },
+    {
+      "frame": 75,
+      "t": 3.125,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        826.611704,
+        373.350881
+      ],
+      "receiverReach": [
+        894.28092,
+        361.672044
+      ],
+      "gapPx": 68.67
+    },
+    {
+      "frame": 76,
+      "t": 3.167,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        826.171653,
+        373.101943
+      ],
+      "receiverReach": [
+        894.119209,
+        361.367112
+      ],
+      "gapPx": 68.95
+    },
+    {
+      "frame": 77,
+      "t": 3.208,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        825.653356,
+        372.908334
+      ],
+      "receiverReach": [
+        893.963336,
+        361.071645
+      ],
+      "gapPx": 69.33
+    },
+    {
+      "frame": 78,
+      "t": 3.25,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        825.077762,
+        372.777879
+      ],
+      "receiverReach": [
+        893.819663,
+        360.797947
+      ],
+      "gapPx": 69.78
+    },
+    {
+      "frame": 79,
+      "t": 3.292,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        824.468135,
+        372.715851
+      ],
+      "receiverReach": [
+        893.693895,
+        360.557276
+      ],
+      "gapPx": 70.29
+    },
+    {
+      "frame": 80,
+      "t": 3.333,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        823.849116,
+        372.724757
+      ],
+      "receiverReach": [
+        893.590864,
+        360.359356
+      ],
+      "gapPx": 70.83
+    },
+    {
+      "frame": 81,
+      "t": 3.375,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        823.245724,
+        372.804238
+      ],
+      "receiverReach": [
+        893.514381,
+        360.211987
+      ],
+      "gapPx": 71.39
+    },
+    {
+      "frame": 82,
+      "t": 3.417,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        822.682348,
+        372.95108
+      ],
+      "receiverReach": [
+        893.467138,
+        360.120768
+      ],
+      "gapPx": 71.94
+    },
+    {
+      "frame": 83,
+      "t": 3.458,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        822.181759,
+        373.159348
+      ],
+      "receiverReach": [
+        893.450666,
+        360.088928
+      ],
+      "gapPx": 72.46
+    },
+    {
+      "frame": 84,
+      "t": 3.5,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.889684,
+        373.330504
+      ],
+      "receiverReach": [
+        893.032484,
+        360.589555
+      ],
+      "gapPx": 72.27
+    },
+    {
+      "frame": 85,
+      "t": 3.542,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.537929,
+        373.621706
+      ],
+      "receiverReach": [
+        890.693917,
+        363.317682
+      ],
+      "gapPx": 69.92
+    },
+    {
+      "frame": 86,
+      "t": 3.583,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.295217,
+        373.947229
+      ],
+      "receiverReach": [
+        888.483258,
+        365.884961
+      ],
+      "gapPx": 67.67
+    },
+    {
+      "frame": 87,
+      "t": 3.625,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.171358,
+        374.293916
+      ],
+      "receiverReach": [
+        886.409874,
+        368.28842
+      ],
+      "gapPx": 65.51
+    },
+    {
+      "frame": 88,
+      "t": 3.667,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.171358,
+        374.647753
+      ],
+      "receiverReach": [
+        885.325129,
+        369.70925
+      ],
+      "gapPx": 64.34
+    },
+    {
+      "frame": 89,
+      "t": 3.708,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.295217,
+        374.99444
+      ],
+      "receiverReach": [
+        885.430441,
+        369.998592
+      ],
+      "gapPx": 64.33
+    },
+    {
+      "frame": 90,
+      "t": 3.75,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.537929,
+        375.319963
+      ],
+      "receiverReach": [
+        885.542412,
+        370.304305
+      ],
+      "gapPx": 64.2
+    },
+    {
+      "frame": 91,
+      "t": 3.792,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        821.889684,
+        375.611166
+      ],
+      "receiverReach": [
+        885.656792,
+        370.614586
+      ],
+      "gapPx": 63.96
+    },
+    {
+      "frame": 92,
+      "t": 3.833,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        822.336263,
+        375.856278
+      ],
+      "receiverReach": [
+        885.769147,
+        370.917427
+      ],
+      "gapPx": 63.62
+    },
+    {
+      "frame": 93,
+      "t": 3.875,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        822.859618,
+        376.045392
+      ],
+      "receiverReach": [
+        885.875003,
+        371.201014
+      ],
+      "gapPx": 63.2
+    },
+    {
+      "frame": 94,
+      "t": 3.917,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        823.438595,
+        376.170864
+      ],
+      "receiverReach": [
+        887.687808,
+        369.808101
+      ],
+      "gapPx": 64.56
+    },
+    {
+      "frame": 95,
+      "t": 3.958,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        824.049792,
+        376.227624
+      ],
+      "receiverReach": [
+        890.055418,
+        367.758735
+      ],
+      "gapPx": 66.55
+    },
+    {
+      "frame": 96,
+      "t": 4.0,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        825.018448,
+        376.213158
+      ],
+      "receiverReach": [
+        892.592503,
+        365.543413
+      ],
+      "gapPx": 68.41
+    },
+    {
+      "frame": 97,
+      "t": 4.042,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        826.74509,
+        376.325917
+      ],
+      "receiverReach": [
+        895.183201,
+        363.72012
+      ],
+      "gapPx": 69.59
+    },
+    {
+      "frame": 98,
+      "t": 4.083,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        830.374954,
+        376.631379
+      ],
+      "receiverReach": [
+        896.112553,
+        365.01794
+      ],
+      "gapPx": 66.76
+    },
+    {
+      "frame": 99,
+      "t": 4.125,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        835.496536,
+        377.119384
+      ],
+      "receiverReach": [
+        897.335544,
+        367.149704
+      ],
+      "gapPx": 62.64
+    },
+    {
+      "frame": 100,
+      "t": 4.167,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        841.823361,
+        377.747856
+      ],
+      "receiverReach": [
+        898.982921,
+        369.904689
+      ],
+      "gapPx": 57.7
+    },
+    {
+      "frame": 101,
+      "t": 4.208,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        849.064459,
+        378.486092
+      ],
+      "receiverReach": [
+        901.067173,
+        373.217155
+      ],
+      "gapPx": 52.27
+    },
+    {
+      "frame": 102,
+      "t": 4.25,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        856.932883,
+        379.305114
+      ],
+      "receiverReach": [
+        903.599268,
+        377.010112
+      ],
+      "gapPx": 46.72
+    },
+    {
+      "frame": 103,
+      "t": 4.292,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        865.146234,
+        380.17718
+      ],
+      "receiverReach": [
+        906.577468,
+        381.186057
+      ],
+      "gapPx": 41.44
+    },
+    {
+      "frame": 104,
+      "t": 4.333,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        873.426995,
+        381.075232
+      ],
+      "receiverReach": [
+        909.97362,
+        385.619647
+      ],
+      "gapPx": 36.83
+    },
+    {
+      "frame": 105,
+      "t": 4.375,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        880.712002,
+        381.883438
+      ],
+      "receiverReach": [
+        916.020377,
+        387.411821
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 106,
+      "t": 4.417,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        888.374249,
+        382.756275
+      ],
+      "receiverReach": [
+        923.682624,
+        388.284658
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 107,
+      "t": 4.458,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        895.327162,
+        383.575239
+      ],
+      "receiverReach": [
+        930.635537,
+        389.103622
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 108,
+      "t": 4.5,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        901.311779,
+        384.310547
+      ],
+      "receiverReach": [
+        936.620154,
+        389.83893
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 109,
+      "t": 4.542,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        906.072834,
+        384.930468
+      ],
+      "receiverReach": [
+        941.381209,
+        390.458851
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 110,
+      "t": 4.583,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        909.358002,
+        385.400936
+      ],
+      "receiverReach": [
+        944.666377,
+        390.929319
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 111,
+      "t": 4.625,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        910.917026,
+        385.685265
+      ],
+      "receiverReach": [
+        946.225401,
+        391.213648
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 112,
+      "t": 4.667,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        910.674649,
+        385.77012
+      ],
+      "receiverReach": [
+        945.983024,
+        391.298503
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 113,
+      "t": 4.708,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        910.079881,
+        385.868564
+      ],
+      "receiverReach": [
+        945.388256,
+        391.396947
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 114,
+      "t": 4.75,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        909.531593,
+        386.033001
+      ],
+      "receiverReach": [
+        944.839968,
+        391.561383
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 115,
+      "t": 4.792,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        909.051945,
+        386.256783
+      ],
+      "receiverReach": [
+        944.36032,
+        391.785166
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 116,
+      "t": 4.833,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        908.660325,
+        386.530868
+      ],
+      "receiverReach": [
+        943.9687,
+        392.05925
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 117,
+      "t": 4.875,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        908.372561,
+        386.844175
+      ],
+      "receiverReach": [
+        943.680936,
+        392.372558
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 118,
+      "t": 4.917,
+      "giverHolds": "cup",
+      "receiverHolds": null,
+      "giverReach": [
+        908.200285,
+        387.184042
+      ],
+      "receiverReach": [
+        943.50866,
+        392.712425
+      ],
+      "gapPx": 35.74
+    },
+    {
+      "frame": 119,
+      "t": 4.958,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        906.471212,
+        388.552189
+      ],
+      "receiverReach": [
+        943.682792,
+        392.926887
+      ],
+      "gapPx": 37.47
+    },
+    {
+      "frame": 120,
+      "t": 5.0,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        898.074981,
+        393.983883
+      ],
+      "receiverReach": [
+        945.954925,
+        392.213625
+      ],
+      "gapPx": 47.91
+    },
+    {
+      "frame": 121,
+      "t": 5.042,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        889.67875,
+        399.415577
+      ],
+      "receiverReach": [
+        950.129221,
+        390.814035
+      ],
+      "gapPx": 61.06
+    },
+    {
+      "frame": 122,
+      "t": 5.083,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        881.282519,
+        404.847271
+      ],
+      "receiverReach": [
+        955.639855,
+        388.834038
+      ],
+      "gapPx": 76.06
+    },
+    {
+      "frame": 123,
+      "t": 5.125,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        872.886287,
+        410.278965
+      ],
+      "receiverReach": [
+        962.04679,
+        386.398462
+      ],
+      "gapPx": 92.3
+    },
+    {
+      "frame": 124,
+      "t": 5.167,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        864.490056,
+        415.71066
+      ],
+      "receiverReach": [
+        969.007139,
+        383.680483
+      ],
+      "gapPx": 109.31
+    },
+    {
+      "frame": 125,
+      "t": 5.208,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        856.093825,
+        421.142354
+      ],
+      "receiverReach": [
+        976.229033,
+        380.922732
+      ],
+      "gapPx": 126.69
+    },
+    {
+      "frame": 126,
+      "t": 5.25,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        847.697594,
+        426.574048
+      ],
+      "receiverReach": [
+        983.303215,
+        378.388735
+      ],
+      "gapPx": 143.91
+    },
+    {
+      "frame": 127,
+      "t": 5.292,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        839.301362,
+        432.005742
+      ],
+      "receiverReach": [
+        989.459024,
+        376.177021
+      ],
+      "gapPx": 160.2
+    },
+    {
+      "frame": 128,
+      "t": 5.333,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        831.488989,
+        437.059727
+      ],
+      "receiverReach": [
+        994.136322,
+        374.453803
+      ],
+      "gapPx": 174.28
+    },
+    {
+      "frame": 129,
+      "t": 5.375,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        827.717235,
+        439.499751
+      ],
+      "receiverReach": [
+        996.790908,
+        373.394117
+      ],
+      "gapPx": 181.54
+    },
+    {
+      "frame": 130,
+      "t": 5.417,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        826.201452,
+        440.480342
+      ],
+      "receiverReach": [
+        997.415788,
+        373.011029
+      ],
+      "gapPx": 184.03
+    },
+    {
+      "frame": 131,
+      "t": 5.458,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        825.592293,
+        440.87442
+      ],
+      "receiverReach": [
+        997.916428,
+        372.747113
+      ],
+      "gapPx": 185.3
+    },
+    {
+      "frame": 132,
+      "t": 5.5,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        825.347486,
+        441.032791
+      ],
+      "receiverReach": [
+        998.499332,
+        372.545755
+      ],
+      "gapPx": 186.2
+    },
+    {
+      "frame": 133,
+      "t": 5.542,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": [
+        825.249103,
+        441.096437
+      ],
+      "receiverReach": [
+        999.140941,
+        372.415091
+      ],
+      "gapPx": 186.96
+    },
+    {
+      "frame": 134,
+      "t": 5.583,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.815321,
+        372.360405
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 135,
+      "t": 5.625,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.495216,
+        372.383905
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 136,
+      "t": 5.667,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.153144,
+        372.484643
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 137,
+      "t": 5.708,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.762513,
+        372.658547
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 138,
+      "t": 5.75,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.298693,
+        372.898587
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 139,
+      "t": 5.792,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.740012,
+        373.195061
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 140,
+      "t": 5.833,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.068633,
+        373.535987
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 141,
+      "t": 5.875,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.271273,
+        373.907585
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 142,
+      "t": 5.917,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.339742,
+        374.294835
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 143,
+      "t": 5.958,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.271273,
+        374.682084
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 144,
+      "t": 6.0,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.068633,
+        375.053682
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 145,
+      "t": 6.042,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.740012,
+        375.394608
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 146,
+      "t": 6.083,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.298693,
+        375.691083
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 147,
+      "t": 6.125,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.762513,
+        375.931123
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 148,
+      "t": 6.167,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.153144,
+        376.105026
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 149,
+      "t": 6.208,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.495216,
+        376.205764
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 150,
+      "t": 6.25,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.815321,
+        376.229265
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 151,
+      "t": 6.292,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.140941,
+        376.174578
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 152,
+      "t": 6.333,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.499332,
+        376.043915
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 153,
+      "t": 6.375,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.916428,
+        375.842556
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 154,
+      "t": 6.417,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.415788,
+        375.57864
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 155,
+      "t": 6.458,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.017648,
+        375.262835
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 156,
+      "t": 6.5,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.738101,
+        374.907904
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 157,
+      "t": 6.542,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.588445,
+        374.528194
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 158,
+      "t": 6.583,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.574729,
+        374.139051
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 159,
+      "t": 6.625,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.697507,
+        373.756206
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 160,
+      "t": 6.667,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.951817,
+        373.395131
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 161,
+      "t": 6.708,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.327381,
+        373.07042
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 162,
+      "t": 6.75,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.809017,
+        372.795199
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 163,
+      "t": 6.792,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.37726,
+        372.580592
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 164,
+      "t": 6.833,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.009142,
+        372.435272
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 165,
+      "t": 6.875,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.679122,
+        372.365113
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 166,
+      "t": 6.917,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.360121,
+        372.37295
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 167,
+      "t": 6.958,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.024614,
+        372.458468
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 168,
+      "t": 7.0,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.645742,
+        372.61821
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 169,
+      "t": 7.042,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.198402,
+        372.845718
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 170,
+      "t": 7.083,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.660254,
+        373.131798
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 171,
+      "t": 7.125,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.012632,
+        373.464886
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 172,
+      "t": 7.167,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.241293,
+        373.83152
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 173,
+      "t": 7.208,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.336995,
+        374.21688
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 174,
+      "t": 7.25,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.295869,
+        374.605391
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 175,
+      "t": 7.292,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.119577,
+        374.98135
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 176,
+      "t": 7.333,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.815246,
+        375.329561
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 177,
+      "t": 7.375,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.395176,
+        375.635949
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 178,
+      "t": 7.417,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.876346,
+        375.888131
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 179,
+      "t": 7.458,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.279725,
+        376.075915
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 180,
+      "t": 7.5,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.629429,
+        376.191709
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 181,
+      "t": 7.542,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.951742,
+        376.230835
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 182,
+      "t": 7.583,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.274055,
+        376.191709
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 183,
+      "t": 7.625,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.62376,
+        376.075915
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 184,
+      "t": 7.667,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.027139,
+        375.888131
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 185,
+      "t": 7.708,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.508309,
+        375.635949
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 186,
+      "t": 7.75,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.088238,
+        375.329561
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 187,
+      "t": 7.792,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.783907,
+        374.98135
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 188,
+      "t": 7.833,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.607616,
+        374.605391
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 189,
+      "t": 7.875,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.56649,
+        374.21688
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 190,
+      "t": 7.917,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.662192,
+        373.83152
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 191,
+      "t": 7.958,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.890852,
+        373.464886
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 192,
+      "t": 8.0,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.24323,
+        373.131798
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 193,
+      "t": 8.042,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.705083,
+        372.845718
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 194,
+      "t": 8.083,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.257742,
+        372.61821
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 195,
+      "t": 8.125,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.878871,
+        372.458468
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 196,
+      "t": 8.167,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.543364,
+        372.37295
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 197,
+      "t": 8.208,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.224363,
+        372.365113
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 198,
+      "t": 8.25,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.894343,
+        372.435272
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 199,
+      "t": 8.292,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.526225,
+        372.580592
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 200,
+      "t": 8.333,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.094467,
+        372.795199
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 201,
+      "t": 8.375,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.576104,
+        373.07042
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 202,
+      "t": 8.417,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.951667,
+        373.395131
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 203,
+      "t": 8.458,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.205978,
+        373.756206
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 204,
+      "t": 8.5,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.328756,
+        374.139051
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 205,
+      "t": 8.542,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.31504,
+        374.528194
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 206,
+      "t": 8.583,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.165384,
+        374.907904
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 207,
+      "t": 8.625,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.885836,
+        375.262835
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 208,
+      "t": 8.667,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.487697,
+        375.57864
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 209,
+      "t": 8.708,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.987057,
+        375.842556
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 210,
+      "t": 8.75,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.404153,
+        376.043915
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 211,
+      "t": 8.792,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.762544,
+        376.174578
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 212,
+      "t": 8.833,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.088163,
+        376.229265
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 213,
+      "t": 8.875,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.408269,
+        376.205764
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 214,
+      "t": 8.917,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.750341,
+        376.105026
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 215,
+      "t": 8.958,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.140972,
+        375.931123
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 216,
+      "t": 9.0,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.604792,
+        375.691083
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 217,
+      "t": 9.042,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.163473,
+        375.394608
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 218,
+      "t": 9.083,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.834852,
+        375.053682
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 219,
+      "t": 9.125,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.632212,
+        374.682084
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 220,
+      "t": 9.167,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.563742,
+        374.294835
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 221,
+      "t": 9.208,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.632212,
+        373.907585
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 222,
+      "t": 9.25,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.834852,
+        373.535987
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 223,
+      "t": 9.292,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.163473,
+        373.195061
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 224,
+      "t": 9.333,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.604792,
+        372.898587
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 225,
+      "t": 9.375,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.140972,
+        372.658547
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 226,
+      "t": 9.417,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.750341,
+        372.484643
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 227,
+      "t": 9.458,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.408269,
+        372.383905
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 228,
+      "t": 9.5,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.088163,
+        372.360405
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 229,
+      "t": 9.542,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.762544,
+        372.415091
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 230,
+      "t": 9.583,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.404153,
+        372.545755
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 231,
+      "t": 9.625,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.987057,
+        372.747113
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 232,
+      "t": 9.667,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.487697,
+        373.011029
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 233,
+      "t": 9.708,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.885836,
+        373.326835
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 234,
+      "t": 9.75,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.165384,
+        373.681765
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 235,
+      "t": 9.792,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.31504,
+        374.061476
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 236,
+      "t": 9.833,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.328756,
+        374.450618
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 237,
+      "t": 9.875,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.205978,
+        374.833464
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 238,
+      "t": 9.917,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.951667,
+        375.194539
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 239,
+      "t": 9.958,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.576104,
+        375.519249
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 240,
+      "t": 10.0,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.094467,
+        375.79447
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 241,
+      "t": 10.042,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.526225,
+        376.009078
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 242,
+      "t": 10.083,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.894343,
+        376.154398
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 243,
+      "t": 10.125,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.224363,
+        376.224557
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 244,
+      "t": 10.167,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.543364,
+        376.216719
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 245,
+      "t": 10.208,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.878871,
+        376.131201
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 246,
+      "t": 10.25,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.257742,
+        375.97146
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 247,
+      "t": 10.292,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.705083,
+        375.743951
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 248,
+      "t": 10.333,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.24323,
+        375.457872
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 249,
+      "t": 10.375,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.890852,
+        375.124783
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 250,
+      "t": 10.417,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.662192,
+        374.75815
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 251,
+      "t": 10.458,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.56649,
+        374.37279
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 252,
+      "t": 10.5,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.607616,
+        373.984278
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 253,
+      "t": 10.542,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        996.783907,
+        373.60832
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 254,
+      "t": 10.583,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.088238,
+        373.260109
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 255,
+      "t": 10.625,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        997.508309,
+        372.95372
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 256,
+      "t": 10.667,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.027139,
+        372.701538
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 257,
+      "t": 10.708,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.62376,
+        372.513754
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 258,
+      "t": 10.75,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.274055,
+        372.39796
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 259,
+      "t": 10.792,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.951742,
+        372.358835
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 260,
+      "t": 10.833,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.629429,
+        372.39796
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 261,
+      "t": 10.875,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.279725,
+        372.513754
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 262,
+      "t": 10.917,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.876346,
+        372.701538
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 263,
+      "t": 10.958,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.395176,
+        372.95372
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 264,
+      "t": 11.0,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.815246,
+        373.260109
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 265,
+      "t": 11.042,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.119577,
+        373.60832
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 266,
+      "t": 11.083,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.295869,
+        373.984278
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 267,
+      "t": 11.125,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.336995,
+        374.37279
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 268,
+      "t": 11.167,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.241293,
+        374.75815
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 269,
+      "t": 11.208,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1003.012632,
+        375.124783
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 270,
+      "t": 11.25,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.660254,
+        375.457872
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 271,
+      "t": 11.292,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1002.198402,
+        375.743951
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 272,
+      "t": 11.333,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.645742,
+        375.97146
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 273,
+      "t": 11.375,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1001.024614,
+        376.131201
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 274,
+      "t": 11.417,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        1000.360121,
+        376.216719
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 275,
+      "t": 11.458,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.679122,
+        376.224557
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 276,
+      "t": 11.5,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        999.009142,
+        376.154398
+      ],
+      "gapPx": null
+    },
+    {
+      "frame": 277,
+      "t": 11.542,
+      "giverHolds": null,
+      "receiverHolds": "cup",
+      "giverReach": null,
+      "receiverReach": [
+        998.37726,
+        376.009078
+      ],
+      "gapPx": null
+    }
+  ]
+}

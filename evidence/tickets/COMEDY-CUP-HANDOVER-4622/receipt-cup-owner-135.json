@@ -1,0 +1,5284 @@
+{
+  "framesDir": ".scratch/4622-first-owner/frames",
+  "motor": ".scratch/4616-handover-read/receipt-hand-gap.json",
+  "method": {
+    "mask": "dark navy outline #2b2634, tol 10, connected components",
+    "shapeGate": {
+      "minArea": 60,
+      "maxArea": 4000,
+      "minSide": 18,
+      "maxSide": 100
+    },
+    "hands": "baked reach world point -> screen = camera.z * world, z = 2/3",
+    "ownership": "cup centroid attributed to the nearer hand",
+    "truthUsedAs": "scoring only, never as an input"
+  },
+  "summary": {
+    "frames": 135,
+    "framesWithCupComponent": 135,
+    "detectionRate": 1.0,
+    "multiComponentFrames": [
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      85,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ],
+    "cupAreaMin": 208,
+    "cupAreaMax": 854,
+    "cupMaxSideMin": 45,
+    "cupMaxSideMax": 60,
+    "winnersBeforeTransfer": [
+      "giver",
+      "neither"
+    ],
+    "winnersAfterTransfer": [
+      "receiver"
+    ],
+    "undecidedBefore": [],
+    "undecidedAfter": [],
+    "switchPoints": [
+      {
+        "from": "giver",
+        "to": "neither",
+        "frame": 61
+      },
+      {
+        "from": "neither",
+        "to": "receiver",
+        "frame": 119
+      }
+    ],
+    "switchCount": 2,
+    "ratioAtF107": 1.12,
+    "ratioMaxAfterTransfer": 12.06,
+    "separableRatio": 1.5
+  },
+  "criterion3_propNotEaten": {
+    "cupDetectedEveryFrame": true,
+    "cupAreaMin": 208,
+    "cupAreaMax": 854,
+    "note": "area is the cup OUTLINE in px; a prop eaten by a body would lose outline area or fail the shape gate (it did not, on any frame)"
+  },
+  "control_noCupRegion": {
+    "method": "same attribution on the cup centroid shifted 260 px left, where no hand is",
+    "values": [
+      {
+        "frame": 49,
+        "ratio": 1.52,
+        "nearPx": 235.59,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 50,
+        "ratio": 1.52,
+        "nearPx": 235.25,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 51,
+        "ratio": 1.51,
+        "nearPx": 235.49,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 52,
+        "ratio": 1.49,
+        "nearPx": 235.23,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 53,
+        "ratio": 1.47,
+        "nearPx": 234.86,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 54,
+        "ratio": 1.44,
+        "nearPx": 235.58,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 55,
+        "ratio": 1.42,
+        "nearPx": 235.56,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 56,
+        "ratio": 1.39,
+        "nearPx": 235.52,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 57,
+        "ratio": 1.36,
+        "nearPx": 235.68,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 58,
+        "ratio": 1.33,
+        "nearPx": 235.12,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 59,
+        "ratio": 1.3,
+        "nearPx": 235.26,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 60,
+        "ratio": 1.27,
+        "nearPx": 235.28,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 61,
+        "ratio": 1.23,
+        "nearPx": 237.08,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 62,
+        "ratio": 1.19,
+        "nearPx": 240.55,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 63,
+        "ratio": 1.18,
+        "nearPx": 242.45,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 64,
+        "ratio": 1.19,
+        "nearPx": 231.68,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 65,
+        "ratio": 1.19,
+        "nearPx": 242.78,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 66,
+        "ratio": 1.19,
+        "nearPx": 242.85,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 67,
+        "ratio": 1.19,
+        "nearPx": 243.1,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 68,
+        "ratio": 1.19,
+        "nearPx": 242.97,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 69,
+        "ratio": 1.18,
+        "nearPx": 242.95,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 70,
+        "ratio": 1.18,
+        "nearPx": 243.04,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 71,
+        "ratio": 1.18,
+        "nearPx": 243.13,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 72,
+        "ratio": 1.18,
+        "nearPx": 243.17,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 73,
+        "ratio": 1.18,
+        "nearPx": 243.32,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 74,
+        "ratio": 1.18,
+        "nearPx": 243.06,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 75,
+        "ratio": 1.18,
+        "nearPx": 242.96,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 76,
+        "ratio": 1.18,
+        "nearPx": 243.17,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 77,
+        "ratio": 1.19,
+        "nearPx": 242.76,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 78,
+        "ratio": 1.19,
+        "nearPx": 242.97,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 79,
+        "ratio": 1.19,
+        "nearPx": 242.57,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 80,
+        "ratio": 1.19,
+        "nearPx": 242.98,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 81,
+        "ratio": 1.19,
+        "nearPx": 242.83,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 82,
+        "ratio": 1.19,
+        "nearPx": 242.58,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 83,
+        "ratio": 1.19,
+        "nearPx": 242.69,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 84,
+        "ratio": 1.19,
+        "nearPx": 242.64,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 85,
+        "ratio": 1.19,
+        "nearPx": 242.31,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 86,
+        "ratio": 1.18,
+        "nearPx": 242.31,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 87,
+        "ratio": 1.18,
+        "nearPx": 241.92,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 88,
+        "ratio": 1.18,
+        "nearPx": 241.63,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 89,
+        "ratio": 1.18,
+        "nearPx": 241.72,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 90,
+        "ratio": 1.18,
+        "nearPx": 241.56,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 91,
+        "ratio": 1.17,
+        "nearPx": 241.67,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 92,
+        "ratio": 1.17,
+        "nearPx": 241.82,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 93,
+        "ratio": 1.17,
+        "nearPx": 241.86,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 94,
+        "ratio": 1.18,
+        "nearPx": 242.0,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 95,
+        "ratio": 1.18,
+        "nearPx": 242.76,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 96,
+        "ratio": 1.2,
+        "nearPx": 232.53,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 97,
+        "ratio": 1.19,
+        "nearPx": 243.07,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 98,
+        "ratio": 1.18,
+        "nearPx": 243.68,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 99,
+        "ratio": 1.17,
+        "nearPx": 243.48,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 100,
+        "ratio": 1.15,
+        "nearPx": 243.64,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 101,
+        "ratio": 1.14,
+        "nearPx": 243.81,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 102,
+        "ratio": 1.13,
+        "nearPx": 244.18,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 103,
+        "ratio": 1.11,
+        "nearPx": 245.4,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 104,
+        "ratio": 1.1,
+        "nearPx": 246.11,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 105,
+        "ratio": 1.1,
+        "nearPx": 243.87,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 106,
+        "ratio": 1.1,
+        "nearPx": 243.47,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 107,
+        "ratio": 1.1,
+        "nearPx": 243.36,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 108,
+        "ratio": 1.1,
+        "nearPx": 243.18,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 109,
+        "ratio": 1.1,
+        "nearPx": 242.81,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 110,
+        "ratio": 1.1,
+        "nearPx": 242.9,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 111,
+        "ratio": 1.1,
+        "nearPx": 242.94,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 112,
+        "ratio": 1.1,
+        "nearPx": 242.79,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 113,
+        "ratio": 1.1,
+        "nearPx": 243.01,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 114,
+        "ratio": 1.1,
+        "nearPx": 242.9,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 115,
+        "ratio": 1.1,
+        "nearPx": 242.73,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 116,
+        "ratio": 1.1,
+        "nearPx": 242.6,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 117,
+        "ratio": 1.1,
+        "nearPx": 243.2,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 118,
+        "ratio": 1.1,
+        "nearPx": 243.16,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 119,
+        "ratio": 1.11,
+        "nearPx": 237.03,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 120,
+        "ratio": 1.14,
+        "nearPx": 229.4,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 121,
+        "ratio": 1.18,
+        "nearPx": 221.4,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 122,
+        "ratio": 1.23,
+        "nearPx": 213.17,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 123,
+        "ratio": 1.28,
+        "nearPx": 203.44,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 124,
+        "ratio": 1.35,
+        "nearPx": 194.22,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 125,
+        "ratio": 1.41,
+        "nearPx": 185.07,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 126,
+        "ratio": 1.48,
+        "nearPx": 176.01,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 127,
+        "ratio": 1.56,
+        "nearPx": 167.86,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 128,
+        "ratio": 1.62,
+        "nearPx": 161.4,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 129,
+        "ratio": 1.65,
+        "nearPx": 157.96,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 130,
+        "ratio": 1.66,
+        "nearPx": 157.64,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 131,
+        "ratio": 1.67,
+        "nearPx": 156.42,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 132,
+        "ratio": 1.67,
+        "nearPx": 156.32,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 133,
+        "ratio": 1.68,
+        "nearPx": 155.95,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 134,
+        "ratio": null,
+        "nearPx": 261.0,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 135,
+        "ratio": null,
+        "nearPx": 261.53,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 136,
+        "ratio": null,
+        "nearPx": 261.14,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 137,
+        "ratio": null,
+        "nearPx": 261.19,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 138,
+        "ratio": null,
+        "nearPx": 261.69,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 139,
+        "ratio": null,
+        "nearPx": 261.04,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 140,
+        "ratio": null,
+        "nearPx": 261.33,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 141,
+        "ratio": null,
+        "nearPx": 261.48,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 142,
+        "ratio": null,
+        "nearPx": 261.38,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 143,
+        "ratio": null,
+        "nearPx": 261.3,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 144,
+        "ratio": null,
+        "nearPx": 261.21,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 145,
+        "ratio": null,
+        "nearPx": 260.98,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 146,
+        "ratio": null,
+        "nearPx": 261.6,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 147,
+        "ratio": null,
+        "nearPx": 261.15,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 148,
+        "ratio": null,
+        "nearPx": 261.08,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 149,
+        "ratio": null,
+        "nearPx": 261.76,
+        "wouldNameOwner": false
+      },
+      {
+        "frame": 150,
+        "ratio": null,
+        "nearPx": 261.13,
+        "wouldNameOwner": false
+      }
+    ],
+    "anyNamedOwner": false,
+    "maxRatio": 1.68,
+    "minNearPx": 155.95
+  },
+  "rows": [
+    {
+      "frame": 16,
+      "candidates": 1,
+      "cup": {
+        "px": 854,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.771662763466,
+        "cy": 244.78220140515222
+      },
+      "handsScreen": {
+        "giver": [
+          554.9,
+          305.0
+        ],
+        "receiver": null
+      },
+      "distGiver": 107.36,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 17,
+      "candidates": 1,
+      "cup": {
+        "px": 854,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.771662763466,
+        "cy": 244.78220140515222
+      },
+      "handsScreen": {
+        "giver": [
+          559.4,
+          302.3
+        ],
+        "receiver": null
+      },
+      "distGiver": 102.15,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 18,
+      "candidates": 1,
+      "cup": {
+        "px": 854,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.771662763466,
+        "cy": 244.78220140515222
+      },
+      "handsScreen": {
+        "giver": [
+          565.2,
+          299.1
+        ],
+        "receiver": null
+      },
+      "distGiver": 95.58,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 19,
+      "candidates": 1,
+      "cup": {
+        "px": 854,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.771662763466,
+        "cy": 244.78220140515222
+      },
+      "handsScreen": {
+        "giver": [
+          571.5,
+          294.6
+        ],
+        "receiver": null
+      },
+      "distGiver": 87.74,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 20,
+      "candidates": 1,
+      "cup": {
+        "px": 854,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.771662763466,
+        "cy": 244.78220140515222
+      },
+      "handsScreen": {
+        "giver": [
+          578.0,
+          289.0
+        ],
+        "receiver": null
+      },
+      "distGiver": 79.27,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 21,
+      "candidates": 1,
+      "cup": {
+        "px": 854,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.771662763466,
+        "cy": 244.78220140515222
+      },
+      "handsScreen": {
+        "giver": [
+          584.4,
+          283.4
+        ],
+        "receiver": null
+      },
+      "distGiver": 70.81,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 22,
+      "candidates": 1,
+      "cup": {
+        "px": 854,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.771662763466,
+        "cy": 244.78220140515222
+      },
+      "handsScreen": {
+        "giver": [
+          590.9,
+          277.8
+        ],
+        "receiver": null
+      },
+      "distGiver": 62.37,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 23,
+      "candidates": 1,
+      "cup": {
+        "px": 854,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.771662763466,
+        "cy": 244.78220140515222
+      },
+      "handsScreen": {
+        "giver": [
+          597.3,
+          272.2
+        ],
+        "receiver": null
+      },
+      "distGiver": 53.96,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 24,
+      "candidates": 1,
+      "cup": {
+        "px": 854,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.771662763466,
+        "cy": 244.78220140515222
+      },
+      "handsScreen": {
+        "giver": [
+          603.8,
+          266.6
+        ],
+        "receiver": null
+      },
+      "distGiver": 45.56,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 25,
+      "candidates": 1,
+      "cup": {
+        "px": 849,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.8433451118964,
+        "cy": 244.71024734982333
+      },
+      "handsScreen": {
+        "giver": [
+          610.8,
+          260.5
+        ],
+        "receiver": null
+      },
+      "distGiver": 36.58,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 26,
+      "candidates": 1,
+      "cup": {
+        "px": 761,
+        "bbox": [
+          616,
+          226,
+          675,
+          268
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 646.1024967148489,
+        "cy": 243.46386333771355
+      },
+      "handsScreen": {
+        "giver": [
+          619.4,
+          253.0
+        ],
+        "receiver": null
+      },
+      "distGiver": 28.41,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 27,
+      "candidates": 1,
+      "cup": {
+        "px": 788,
+        "bbox": [
+          614,
+          221,
+          673,
+          263
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 643.6307106598985,
+        "cy": 239.36928934010152
+      },
+      "handsScreen": {
+        "giver": [
+          619.6,
+          246.8
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.2,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 28,
+      "candidates": 1,
+      "cup": {
+        "px": 793,
+        "bbox": [
+          610,
+          218,
+          669,
+          261
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 639.703656998739,
+        "cy": 236.98108448928122
+      },
+      "handsScreen": {
+        "giver": [
+          615.0,
+          243.8
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.67,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 29,
+      "candidates": 1,
+      "cup": {
+        "px": 797,
+        "bbox": [
+          603,
+          217,
+          661,
+          259
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 632.4705144291091,
+        "cy": 235.465495608532
+      },
+      "handsScreen": {
+        "giver": [
+          608.2,
+          242.7
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.3,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 30,
+      "candidates": 1,
+      "cup": {
+        "px": 798,
+        "bbox": [
+          595,
+          217,
+          653,
+          259
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 624.4461152882205,
+        "cy": 235.48370927318297
+      },
+      "handsScreen": {
+        "giver": [
+          600.0,
+          242.7
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.52,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 31,
+      "candidates": 1,
+      "cup": {
+        "px": 794,
+        "bbox": [
+          586,
+          218,
+          644,
+          260
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 614.9911838790932,
+        "cy": 236.28589420654913
+      },
+      "handsScreen": {
+        "giver": [
+          590.8,
+          243.5
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.24,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 32,
+      "candidates": 1,
+      "cup": {
+        "px": 792,
+        "bbox": [
+          576,
+          219,
+          635,
+          261
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 605.5921717171717,
+        "cy": 237.25126262626262
+      },
+      "handsScreen": {
+        "giver": [
+          581.3,
+          244.8
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.45,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 33,
+      "candidates": 1,
+      "cup": {
+        "px": 798,
+        "bbox": [
+          568,
+          220,
+          627,
+          263
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 597.8383458646616,
+        "cy": 238.6328320802005
+      },
+      "handsScreen": {
+        "giver": [
+          573.3,
+          246.0
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.64,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 34,
+      "candidates": 1,
+      "cup": {
+        "px": 788,
+        "bbox": [
+          560,
+          222,
+          618,
+          264
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 589.3083756345178,
+        "cy": 240.13705583756345
+      },
+      "handsScreen": {
+        "giver": [
+          564.9,
+          247.4
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.49,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 35,
+      "candidates": 1,
+      "cup": {
+        "px": 785,
+        "bbox": [
+          554,
+          222,
+          613,
+          265
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 584.0547770700637,
+        "cy": 240.8
+      },
+      "handsScreen": {
+        "giver": [
+          559.4,
+          248.4
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.79,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 36,
+      "candidates": 1,
+      "cup": {
+        "px": 781,
+        "bbox": [
+          550,
+          224,
+          609,
+          266
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 579.8719590268886,
+        "cy": 242.1370038412292
+      },
+      "handsScreen": {
+        "giver": [
+          555.1,
+          249.1
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.72,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 37,
+      "candidates": 1,
+      "cup": {
+        "px": 785,
+        "bbox": [
+          547,
+          224,
+          605,
+          266
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 576.8445859872611,
+        "cy": 242.15541401273885
+      },
+      "handsScreen": {
+        "giver": [
+          552.3,
+          249.4
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.64,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 38,
+      "candidates": 1,
+      "cup": {
+        "px": 779,
+        "bbox": [
+          546,
+          224,
+          605,
+          266
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 576.0333761232349,
+        "cy": 242.0847240051348
+      },
+      "handsScreen": {
+        "giver": [
+          551.1,
+          249.3
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.93,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 39,
+      "candidates": 1,
+      "cup": {
+        "px": 782,
+        "bbox": [
+          546,
+          223,
+          604,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 575.2762148337596,
+        "cy": 241.18925831202046
+      },
+      "handsScreen": {
+        "giver": [
+          550.9,
+          249.0
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.65,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 40,
+      "candidates": 1,
+      "cup": {
+        "px": 782,
+        "bbox": [
+          546,
+          223,
+          604,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 575.2762148337596,
+        "cy": 241.18925831202046
+      },
+      "handsScreen": {
+        "giver": [
+          550.6,
+          248.9
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.84,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 41,
+      "candidates": 1,
+      "cup": {
+        "px": 783,
+        "bbox": [
+          546,
+          223,
+          604,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 575.2528735632184,
+        "cy": 241.2081736909323
+      },
+      "handsScreen": {
+        "giver": [
+          550.4,
+          248.8
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.95,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 42,
+      "candidates": 1,
+      "cup": {
+        "px": 784,
+        "bbox": [
+          546,
+          223,
+          604,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 575.2270408163265,
+        "cy": 241.2283163265306
+      },
+      "handsScreen": {
+        "giver": [
+          550.3,
+          248.7
+        ],
+        "receiver": null
+      },
+      "distGiver": 26.05,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 43,
+      "candidates": 1,
+      "cup": {
+        "px": 789,
+        "bbox": [
+          545,
+          223,
+          603,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 574.7389100126743,
+        "cy": 241.21292775665398
+      },
+      "handsScreen": {
+        "giver": [
+          550.1,
+          248.7
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.71,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 44,
+      "candidates": 1,
+      "cup": {
+        "px": 789,
+        "bbox": [
+          545,
+          223,
+          603,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 574.7389100126743,
+        "cy": 241.21292775665398
+      },
+      "handsScreen": {
+        "giver": [
+          550.0,
+          248.6
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.84,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 45,
+      "candidates": 1,
+      "cup": {
+        "px": 791,
+        "bbox": [
+          545,
+          223,
+          603,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 574.6776232616941,
+        "cy": 241.23135271807837
+      },
+      "handsScreen": {
+        "giver": [
+          549.8,
+          248.6
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.91,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 46,
+      "candidates": 1,
+      "cup": {
+        "px": 790,
+        "bbox": [
+          545,
+          223,
+          603,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 574.7126582278481,
+        "cy": 241.23291139240507
+      },
+      "handsScreen": {
+        "giver": [
+          549.7,
+          248.6
+        ],
+        "receiver": null
+      },
+      "distGiver": 26.09,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 47,
+      "candidates": 1,
+      "cup": {
+        "px": 782,
+        "bbox": [
+          544,
+          223,
+          603,
+          265
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 573.8260869565217,
+        "cy": 241.25831202046035
+      },
+      "handsScreen": {
+        "giver": [
+          549.5,
+          248.5
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.42,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 48,
+      "candidates": 1,
+      "cup": {
+        "px": 782,
+        "bbox": [
+          544,
+          223,
+          603,
+          265
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 573.8260869565217,
+        "cy": 241.25831202046035
+      },
+      "handsScreen": {
+        "giver": [
+          549.2,
+          248.5
+        ],
+        "receiver": null
+      },
+      "distGiver": 25.69,
+      "distReceiver": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": null
+    },
+    {
+      "frame": 49,
+      "candidates": 1,
+      "cup": {
+        "px": 779,
+        "bbox": [
+          544,
+          223,
+          602,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 573.3299101412067,
+        "cy": 241.19640564826702
+      },
+      "handsScreen": {
+        "giver": [
+          548.8,
+          248.6
+        ],
+        "receiver": [
+          665.9,
+          306.2
+        ]
+      },
+      "distGiver": 25.63,
+      "distReceiver": 113.11,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 4.41,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 195.76
+    },
+    {
+      "frame": 50,
+      "candidates": 1,
+      "cup": {
+        "px": 781,
+        "bbox": [
+          544,
+          223,
+          602,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 573.2714468629962,
+        "cy": 241.21382842509604
+      },
+      "handsScreen": {
+        "giver": [
+          548.4,
+          248.7
+        ],
+        "receiver": [
+          665.0,
+          305.5
+        ]
+      },
+      "distGiver": 25.95,
+      "distReceiver": 111.98,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 4.32,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 194.5
+    },
+    {
+      "frame": 51,
+      "candidates": 1,
+      "cup": {
+        "px": 788,
+        "bbox": [
+          543,
+          223,
+          601,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 572.7322335025381,
+        "cy": 241.16624365482232
+      },
+      "handsScreen": {
+        "giver": [
+          548.1,
+          248.8
+        ],
+        "receiver": [
+          662.8,
+          303.6
+        ]
+      },
+      "distGiver": 25.8,
+      "distReceiver": 109.56,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 4.25,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 190.63
+    },
+    {
+      "frame": 52,
+      "candidates": 1,
+      "cup": {
+        "px": 789,
+        "bbox": [
+          543,
+          223,
+          601,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 572.6958174904943,
+        "cy": 241.16476552598226
+      },
+      "handsScreen": {
+        "giver": [
+          547.8,
+          249.0
+        ],
+        "receiver": [
+          659.0,
+          301.2
+        ]
+      },
+      "distGiver": 26.08,
+      "distReceiver": 105.15,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 4.03,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 184.27
+    },
+    {
+      "frame": 53,
+      "candidates": 1,
+      "cup": {
+        "px": 785,
+        "bbox": [
+          543,
+          224,
+          601,
+          266
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 572.8445859872611,
+        "cy": 242.15541401273885
+      },
+      "handsScreen": {
+        "giver": [
+          547.6,
+          249.2
+        ],
+        "receiver": [
+          653.8,
+          298.4
+        ]
+      },
+      "distGiver": 26.19,
+      "distReceiver": 98.6,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 3.76,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 175.61
+    },
+    {
+      "frame": 54,
+      "candidates": 1,
+      "cup": {
+        "px": 777,
+        "bbox": [
+          542,
+          224,
+          601,
+          266
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 572.029601029601,
+        "cy": 242.1093951093951
+      },
+      "handsScreen": {
+        "giver": [
+          547.5,
+          249.4
+        ],
+        "receiver": [
+          647.8,
+          295.3
+        ]
+      },
+      "distGiver": 25.6,
+      "distReceiver": 92.6,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 3.62,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 165.51
+    },
+    {
+      "frame": 55,
+      "candidates": 1,
+      "cup": {
+        "px": 779,
+        "bbox": [
+          542,
+          224,
+          601,
+          266
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 571.9589216944801,
+        "cy": 242.10526315789474
+      },
+      "handsScreen": {
+        "giver": [
+          547.4,
+          249.6
+        ],
+        "receiver": [
+          641.6,
+          292.0
+        ]
+      },
+      "distGiver": 25.65,
+      "distReceiver": 85.68,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 3.34,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 154.91
+    },
+    {
+      "frame": 56,
+      "candidates": 1,
+      "cup": {
+        "px": 782,
+        "bbox": [
+          542,
+          224,
+          601,
+          267
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 572.0831202046036,
+        "cy": 242.76854219948848
+      },
+      "handsScreen": {
+        "giver": [
+          547.5,
+          249.9
+        ],
+        "receiver": [
+          635.5,
+          286.5
+        ]
+      },
+      "distGiver": 25.61,
+      "distReceiver": 77.02,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 3.01,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 142.98
+    },
+    {
+      "frame": 57,
+      "candidates": 1,
+      "cup": {
+        "px": 783,
+        "bbox": [
+          542,
+          224,
+          601,
+          267
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 572.0395913154534,
+        "cy": 242.74584929757344
+      },
+      "handsScreen": {
+        "giver": [
+          547.6,
+          250.1
+        ],
+        "receiver": [
+          629.3,
+          281.1
+        ]
+      },
+      "distGiver": 25.53,
+      "distReceiver": 68.9,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 2.7,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 131.07
+    },
+    {
+      "frame": 58,
+      "candidates": 1,
+      "cup": {
+        "px": 778,
+        "bbox": [
+          543,
+          224,
+          601,
+          267
+        ],
+        "w": 59,
+        "h": 44,
+        "cx": 572.8071979434447,
+        "cy": 242.66838046272494
+      },
+      "handsScreen": {
+        "giver": [
+          547.8,
+          250.3
+        ],
+        "receiver": [
+          623.1,
+          275.6
+        ]
+      },
+      "distGiver": 26.16,
+      "distReceiver": 60.14,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 2.3,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 119.21
+    },
+    {
+      "frame": 59,
+      "candidates": 1,
+      "cup": {
+        "px": 788,
+        "bbox": [
+          543,
+          225,
+          601,
+          267
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 572.8540609137056,
+        "cy": 243.2005076142132
+      },
+      "handsScreen": {
+        "giver": [
+          548.0,
+          250.5
+        ],
+        "receiver": [
+          616.9,
+          270.2
+        ]
+      },
+      "distGiver": 25.85,
+      "distReceiver": 51.68,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 2.0,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 107.45
+    },
+    {
+      "frame": 60,
+      "candidates": 1,
+      "cup": {
+        "px": 782,
+        "bbox": [
+          544,
+          225,
+          602,
+          267
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 573.2340153452685,
+        "cy": 243.21867007672634
+      },
+      "handsScreen": {
+        "giver": [
+          548.4,
+          250.6
+        ],
+        "receiver": [
+          610.6,
+          264.7
+        ]
+      },
+      "distGiver": 25.95,
+      "distReceiver": 43.12,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "ratio": 1.66,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 95.72
+    },
+    {
+      "frame": 61,
+      "candidates": 1,
+      "cup": {
+        "px": 726,
+        "bbox": [
+          544,
+          225,
+          602,
+          267
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 571.771349862259,
+        "cy": 242.1749311294766
+      },
+      "handsScreen": {
+        "giver": [
+          548.7,
+          250.7
+        ],
+        "receiver": [
+          603.5,
+          257.8
+        ]
+      },
+      "distGiver": 24.59,
+      "distReceiver": 35.39,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.44,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 82.88
+    },
+    {
+      "frame": 62,
+      "candidates": 1,
+      "cup": {
+        "px": 475,
+        "bbox": [
+          544,
+          225,
+          598,
+          245
+        ],
+        "w": 55,
+        "h": 21,
+        "cx": 569.0147368421052,
+        "cy": 234.37473684210525
+      },
+      "handsScreen": {
+        "giver": [
+          549.0,
+          250.8
+        ],
+        "receiver": [
+          595.6,
+          248.4
+        ]
+      },
+      "distGiver": 25.86,
+      "distReceiver": 30.08,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.16,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 70.0
+    },
+    {
+      "frame": 63,
+      "candidates": 1,
+      "cup": {
+        "px": 440,
+        "bbox": [
+          544,
+          225,
+          593,
+          242
+        ],
+        "w": 50,
+        "h": 18,
+        "cx": 567.3454545454546,
+        "cy": 233.86136363636365
+      },
+      "handsScreen": {
+        "giver": [
+          549.2,
+          250.8
+        ],
+        "receiver": [
+          592.8,
+          245.7
+        ]
+      },
+      "distGiver": 24.81,
+      "distReceiver": 28.05,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.13,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 65.77
+    },
+    {
+      "frame": 64,
+      "candidates": 2,
+      "cup": {
+        "px": 210,
+        "bbox": [
+          554,
+          245,
+          603,
+          267
+        ],
+        "w": 50,
+        "h": 23,
+        "cx": 578.1142857142858,
+        "cy": 260.37142857142857
+      },
+      "handsScreen": {
+        "giver": [
+          549.6,
+          250.8
+        ],
+        "receiver": [
+          594.4,
+          244.2
+        ]
+      },
+      "distGiver": 30.04,
+      "distReceiver": 22.93,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.31,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 67.87
+    },
+    {
+      "frame": 65,
+      "candidates": 2,
+      "cup": {
+        "px": 434,
+        "bbox": [
+          545,
+          225,
+          591,
+          242
+        ],
+        "w": 47,
+        "h": 18,
+        "cx": 567.8271889400921,
+        "cy": 233.70276497695852
+      },
+      "handsScreen": {
+        "giver": [
+          550.0,
+          250.8
+        ],
+        "receiver": [
+          596.1,
+          242.6
+        ]
+      },
+      "distGiver": 24.65,
+      "distReceiver": 29.61,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.2,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 70.16
+    },
+    {
+      "frame": 66,
+      "candidates": 2,
+      "cup": {
+        "px": 430,
+        "bbox": [
+          546,
+          225,
+          592,
+          242
+        ],
+        "w": 47,
+        "h": 18,
+        "cx": 568.1418604651162,
+        "cy": 233.68837209302325
+      },
+      "handsScreen": {
+        "giver": [
+          550.4,
+          250.7
+        ],
+        "receiver": [
+          596.7,
+          242.0
+        ]
+      },
+      "distGiver": 24.6,
+      "distReceiver": 29.72,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.21,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 70.65
+    },
+    {
+      "frame": 67,
+      "candidates": 2,
+      "cup": {
+        "px": 429,
+        "bbox": [
+          546,
+          225,
+          592,
+          242
+        ],
+        "w": 47,
+        "h": 18,
+        "cx": 568.1888111888112,
+        "cy": 233.66899766899766
+      },
+      "handsScreen": {
+        "giver": [
+          550.7,
+          250.6
+        ],
+        "receiver": [
+          596.7,
+          242.1
+        ]
+      },
+      "distGiver": 24.31,
+      "distReceiver": 29.71,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.22,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 70.12
+    },
+    {
+      "frame": 68,
+      "candidates": 2,
+      "cup": {
+        "px": 424,
+        "bbox": [
+          546,
+          225,
+          593,
+          242
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 568.6061320754717,
+        "cy": 233.6816037735849
+      },
+      "handsScreen": {
+        "giver": [
+          551.0,
+          250.4
+        ],
+        "receiver": [
+          596.7,
+          242.1
+        ]
+      },
+      "distGiver": 24.27,
+      "distReceiver": 29.31,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.21,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 69.63
+    },
+    {
+      "frame": 69,
+      "candidates": 2,
+      "cup": {
+        "px": 425,
+        "bbox": [
+          546,
+          224,
+          593,
+          242
+        ],
+        "w": 48,
+        "h": 19,
+        "cx": 568.9435294117648,
+        "cy": 233.2235294117647
+      },
+      "handsScreen": {
+        "giver": [
+          551.3,
+          250.2
+        ],
+        "receiver": [
+          596.7,
+          242.0
+        ]
+      },
+      "distGiver": 24.52,
+      "distReceiver": 29.09,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.19,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 69.2
+    },
+    {
+      "frame": 70,
+      "candidates": 2,
+      "cup": {
+        "px": 425,
+        "bbox": [
+          546,
+          224,
+          593,
+          242
+        ],
+        "w": 48,
+        "h": 19,
+        "cx": 568.9435294117648,
+        "cy": 233.2235294117647
+      },
+      "handsScreen": {
+        "giver": [
+          551.4,
+          250.0
+        ],
+        "receiver": [
+          596.6,
+          241.9
+        ]
+      },
+      "distGiver": 24.25,
+      "distReceiver": 29.03,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.2,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 68.86
+    },
+    {
+      "frame": 71,
+      "candidates": 2,
+      "cup": {
+        "px": 423,
+        "bbox": [
+          546,
+          224,
+          593,
+          241
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 568.9408983451536,
+        "cy": 233.1867612293144
+      },
+      "handsScreen": {
+        "giver": [
+          551.5,
+          249.8
+        ],
+        "receiver": [
+          596.6,
+          241.8
+        ]
+      },
+      "distGiver": 24.05,
+      "distReceiver": 28.95,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.2,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 68.6
+    },
+    {
+      "frame": 72,
+      "candidates": 2,
+      "cup": {
+        "px": 425,
+        "bbox": [
+          546,
+          224,
+          593,
+          241
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 568.9247058823529,
+        "cy": 232.54588235294116
+      },
+      "handsScreen": {
+        "giver": [
+          551.5,
+          249.5
+        ],
+        "receiver": [
+          596.5,
+          241.7
+        ]
+      },
+      "distGiver": 24.32,
+      "distReceiver": 29.04,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.19,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 68.45
+    },
+    {
+      "frame": 73,
+      "candidates": 2,
+      "cup": {
+        "px": 422,
+        "bbox": [
+          546,
+          224,
+          593,
+          241
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 568.760663507109,
+        "cy": 232.521327014218
+      },
+      "handsScreen": {
+        "giver": [
+          551.5,
+          249.3
+        ],
+        "receiver": [
+          596.4,
+          241.5
+        ]
+      },
+      "distGiver": 24.11,
+      "distReceiver": 29.06,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.21,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 68.42
+    },
+    {
+      "frame": 74,
+      "candidates": 2,
+      "cup": {
+        "px": 421,
+        "bbox": [
+          546,
+          224,
+          593,
+          241
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 568.8052256532067,
+        "cy": 232.50118764845607
+      },
+      "handsScreen": {
+        "giver": [
+          551.3,
+          249.1
+        ],
+        "receiver": [
+          596.3,
+          241.3
+        ]
+      },
+      "distGiver": 24.12,
+      "distReceiver": 28.87,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.2,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 68.49
+    },
+    {
+      "frame": 75,
+      "candidates": 2,
+      "cup": {
+        "px": 432,
+        "bbox": [
+          546,
+          223,
+          593,
+          241
+        ],
+        "w": 48,
+        "h": 19,
+        "cx": 568.7407407407408,
+        "cy": 231.77314814814815
+      },
+      "handsScreen": {
+        "giver": [
+          551.1,
+          248.9
+        ],
+        "receiver": [
+          596.2,
+          241.1
+        ]
+      },
+      "distGiver": 24.61,
+      "distReceiver": 28.99,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.18,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 68.67
+    },
+    {
+      "frame": 76,
+      "candidates": 2,
+      "cup": {
+        "px": 428,
+        "bbox": [
+          546,
+          223,
+          592,
+          240
+        ],
+        "w": 47,
+        "h": 18,
+        "cx": 568.2242990654206,
+        "cy": 231.7429906542056
+      },
+      "handsScreen": {
+        "giver": [
+          550.8,
+          248.7
+        ],
+        "receiver": [
+          596.1,
+          240.9
+        ]
+      },
+      "distGiver": 24.35,
+      "distReceiver": 29.33,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.2,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 68.95
+    },
+    {
+      "frame": 77,
+      "candidates": 2,
+      "cup": {
+        "px": 428,
+        "bbox": [
+          546,
+          223,
+          592,
+          240
+        ],
+        "w": 47,
+        "h": 18,
+        "cx": 568.2242990654206,
+        "cy": 231.7429906542056
+      },
+      "handsScreen": {
+        "giver": [
+          550.4,
+          248.6
+        ],
+        "receiver": [
+          596.0,
+          240.7
+        ]
+      },
+      "distGiver": 24.51,
+      "distReceiver": 29.17,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.19,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 69.33
+    },
+    {
+      "frame": 78,
+      "candidates": 2,
+      "cup": {
+        "px": 434,
+        "bbox": [
+          545,
+          223,
+          592,
+          240
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 567.7096774193549,
+        "cy": 231.69354838709677
+      },
+      "handsScreen": {
+        "giver": [
+          550.1,
+          248.5
+        ],
+        "receiver": [
+          595.9,
+          240.5
+        ]
+      },
+      "distGiver": 24.39,
+      "distReceiver": 29.52,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.21,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 69.78
+    },
+    {
+      "frame": 79,
+      "candidates": 2,
+      "cup": {
+        "px": 432,
+        "bbox": [
+          545,
+          223,
+          592,
+          240
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 567.613425925926,
+        "cy": 231.66666666666666
+      },
+      "handsScreen": {
+        "giver": [
+          549.6,
+          248.5
+        ],
+        "receiver": [
+          595.8,
+          240.4
+        ]
+      },
+      "distGiver": 24.61,
+      "distReceiver": 29.5,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.2,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 70.29
+    },
+    {
+      "frame": 80,
+      "candidates": 2,
+      "cup": {
+        "px": 430,
+        "bbox": [
+          544,
+          223,
+          591,
+          240
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 566.8023255813954,
+        "cy": 231.74651162790698
+      },
+      "handsScreen": {
+        "giver": [
+          549.2,
+          248.5
+        ],
+        "receiver": [
+          595.7,
+          240.2
+        ]
+      },
+      "distGiver": 24.27,
+      "distReceiver": 30.15,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.24,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 70.83
+    },
+    {
+      "frame": 81,
+      "candidates": 1,
+      "cup": {
+        "px": 432,
+        "bbox": [
+          544,
+          223,
+          590,
+          240
+        ],
+        "w": 47,
+        "h": 18,
+        "cx": 566.5486111111111,
+        "cy": 231.78472222222223
+      },
+      "handsScreen": {
+        "giver": [
+          548.8,
+          248.5
+        ],
+        "receiver": [
+          595.7,
+          240.1
+        ]
+      },
+      "distGiver": 24.38,
+      "distReceiver": 30.3,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.24,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 71.39
+    },
+    {
+      "frame": 82,
+      "candidates": 1,
+      "cup": {
+        "px": 433,
+        "bbox": [
+          544,
+          223,
+          590,
+          240
+        ],
+        "w": 47,
+        "h": 18,
+        "cx": 566.5011547344111,
+        "cy": 231.8036951501155
+      },
+      "handsScreen": {
+        "giver": [
+          548.5,
+          248.6
+        ],
+        "receiver": [
+          595.6,
+          240.1
+        ]
+      },
+      "distGiver": 24.68,
+      "distReceiver": 30.3,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.23,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 71.94
+    },
+    {
+      "frame": 83,
+      "candidates": 1,
+      "cup": {
+        "px": 440,
+        "bbox": [
+          543,
+          223,
+          590,
+          240
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 566.0068181818182,
+        "cy": 231.77045454545456
+      },
+      "handsScreen": {
+        "giver": [
+          548.1,
+          248.8
+        ],
+        "receiver": [
+          595.6,
+          240.1
+        ]
+      },
+      "distGiver": 24.68,
+      "distReceiver": 30.76,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.25,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 72.46
+    },
+    {
+      "frame": 84,
+      "candidates": 1,
+      "cup": {
+        "px": 441,
+        "bbox": [
+          543,
+          223,
+          590,
+          240
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 565.8639455782313,
+        "cy": 231.79138321995464
+      },
+      "handsScreen": {
+        "giver": [
+          547.9,
+          248.9
+        ],
+        "receiver": [
+          595.4,
+          240.4
+        ]
+      },
+      "distGiver": 24.78,
+      "distReceiver": 30.72,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.24,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 72.27
+    },
+    {
+      "frame": 85,
+      "candidates": 2,
+      "cup": {
+        "px": 427,
+        "bbox": [
+          543,
+          224,
+          590,
+          241
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 565.9531615925058,
+        "cy": 232.60187353629976
+      },
+      "handsScreen": {
+        "giver": [
+          547.7,
+          249.1
+        ],
+        "receiver": [
+          593.8,
+          242.2
+        ]
+      },
+      "distGiver": 24.6,
+      "distReceiver": 29.45,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.2,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 69.92
+    },
+    {
+      "frame": 86,
+      "candidates": 1,
+      "cup": {
+        "px": 438,
+        "bbox": [
+          542,
+          224,
+          592,
+          241
+        ],
+        "w": 51,
+        "h": 18,
+        "cx": 565.7579908675799,
+        "cy": 232.73059360730593
+      },
+      "handsScreen": {
+        "giver": [
+          547.5,
+          249.3
+        ],
+        "receiver": [
+          592.3,
+          243.9
+        ]
+      },
+      "distGiver": 24.63,
+      "distReceiver": 28.83,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.17,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 67.67
+    },
+    {
+      "frame": 87,
+      "candidates": 1,
+      "cup": {
+        "px": 447,
+        "bbox": [
+          542,
+          224,
+          594,
+          241
+        ],
+        "w": 53,
+        "h": 18,
+        "cx": 566.0559284116331,
+        "cy": 232.84116331096197
+      },
+      "handsScreen": {
+        "giver": [
+          547.4,
+          249.5
+        ],
+        "receiver": [
+          590.9,
+          245.5
+        ]
+      },
+      "distGiver": 25.0,
+      "distReceiver": 27.93,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.12,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 65.51
+    },
+    {
+      "frame": 88,
+      "candidates": 1,
+      "cup": {
+        "px": 446,
+        "bbox": [
+          542,
+          224,
+          594,
+          242
+        ],
+        "w": 53,
+        "h": 19,
+        "cx": 566.322869955157,
+        "cy": 233.46636771300447
+      },
+      "handsScreen": {
+        "giver": [
+          547.4,
+          249.8
+        ],
+        "receiver": [
+          590.2,
+          246.5
+        ]
+      },
+      "distGiver": 24.94,
+      "distReceiver": 27.2,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.09,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 64.34
+    },
+    {
+      "frame": 89,
+      "candidates": 1,
+      "cup": {
+        "px": 450,
+        "bbox": [
+          542,
+          224,
+          595,
+          242
+        ],
+        "w": 54,
+        "h": 19,
+        "cx": 566.3466666666667,
+        "cy": 233.52444444444444
+      },
+      "handsScreen": {
+        "giver": [
+          547.5,
+          250.0
+        ],
+        "receiver": [
+          590.3,
+          246.7
+        ]
+      },
+      "distGiver": 25.01,
+      "distReceiver": 27.31,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.09,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 64.33
+    },
+    {
+      "frame": 90,
+      "candidates": 1,
+      "cup": {
+        "px": 447,
+        "bbox": [
+          543,
+          224,
+          595,
+          242
+        ],
+        "w": 53,
+        "h": 19,
+        "cx": 566.7158836689038,
+        "cy": 233.4586129753915
+      },
+      "handsScreen": {
+        "giver": [
+          547.7,
+          250.2
+        ],
+        "receiver": [
+          590.4,
+          246.9
+        ]
+      },
+      "distGiver": 25.35,
+      "distReceiver": 27.18,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.07,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 64.2
+    },
+    {
+      "frame": 91,
+      "candidates": 1,
+      "cup": {
+        "px": 450,
+        "bbox": [
+          543,
+          225,
+          594,
+          242
+        ],
+        "w": 52,
+        "h": 18,
+        "cx": 566.7977777777778,
+        "cy": 233.88444444444445
+      },
+      "handsScreen": {
+        "giver": [
+          547.9,
+          250.4
+        ],
+        "receiver": [
+          590.4,
+          247.1
+        ]
+      },
+      "distGiver": 25.08,
+      "distReceiver": 27.07,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.08,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 63.96
+    },
+    {
+      "frame": 92,
+      "candidates": 1,
+      "cup": {
+        "px": 453,
+        "bbox": [
+          543,
+          225,
+          594,
+          242
+        ],
+        "w": 52,
+        "h": 18,
+        "cx": 566.9558498896247,
+        "cy": 233.92273730684326
+      },
+      "handsScreen": {
+        "giver": [
+          548.2,
+          250.6
+        ],
+        "receiver": [
+          590.5,
+          247.3
+        ]
+      },
+      "distGiver": 25.06,
+      "distReceiver": 27.08,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.08,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 63.62
+    },
+    {
+      "frame": 93,
+      "candidates": 1,
+      "cup": {
+        "px": 451,
+        "bbox": [
+          544,
+          225,
+          595,
+          242
+        ],
+        "w": 52,
+        "h": 18,
+        "cx": 567.3170731707318,
+        "cy": 233.9379157427938
+      },
+      "handsScreen": {
+        "giver": [
+          548.6,
+          250.7
+        ],
+        "receiver": [
+          590.6,
+          247.5
+        ]
+      },
+      "distGiver": 25.14,
+      "distReceiver": 26.91,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.07,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 63.2
+    },
+    {
+      "frame": 94,
+      "candidates": 1,
+      "cup": {
+        "px": 446,
+        "bbox": [
+          544,
+          225,
+          595,
+          243
+        ],
+        "w": 52,
+        "h": 19,
+        "cx": 567.5874439461884,
+        "cy": 233.93273542600897
+      },
+      "handsScreen": {
+        "giver": [
+          549.0,
+          250.8
+        ],
+        "receiver": [
+          591.8,
+          246.5
+        ]
+      },
+      "distGiver": 25.12,
+      "distReceiver": 27.29,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.09,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 64.56
+    },
+    {
+      "frame": 95,
+      "candidates": 1,
+      "cup": {
+        "px": 438,
+        "bbox": [
+          544,
+          225,
+          593,
+          242
+        ],
+        "w": 50,
+        "h": 18,
+        "cx": 567.2351598173516,
+        "cy": 233.84246575342465
+      },
+      "handsScreen": {
+        "giver": [
+          549.4,
+          250.8
+        ],
+        "receiver": [
+          593.4,
+          245.2
+        ]
+      },
+      "distGiver": 24.65,
+      "distReceiver": 28.49,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.16,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 66.55
+    },
+    {
+      "frame": 96,
+      "candidates": 2,
+      "cup": {
+        "px": 208,
+        "bbox": [
+          554,
+          245,
+          603,
+          267
+        ],
+        "w": 50,
+        "h": 23,
+        "cx": 577.6778846153846,
+        "cy": 260.6105769230769
+      },
+      "handsScreen": {
+        "giver": [
+          550.0,
+          250.8
+        ],
+        "receiver": [
+          595.1,
+          243.7
+        ]
+      },
+      "distGiver": 29.35,
+      "distReceiver": 24.26,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.21,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 68.41
+    },
+    {
+      "frame": 97,
+      "candidates": 2,
+      "cup": {
+        "px": 432,
+        "bbox": [
+          546,
+          225,
+          593,
+          243
+        ],
+        "w": 48,
+        "h": 19,
+        "cx": 568.7314814814815,
+        "cy": 233.79166666666666
+      },
+      "handsScreen": {
+        "giver": [
+          551.2,
+          250.9
+        ],
+        "receiver": [
+          596.8,
+          242.5
+        ]
+      },
+      "distGiver": 24.51,
+      "distReceiver": 29.37,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.2,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 69.59
+    },
+    {
+      "frame": 98,
+      "candidates": 2,
+      "cup": {
+        "px": 413,
+        "bbox": [
+          548,
+          226,
+          595,
+          243
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 570.4866828087168,
+        "cy": 234.46489104116222
+      },
+      "handsScreen": {
+        "giver": [
+          553.6,
+          251.1
+        ],
+        "receiver": [
+          597.4,
+          243.3
+        ]
+      },
+      "distGiver": 23.71,
+      "distReceiver": 28.35,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.2,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 66.76
+    },
+    {
+      "frame": 99,
+      "candidates": 2,
+      "cup": {
+        "px": 411,
+        "bbox": [
+          552,
+          226,
+          599,
+          243
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 574.1143552311436,
+        "cy": 234.45985401459853
+      },
+      "handsScreen": {
+        "giver": [
+          557.0,
+          251.4
+        ],
+        "receiver": [
+          598.2,
+          244.8
+        ]
+      },
+      "distGiver": 24.09,
+      "distReceiver": 26.22,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.09,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 62.64
+    },
+    {
+      "frame": 100,
+      "candidates": 2,
+      "cup": {
+        "px": 411,
+        "bbox": [
+          556,
+          226,
+          603,
+          244
+        ],
+        "w": 48,
+        "h": 19,
+        "cx": 578.1435523114355,
+        "cy": 234.97323600973235
+      },
+      "handsScreen": {
+        "giver": [
+          561.2,
+          251.8
+        ],
+        "receiver": [
+          599.3,
+          246.6
+        ]
+      },
+      "distGiver": 23.89,
+      "distReceiver": 24.16,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.01,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 57.7
+    },
+    {
+      "frame": 101,
+      "candidates": 2,
+      "cup": {
+        "px": 416,
+        "bbox": [
+          561,
+          226,
+          607,
+          244
+        ],
+        "w": 47,
+        "h": 19,
+        "cx": 582.8028846153846,
+        "cy": 235.09134615384616
+      },
+      "handsScreen": {
+        "giver": [
+          566.0,
+          252.3
+        ],
+        "receiver": [
+          600.7,
+          248.8
+        ]
+      },
+      "distGiver": 24.04,
+      "distReceiver": 22.56,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.07,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 52.27
+    },
+    {
+      "frame": 102,
+      "candidates": 2,
+      "cup": {
+        "px": 415,
+        "bbox": [
+          566,
+          227,
+          612,
+          245
+        ],
+        "w": 47,
+        "h": 19,
+        "cx": 587.7277108433735,
+        "cy": 235.6457831325301
+      },
+      "handsScreen": {
+        "giver": [
+          571.3,
+          252.9
+        ],
+        "receiver": [
+          602.4,
+          251.3
+        ]
+      },
+      "distGiver": 23.81,
+      "distReceiver": 21.48,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.11,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 46.72
+    },
+    {
+      "frame": 103,
+      "candidates": 2,
+      "cup": {
+        "px": 394,
+        "bbox": [
+          572,
+          228,
+          617,
+          245
+        ],
+        "w": 46,
+        "h": 18,
+        "cx": 592.005076142132,
+        "cy": 236.31218274111674
+      },
+      "handsScreen": {
+        "giver": [
+          576.8,
+          253.5
+        ],
+        "receiver": [
+          604.4,
+          254.1
+        ]
+      },
+      "distGiver": 22.94,
+      "distReceiver": 21.69,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.06,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 41.44
+    },
+    {
+      "frame": 104,
+      "candidates": 2,
+      "cup": {
+        "px": 374,
+        "bbox": [
+          578,
+          228,
+          622,
+          246
+        ],
+        "w": 45,
+        "h": 19,
+        "cx": 596.8048128342245,
+        "cy": 236.74598930481284
+      },
+      "handsScreen": {
+        "giver": [
+          582.3,
+          254.1
+        ],
+        "receiver": [
+          606.6,
+          257.1
+        ]
+      },
+      "distGiver": 22.59,
+      "distReceiver": 22.59,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.0,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 36.83
+    },
+    {
+      "frame": 105,
+      "candidates": 2,
+      "cup": {
+        "px": 419,
+        "bbox": [
+          582,
+          229,
+          629,
+          246
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 603.8305489260143,
+        "cy": 237.52267303102624
+      },
+      "handsScreen": {
+        "giver": [
+          587.1,
+          254.6
+        ],
+        "receiver": [
+          610.7,
+          258.3
+        ]
+      },
+      "distGiver": 23.87,
+      "distReceiver": 21.85,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.09,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 106,
+      "candidates": 2,
+      "cup": {
+        "px": 422,
+        "bbox": [
+          587,
+          230,
+          633,
+          247
+        ],
+        "w": 47,
+        "h": 18,
+        "cx": 609.3104265402843,
+        "cy": 238.4478672985782
+      },
+      "handsScreen": {
+        "giver": [
+          592.2,
+          255.2
+        ],
+        "receiver": [
+          615.8,
+          258.9
+        ]
+      },
+      "distGiver": 23.89,
+      "distReceiver": 21.41,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.12,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 107,
+      "candidates": 1,
+      "cup": {
+        "px": 433,
+        "bbox": [
+          592,
+          230,
+          639,
+          247
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 614.1062355658198,
+        "cy": 239.0623556581986
+      },
+      "handsScreen": {
+        "giver": [
+          596.9,
+          255.7
+        ],
+        "receiver": [
+          620.4,
+          259.4
+        ]
+      },
+      "distGiver": 23.96,
+      "distReceiver": 21.3,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.12,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 108,
+      "candidates": 1,
+      "cup": {
+        "px": 437,
+        "bbox": [
+          596,
+          230,
+          644,
+          248
+        ],
+        "w": 49,
+        "h": 19,
+        "cx": 618.3112128146453,
+        "cy": 239.2173913043478
+      },
+      "handsScreen": {
+        "giver": [
+          600.9,
+          256.2
+        ],
+        "receiver": [
+          624.4,
+          259.9
+        ]
+      },
+      "distGiver": 24.35,
+      "distReceiver": 21.56,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.13,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 109,
+      "candidates": 1,
+      "cup": {
+        "px": 433,
+        "bbox": [
+          599,
+          231,
+          647,
+          248
+        ],
+        "w": 49,
+        "h": 18,
+        "cx": 621.769053117783,
+        "cy": 239.78060046189375
+      },
+      "handsScreen": {
+        "giver": [
+          604.0,
+          256.6
+        ],
+        "receiver": [
+          627.6,
+          260.3
+        ]
+      },
+      "distGiver": 24.45,
+      "distReceiver": 21.33,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.15,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 110,
+      "candidates": 1,
+      "cup": {
+        "px": 436,
+        "bbox": [
+          601,
+          231,
+          649,
+          248
+        ],
+        "w": 49,
+        "h": 18,
+        "cx": 623.8990825688073,
+        "cy": 239.795871559633
+      },
+      "handsScreen": {
+        "giver": [
+          606.2,
+          256.9
+        ],
+        "receiver": [
+          629.8,
+          260.6
+        ]
+      },
+      "distGiver": 24.61,
+      "distReceiver": 21.64,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.14,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 111,
+      "candidates": 1,
+      "cup": {
+        "px": 425,
+        "bbox": [
+          602,
+          232,
+          649,
+          249
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 624.9317647058823,
+        "cy": 240.49411764705883
+      },
+      "handsScreen": {
+        "giver": [
+          607.3,
+          257.1
+        ],
+        "receiver": [
+          630.8,
+          260.8
+        ]
+      },
+      "distGiver": 24.25,
+      "distReceiver": 21.15,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.15,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 112,
+      "candidates": 1,
+      "cup": {
+        "px": 426,
+        "bbox": [
+          602,
+          232,
+          649,
+          249
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 624.8826291079812,
+        "cy": 240.5117370892019
+      },
+      "handsScreen": {
+        "giver": [
+          607.1,
+          257.2
+        ],
+        "receiver": [
+          630.7,
+          260.9
+        ]
+      },
+      "distGiver": 24.36,
+      "distReceiver": 21.16,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.15,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 113,
+      "candidates": 1,
+      "cup": {
+        "px": 425,
+        "bbox": [
+          602,
+          232,
+          648,
+          249
+        ],
+        "w": 47,
+        "h": 18,
+        "cx": 624.2705882352941,
+        "cy": 240.46117647058824
+      },
+      "handsScreen": {
+        "giver": [
+          606.7,
+          257.2
+        ],
+        "receiver": [
+          630.3,
+          260.9
+        ]
+      },
+      "distGiver": 24.28,
+      "distReceiver": 21.33,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.14,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 114,
+      "candidates": 1,
+      "cup": {
+        "px": 427,
+        "bbox": [
+          602,
+          232,
+          648,
+          249
+        ],
+        "w": 47,
+        "h": 18,
+        "cx": 624.0843091334895,
+        "cy": 240.50819672131146
+      },
+      "handsScreen": {
+        "giver": [
+          606.4,
+          257.4
+        ],
+        "receiver": [
+          629.9,
+          261.0
+        ]
+      },
+      "distGiver": 24.46,
+      "distReceiver": 21.34,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.15,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 115,
+      "candidates": 1,
+      "cup": {
+        "px": 432,
+        "bbox": [
+          601,
+          232,
+          648,
+          249
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 623.8611111111111,
+        "cy": 240.55092592592592
+      },
+      "handsScreen": {
+        "giver": [
+          606.0,
+          257.5
+        ],
+        "receiver": [
+          629.6,
+          261.2
+        ]
+      },
+      "distGiver": 24.6,
+      "distReceiver": 21.42,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.15,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 116,
+      "candidates": 1,
+      "cup": {
+        "px": 431,
+        "bbox": [
+          601,
+          232,
+          648,
+          249
+        ],
+        "w": 48,
+        "h": 18,
+        "cx": 623.8120649651972,
+        "cy": 240.538283062645
+      },
+      "handsScreen": {
+        "giver": [
+          605.8,
+          257.7
+        ],
+        "receiver": [
+          629.3,
+          261.4
+        ]
+      },
+      "distGiver": 24.89,
+      "distReceiver": 21.55,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.15,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 117,
+      "candidates": 1,
+      "cup": {
+        "px": 426,
+        "bbox": [
+          600,
+          232,
+          648,
+          249
+        ],
+        "w": 49,
+        "h": 18,
+        "cx": 622.9788732394367,
+        "cy": 241.1056338028169
+      },
+      "handsScreen": {
+        "giver": [
+          605.6,
+          257.9
+        ],
+        "receiver": [
+          629.1,
+          261.6
+        ]
+      },
+      "distGiver": 24.18,
+      "distReceiver": 21.38,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.13,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 118,
+      "candidates": 1,
+      "cup": {
+        "px": 427,
+        "bbox": [
+          600,
+          232,
+          648,
+          249
+        ],
+        "w": 49,
+        "h": 18,
+        "cx": 622.9320843091335,
+        "cy": 241.12412177985948
+      },
+      "handsScreen": {
+        "giver": [
+          605.5,
+          258.1
+        ],
+        "receiver": [
+          629.0,
+          261.8
+        ]
+      },
+      "distGiver": 24.37,
+      "distReceiver": 21.56,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "ratio": 1.13,
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null,
+      "truth_gapPx": 35.74
+    },
+    {
+      "frame": 119,
+      "candidates": 1,
+      "cup": {
+        "px": 820,
+        "bbox": [
+          600,
+          232,
+          659,
+          275
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 627.409756097561,
+        "cy": 250.7390243902439
+      },
+      "handsScreen": {
+        "giver": [
+          604.3,
+          259.0
+        ],
+        "receiver": [
+          629.1,
+          262.0
+        ]
+      },
+      "distGiver": 24.54,
+      "distReceiver": 11.34,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 2.16,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 37.47
+    },
+    {
+      "frame": 120,
+      "candidates": 1,
+      "cup": {
+        "px": 833,
+        "bbox": [
+          602,
+          232,
+          661,
+          275
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 629.593037214886,
+        "cy": 251.04801920768307
+      },
+      "handsScreen": {
+        "giver": [
+          598.7,
+          262.7
+        ],
+        "receiver": [
+          630.6,
+          261.5
+        ]
+      },
+      "distGiver": 32.99,
+      "distReceiver": 10.48,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 3.15,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 47.91
+    },
+    {
+      "frame": 121,
+      "candidates": 1,
+      "cup": {
+        "px": 830,
+        "bbox": [
+          605,
+          231,
+          663,
+          273
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 632.333734939759,
+        "cy": 249.50361445783133
+      },
+      "handsScreen": {
+        "giver": [
+          593.1,
+          266.3
+        ],
+        "receiver": [
+          633.4,
+          260.5
+        ]
+      },
+      "distGiver": 42.65,
+      "distReceiver": 11.09,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 3.85,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 61.06
+    },
+    {
+      "frame": 122,
+      "candidates": 1,
+      "cup": {
+        "px": 820,
+        "bbox": [
+          608,
+          230,
+          667,
+          272
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 635.4329268292682,
+        "cy": 248.25975609756097
+      },
+      "handsScreen": {
+        "giver": [
+          587.5,
+          269.9
+        ],
+        "receiver": [
+          637.1,
+          259.2
+        ]
+      },
+      "distGiver": 52.57,
+      "distReceiver": 11.09,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 4.74,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 76.06
+    },
+    {
+      "frame": 123,
+      "candidates": 1,
+      "cup": {
+        "px": 821,
+        "bbox": [
+          613,
+          228,
+          671,
+          271
+        ],
+        "w": 59,
+        "h": 44,
+        "cx": 640.2253349573691,
+        "cy": 246.7917174177832
+      },
+      "handsScreen": {
+        "giver": [
+          581.9,
+          273.5
+        ],
+        "receiver": [
+          641.4,
+          257.6
+        ]
+      },
+      "distGiver": 64.14,
+      "distReceiver": 10.87,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 5.9,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 92.3
+    },
+    {
+      "frame": 124,
+      "candidates": 1,
+      "cup": {
+        "px": 828,
+        "bbox": [
+          618,
+          226,
+          676,
+          269
+        ],
+        "w": 59,
+        "h": 44,
+        "cx": 644.786231884058,
+        "cy": 244.80193236714976
+      },
+      "handsScreen": {
+        "giver": [
+          576.3,
+          277.1
+        ],
+        "receiver": [
+          646.0,
+          255.8
+        ]
+      },
+      "distGiver": 75.71,
+      "distReceiver": 11.05,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 6.85,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 109.31
+    },
+    {
+      "frame": 125,
+      "candidates": 1,
+      "cup": {
+        "px": 828,
+        "bbox": [
+          622,
+          224,
+          681,
+          267
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 649.536231884058,
+        "cy": 242.95652173913044
+      },
+      "handsScreen": {
+        "giver": [
+          570.7,
+          280.8
+        ],
+        "receiver": [
+          650.8,
+          253.9
+        ]
+      },
+      "distGiver": 87.41,
+      "distReceiver": 11.07,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 7.9,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 126.69
+    },
+    {
+      "frame": 126,
+      "candidates": 1,
+      "cup": {
+        "px": 834,
+        "bbox": [
+          627,
+          223,
+          685,
+          265
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 654.3741007194244,
+        "cy": 241.58992805755395
+      },
+      "handsScreen": {
+        "giver": [
+          565.1,
+          284.4
+        ],
+        "receiver": [
+          655.5,
+          252.3
+        ]
+      },
+      "distGiver": 98.97,
+      "distReceiver": 10.73,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 9.22,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 143.91
+    },
+    {
+      "frame": 127,
+      "candidates": 1,
+      "cup": {
+        "px": 836,
+        "bbox": [
+          631,
+          222,
+          689,
+          264
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 658.5227272727273,
+        "cy": 240.41507177033492
+      },
+      "handsScreen": {
+        "giver": [
+          559.5,
+          288.0
+        ],
+        "receiver": [
+          659.6,
+          250.8
+        ]
+      },
+      "distGiver": 109.83,
+      "distReceiver": 10.43,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 10.53,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 160.2
+    },
+    {
+      "frame": 128,
+      "candidates": 1,
+      "cup": {
+        "px": 832,
+        "bbox": [
+          634,
+          220,
+          693,
+          263
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 661.6237980769231,
+        "cy": 239.0625
+      },
+      "handsScreen": {
+        "giver": [
+          554.3,
+          291.4
+        ],
+        "receiver": [
+          662.8,
+          249.6
+        ]
+      },
+      "distGiver": 119.37,
+      "distReceiver": 10.63,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 11.23,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 174.28
+    },
+    {
+      "frame": 129,
+      "candidates": 1,
+      "cup": {
+        "px": 836,
+        "bbox": [
+          636,
+          220,
+          695,
+          262
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 663.5299043062201,
+        "cy": 238.52272727272728
+      },
+      "handsScreen": {
+        "giver": [
+          551.8,
+          293.0
+        ],
+        "receiver": [
+          664.5,
+          248.9
+        ]
+      },
+      "distGiver": 124.29,
+      "distReceiver": 10.45,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 11.89,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 181.54
+    },
+    {
+      "frame": 130,
+      "candidates": 1,
+      "cup": {
+        "px": 820,
+        "bbox": [
+          636,
+          219,
+          695,
+          261
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 663.4975609756098,
+        "cy": 237.5487804878049
+      },
+      "handsScreen": {
+        "giver": [
+          550.8,
+          293.7
+        ],
+        "receiver": [
+          664.9,
+          248.7
+        ]
+      },
+      "distGiver": 125.89,
+      "distReceiver": 11.22,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 11.22,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 184.03
+    },
+    {
+      "frame": 131,
+      "candidates": 1,
+      "cup": {
+        "px": 838,
+        "bbox": [
+          637,
+          219,
+          695,
+          261
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 664.4081145584726,
+        "cy": 237.73508353221956
+      },
+      "handsScreen": {
+        "giver": [
+          550.4,
+          293.9
+        ],
+        "receiver": [
+          665.3,
+          248.5
+        ]
+      },
+      "distGiver": 127.1,
+      "distReceiver": 10.8,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 11.77,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 185.3
+    },
+    {
+      "frame": 132,
+      "candidates": 1,
+      "cup": {
+        "px": 835,
+        "bbox": [
+          637,
+          219,
+          695,
+          261
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 664.3736526946108,
+        "cy": 237.70538922155689
+      },
+      "handsScreen": {
+        "giver": [
+          550.2,
+          294.0
+        ],
+        "receiver": [
+          665.7,
+          248.4
+        ]
+      },
+      "distGiver": 127.28,
+      "distReceiver": 10.74,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 11.85,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 186.2
+    },
+    {
+      "frame": 133,
+      "candidates": 1,
+      "cup": {
+        "px": 835,
+        "bbox": [
+          638,
+          219,
+          696,
+          261
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 664.777245508982,
+        "cy": 237.77005988023953
+      },
+      "handsScreen": {
+        "giver": [
+          550.2,
+          294.1
+        ],
+        "receiver": [
+          666.1,
+          248.3
+        ]
+      },
+      "distGiver": 127.69,
+      "distReceiver": 10.59,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "ratio": 12.06,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": 186.96
+    },
+    {
+      "frame": 134,
+      "candidates": 1,
+      "cup": {
+        "px": 834,
+        "bbox": [
+          638,
+          219,
+          697,
+          261
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 665.7134292565947,
+        "cy": 237.7601918465228
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          666.5,
+          248.2
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.51,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 135,
+      "candidates": 1,
+      "cup": {
+        "px": 832,
+        "bbox": [
+          638,
+          219,
+          697,
+          261
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 665.6862980769231,
+        "cy": 237.73677884615384
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          667.0,
+          248.3
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.6,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 136,
+      "candidates": 1,
+      "cup": {
+        "px": 840,
+        "bbox": [
+          639,
+          219,
+          697,
+          261
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 666.4761904761905,
+        "cy": 237.76190476190476
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          667.4,
+          248.3
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.6,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 137,
+      "candidates": 1,
+      "cup": {
+        "px": 837,
+        "bbox": [
+          640,
+          219,
+          698,
+          261
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 666.8279569892474,
+        "cy": 237.76224611708483
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          667.8,
+          248.4
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.72,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 138,
+      "candidates": 1,
+      "cup": {
+        "px": 829,
+        "bbox": [
+          640,
+          219,
+          698,
+          261
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 666.7394451145959,
+        "cy": 237.6248492159228
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          668.2,
+          248.6
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 11.07,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 139,
+      "candidates": 1,
+      "cup": {
+        "px": 841,
+        "bbox": [
+          640,
+          220,
+          699,
+          262
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 667.6587395957193,
+        "cy": 238.5933412604043
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          668.5,
+          248.8
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.24,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 140,
+      "candidates": 1,
+      "cup": {
+        "px": 834,
+        "bbox": [
+          640,
+          220,
+          699,
+          262
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 667.5791366906475,
+        "cy": 238.48561151079136
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          668.7,
+          249.0
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.6,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 141,
+      "candidates": 1,
+      "cup": {
+        "px": 828,
+        "bbox": [
+          640,
+          220,
+          699,
+          262
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 667.5446859903382,
+        "cy": 238.36352657004832
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          668.8,
+          249.3
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.99,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 142,
+      "candidates": 1,
+      "cup": {
+        "px": 838,
+        "bbox": [
+          640,
+          220,
+          699,
+          263
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 667.7231503579952,
+        "cy": 239.1491646778043
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          668.9,
+          249.5
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.45,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 143,
+      "candidates": 1,
+      "cup": {
+        "px": 837,
+        "bbox": [
+          640,
+          220,
+          699,
+          263
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 667.7144563918757,
+        "cy": 239.1278375149343
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          668.8,
+          249.8
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.72,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 144,
+      "candidates": 1,
+      "cup": {
+        "px": 834,
+        "bbox": [
+          640,
+          220,
+          699,
+          263
+        ],
+        "w": 60,
+        "h": 44,
+        "cx": 667.720623501199,
+        "cy": 239.0587529976019
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          668.7,
+          250.0
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 11.02,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 145,
+      "candidates": 1,
+      "cup": {
+        "px": 838,
+        "bbox": [
+          640,
+          221,
+          699,
+          263
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 667.727923627685,
+        "cy": 239.85918854415274
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          668.5,
+          250.3
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.43,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 146,
+      "candidates": 1,
+      "cup": {
+        "px": 832,
+        "bbox": [
+          640,
+          221,
+          698,
+          263
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 666.8293269230769,
+        "cy": 239.65745192307693
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          668.2,
+          250.5
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.89,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 147,
+      "candidates": 1,
+      "cup": {
+        "px": 835,
+        "bbox": [
+          640,
+          221,
+          698,
+          263
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 666.8778443113772,
+        "cy": 239.68982035928144
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          667.8,
+          250.6
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.97,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 148,
+      "candidates": 1,
+      "cup": {
+        "px": 840,
+        "bbox": [
+          639,
+          222,
+          697,
+          264
+        ],
+        "w": 59,
+        "h": 43,
+        "cx": 666.5166666666667,
+        "cy": 240.50714285714287
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          667.4,
+          250.7
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.27,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 149,
+      "candidates": 1,
+      "cup": {
+        "px": 828,
+        "bbox": [
+          638,
+          222,
+          697,
+          264
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 665.445652173913,
+        "cy": 240.40338164251207
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          667.0,
+          250.8
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.52,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    },
+    {
+      "frame": 150,
+      "candidates": 1,
+      "cup": {
+        "px": 836,
+        "bbox": [
+          638,
+          222,
+          697,
+          264
+        ],
+        "w": 60,
+        "h": 43,
+        "cx": 665.5681818181819,
+        "cy": 240.5287081339713
+      },
+      "handsScreen": {
+        "giver": null,
+        "receiver": [
+          666.5,
+          250.8
+        ]
+      },
+      "distGiver": null,
+      "distReceiver": 10.34,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "ratio": null,
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup",
+      "truth_gapPx": null
+    }
+  ]
+}

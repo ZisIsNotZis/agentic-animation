@@ -1,0 +1,1249 @@
+{
+  "purpose": "per-frame stills f16-f150 of the offer_gaze_3259 beat, so the opening owner is on screen",
+  "window": {
+    "first": 16,
+    "last": 150,
+    "frames": 135,
+    "fps": 24,
+    "seconds": 5.625
+  },
+  "supersedesWindow": {
+    "first": 100,
+    "last": 150,
+    "why": "f100 begins after the receiver has already reached the cup, so it shows a tie from frame one"
+  },
+  "device": "cpu",
+  "browserExecutable": "/home/z/.cache/hypermaker-chrome/chrome-headless-shell-linux64/chrome-headless-shell",
+  "chromiumOptions": {
+    "gl": "swangle",
+    "enableMultiProcessOnLinux": true
+  },
+  "hardwareAcceleration": "disable",
+  "tmpdir": "/var/tmp",
+  "source": "/mnt/d/vibe/agentic-animation/.scratch/3176/offer/performance-B-offer.json",
+  "manifestPath": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/stage/episodes/performance-B.json",
+  "entry": "/mnt/d/vibe/agentic-animation/.scratch/3176/offer/cand/packages/studio/src/remotion/index.tsx",
+  "wallMs": 331598,
+  "frames": [
+    {
+      "frame": 16,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f016.png",
+      "bytes": 825546,
+      "ms": 13859,
+      "sha256": "ba01ab820e8ee4bd8aa2a9f32d7b4238d34385ec6d5e8d4c327080aa7f6bb1c2",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 17,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f017.png",
+      "bytes": 826043,
+      "ms": 2546,
+      "sha256": "ea07272b37f8613eff2b6722e05aa4c7816a87b0fcc7a7b1f118b3ab8915c79a",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 18,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f018.png",
+      "bytes": 825445,
+      "ms": 2393,
+      "sha256": "ca5280c4f4533bea3d652265b632020e2eae3309c0a81306f840909adc9906b0",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 19,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f019.png",
+      "bytes": 825854,
+      "ms": 2395,
+      "sha256": "7132a19ef603e3b4dfd6da0ca396dc40e5957e67397a7b49a6c641f1b92a8bbd",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 20,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f020.png",
+      "bytes": 825956,
+      "ms": 2454,
+      "sha256": "a9b8f7a8c47ae7fbc5c8405cb45ff513ec78d3223fd0da7cf64824c152826992",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 21,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f021.png",
+      "bytes": 826347,
+      "ms": 2426,
+      "sha256": "8232b04f45f3cbc756d9c32d1f2ca3101c45b88ee4fbc4ac309a615c4d7e97ed",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 22,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f022.png",
+      "bytes": 826553,
+      "ms": 2400,
+      "sha256": "520eb08292887bdab19d5e6070672ae1e419c106e522d345c03ad65d4cefebc4",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 23,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f023.png",
+      "bytes": 826806,
+      "ms": 2390,
+      "sha256": "728f695970356a2993133f8db9f948439cd181664969acdee10754798852428b",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 24,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f024.png",
+      "bytes": 826347,
+      "ms": 2387,
+      "sha256": "d903419807762d5ef64ddc98d8388672936918896422394b012108464e327aa1",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 25,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f025.png",
+      "bytes": 855559,
+      "ms": 2226,
+      "sha256": "91e7d48d361c0ae693de260dd41af3ef51429b23c52c396b24e614f6d3f2b1d9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 26,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f026.png",
+      "bytes": 855068,
+      "ms": 2394,
+      "sha256": "8e4dc32fdbc70e2e73cbc62e660ba83b5982abf51ffdd61cd5a3e9721cdec8c4",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 27,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f027.png",
+      "bytes": 854830,
+      "ms": 2187,
+      "sha256": "6108118f9efe47f84364b2c5542891443761abe19db23aaa0b4e934ed72d15c3",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 28,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f028.png",
+      "bytes": 825724,
+      "ms": 2281,
+      "sha256": "874ba92c80ac9089d93fd8c6a8480c8e155e24482eb665e8497aae0b9dac7e33",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 29,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f029.png",
+      "bytes": 825338,
+      "ms": 2196,
+      "sha256": "1108cbdf3b6cc1880b99a920eef911992613cd3dd2f06bbc87f87badb96b220c",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 30,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f030.png",
+      "bytes": 825032,
+      "ms": 2133,
+      "sha256": "0ce2da74cb6c8c34a8592f154d2eca8a46fa7ed369d61e7b4ae17d2bf28f9425",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 31,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f031.png",
+      "bytes": 824669,
+      "ms": 2112,
+      "sha256": "ef11dfca3a986afeabf7294d87790280e89189770f2b478ebc3e3ebea02bda8e",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 32,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f032.png",
+      "bytes": 824731,
+      "ms": 2113,
+      "sha256": "073c73c6b09943606d25642824543fbd209d8559050fe235a8c53f508e5db3bd",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 33,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f033.png",
+      "bytes": 825146,
+      "ms": 2236,
+      "sha256": "58c6f32ffe444c647e5cc6380c26e4853d346a3d368a65c0eb02b0f34e039819",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 34,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f034.png",
+      "bytes": 825299,
+      "ms": 2405,
+      "sha256": "f64fe914b603d96f46d664f7fa8928fe14c650311958f0b70b3106920e1fd90f",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 35,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f035.png",
+      "bytes": 825534,
+      "ms": 2467,
+      "sha256": "69fb9576302d3c0b426f6f95b084208d4fae3d13d4ee2c2838bbd6a412f2a64f",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 36,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f036.png",
+      "bytes": 824872,
+      "ms": 2541,
+      "sha256": "02ed1db144d8cbd5984609d0c4ebcd4f60192de44db1e87c82306f0b504a07f4",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 37,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f037.png",
+      "bytes": 824685,
+      "ms": 2375,
+      "sha256": "a883736d7e2891d88155e2610f618d2ab84ba8384ca7058f6d534b43a7e65322",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 38,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f038.png",
+      "bytes": 825391,
+      "ms": 2303,
+      "sha256": "8ad3cfd58a9af8cc9a1a8c330ba40669e8ebfd98f0c204b8bce53233718de79a",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 39,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f039.png",
+      "bytes": 825201,
+      "ms": 2235,
+      "sha256": "f571f98b0e34983579e8a9cc7971551b936b2387152acb7aa701b4b8415dded0",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 40,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f040.png",
+      "bytes": 824542,
+      "ms": 2380,
+      "sha256": "31aee169c914d0d1114d4e2df0da8d152c56e1ed312459fda6805a14292a06a9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 41,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f041.png",
+      "bytes": 824580,
+      "ms": 2315,
+      "sha256": "a0d5175651844b4901d3df1a6610d0931ef5975ac0053d88d33d8d47d21ced44",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 42,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f042.png",
+      "bytes": 824826,
+      "ms": 2280,
+      "sha256": "2807e5548afa92932b9bdeb84634069cbfca1c9d2b1995feac70d181753275fe",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 43,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f043.png",
+      "bytes": 824802,
+      "ms": 2341,
+      "sha256": "28cadb3a2c4de84fe7a0cf6d257f80bef365d9f0a2d8fc79a3a7f770c5dd75ac",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 44,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f044.png",
+      "bytes": 824853,
+      "ms": 2299,
+      "sha256": "20aa39025e84c44d8335ca1fbef31b44681089759f88fd4b78bf57b5135db1b4",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 45,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f045.png",
+      "bytes": 824842,
+      "ms": 2354,
+      "sha256": "35a0548843d2d62053143a01c553370ff112248a6971478b9efdfd2afa1e4a8b",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 46,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f046.png",
+      "bytes": 824588,
+      "ms": 2400,
+      "sha256": "1b13c79950136fdc2318024295cf34faffef08d977f0d73710ade29bf2bf284b",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 47,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f047.png",
+      "bytes": 824141,
+      "ms": 2333,
+      "sha256": "8a0ad05562a7739dcfd739c65c7e0f1afbab6b0705d76b985f0591bcefaac3d3",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 48,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f048.png",
+      "bytes": 823909,
+      "ms": 2297,
+      "sha256": "9a35418cba411ab780478ed3130dd911e914e39dd1fb05f7a83bdf8f663064e7",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 49,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f049.png",
+      "bytes": 824326,
+      "ms": 2385,
+      "sha256": "e56db3886412866266a1863b326e765f204de84e72d92311052d6e916737ad6f",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 50,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f050.png",
+      "bytes": 824532,
+      "ms": 2562,
+      "sha256": "518b19a2cd5df7781873954da5144e48bbc8708f81f39b531fef0537fd99105b",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 51,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f051.png",
+      "bytes": 824598,
+      "ms": 2528,
+      "sha256": "275b9131b2ef1c95804f459fced733859cef11fdd787a298e49748e520387256",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 52,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f052.png",
+      "bytes": 824847,
+      "ms": 2601,
+      "sha256": "8884c1ebf30e7009817be1afbecc7611c3a17b07a15334d2c4649c6bba3f8b3b",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 53,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f053.png",
+      "bytes": 824753,
+      "ms": 2549,
+      "sha256": "0d9d0ed8aab8053ec9996582130b721a3256b0559136f7d5f8c19c5abdf3b29c",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 54,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f054.png",
+      "bytes": 824528,
+      "ms": 2743,
+      "sha256": "8b4b00ee2f9f99e792d2cdd37f8bbdc1db60cb9d813a74506c1363bf5eaa6768",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 55,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f055.png",
+      "bytes": 825144,
+      "ms": 2607,
+      "sha256": "387599de5c6599ae2449ffd38da5d48d04402dd49135f4d92137667cfb7d7f7a",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 56,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f056.png",
+      "bytes": 825296,
+      "ms": 2537,
+      "sha256": "84fe6052c4ab37f557202f801c6f6e64a9b4933e7a7dcfc6f45bef7bead0fc5e",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 57,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f057.png",
+      "bytes": 825520,
+      "ms": 2560,
+      "sha256": "bca757d36af331230b2da0eb2a08891b7f9d0715b39de3169bd61541bf4145fc",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 58,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f058.png",
+      "bytes": 825387,
+      "ms": 2397,
+      "sha256": "23ecdf7d390367f1e6cfae5d0c62f2c40f7106aecabfa4924953a76cbe6c5e35",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 59,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f059.png",
+      "bytes": 825495,
+      "ms": 2524,
+      "sha256": "472d04e652c83d00250e50dc50fdd519eb7df3d8132850a701822147d5f79288",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 60,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f060.png",
+      "bytes": 825259,
+      "ms": 2604,
+      "sha256": "2d7a68939c67a4e857cb3bba9c88574b82ed26dc7f8bb22b0c1b3f796fc64cda",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 61,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f061.png",
+      "bytes": 853761,
+      "ms": 2458,
+      "sha256": "3fbd0ea2756957f893226b9591fc648f115543c1ecff15bad54aaf44b1293146",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 62,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f062.png",
+      "bytes": 853271,
+      "ms": 2552,
+      "sha256": "b02ffef03a4b44a9a63e4dc62fab83ae069eb0517a511a479eaab3638c3a810d",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 63,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f063.png",
+      "bytes": 853211,
+      "ms": 2474,
+      "sha256": "0ca9f9562b7ee3ddde5df1c8c4d5ee5cc29e42862b428868912c35835cdc7812",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 64,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f064.png",
+      "bytes": 852762,
+      "ms": 2400,
+      "sha256": "612369de649eb8a9f4fac44b8beefa300a216396bec346583b86f06edb0b364a",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 65,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f065.png",
+      "bytes": 852624,
+      "ms": 2680,
+      "sha256": "b5dc15ef14f0afd712be91ea9eda033a91c8b62aab655fa351ed0cbfc8ba151a",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 66,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f066.png",
+      "bytes": 852291,
+      "ms": 2593,
+      "sha256": "b10b2c0be4aea3723323d3aab3021d7f5de1cb66987a7ab1eb177ac772e4f81a",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 67,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f067.png",
+      "bytes": 852471,
+      "ms": 2485,
+      "sha256": "91125b4975c16632657f5006c5459ce666ebde1db6dbbe0094c1c6d2efd8ef05",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 68,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f068.png",
+      "bytes": 852528,
+      "ms": 2407,
+      "sha256": "81da89e66a6980dd7687f841454ab7b21bdc8ccd9b9ce2a48905a963105a58e7",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 69,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f069.png",
+      "bytes": 852271,
+      "ms": 2340,
+      "sha256": "fc6696930d967101fbe6a3eb994c2bcb181d15c54d25e4a5dfdb35f0d7693789",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 70,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f070.png",
+      "bytes": 852470,
+      "ms": 2509,
+      "sha256": "89df75c2c65638d9355c580c1356c5e931df9ad70d32c779053597dfe8562d1c",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 71,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f071.png",
+      "bytes": 852347,
+      "ms": 2453,
+      "sha256": "03da1f37499f557e4251404ab10a98bea3ebe88acb746d82c433e60f3e1d3df9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 72,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f072.png",
+      "bytes": 852093,
+      "ms": 2379,
+      "sha256": "8236e835fa91047a717422b60c90dfbf7f36bb8d1f49946046ae17af68f45215",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 73,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f073.png",
+      "bytes": 852198,
+      "ms": 2460,
+      "sha256": "0b51244b23dc9fed16715bd9749cafa020d14b35f6ca2fbadc9a22f2b7f8597f",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 74,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f074.png",
+      "bytes": 852233,
+      "ms": 2345,
+      "sha256": "77e1546e464be787f06ea56b16d67972555c55ce09b5b44bf7fc3db5e83afa56",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 75,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f075.png",
+      "bytes": 852310,
+      "ms": 2226,
+      "sha256": "c96b361dd67bd0369286b23f0da27f5008687ed046ea5fc4e99ea2bbb20b2a7e",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 76,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f076.png",
+      "bytes": 852488,
+      "ms": 2491,
+      "sha256": "d56496e47a65574d555af5db60f67a5671c653ebe8e3765ba67644ec36af2e69",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 77,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f077.png",
+      "bytes": 852357,
+      "ms": 2344,
+      "sha256": "e2c6a359fe6cdc206fbb1768d6a40b2867584a6917cec53b5a8daa9378bbf134",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 78,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f078.png",
+      "bytes": 852332,
+      "ms": 2552,
+      "sha256": "3ed5668baec22ff2b94287ef07ebc6970807adae09d220e395bf71bd09e414f8",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 79,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f079.png",
+      "bytes": 852459,
+      "ms": 2634,
+      "sha256": "f6424cdcb40dfd147e0f138c24bf4331542479899ff65ab4dd2ee12521f2f325",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 80,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f080.png",
+      "bytes": 852384,
+      "ms": 2623,
+      "sha256": "42db6b46fe79569178bce334111ec9a512236fcb04b2c957aa4e39688408bad7",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 81,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f081.png",
+      "bytes": 852330,
+      "ms": 2571,
+      "sha256": "8ddedd6ecfeab60bfd47c35631922b68710c37c94e60db8c77d6d2fcb67304f1",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 82,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f082.png",
+      "bytes": 852278,
+      "ms": 2514,
+      "sha256": "cc2a1fc0c163a8efe539636533984fdb2bb3010976e77fad10b8e66b6c57da70",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 83,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f083.png",
+      "bytes": 852280,
+      "ms": 2375,
+      "sha256": "8882ae05db51d603513e48a9d58d74c2890bd01d03d451f507418397e5f72f05",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 84,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f084.png",
+      "bytes": 852263,
+      "ms": 2516,
+      "sha256": "b05e5b8fe1a3aab3eb71a04f09aee48a48ab31b4ae8828827201f145c1912a64",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 85,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f085.png",
+      "bytes": 852846,
+      "ms": 2801,
+      "sha256": "8979909eb4212bb791cd0c397357e1748442badf9e959c8fb919fd40e71ebab9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 86,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f086.png",
+      "bytes": 853229,
+      "ms": 2850,
+      "sha256": "6064a8dbb0bf99916c51945eadf972c93185d84e3b398e50d5f4295b76d95179",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 87,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f087.png",
+      "bytes": 853365,
+      "ms": 2744,
+      "sha256": "c1cd022b6c5e45b5e488345ca85fef4eda500e01651a1d0cc6ef074fd5dbce64",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 88,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f088.png",
+      "bytes": 853583,
+      "ms": 2573,
+      "sha256": "aa244fdaa4585ac82065d37654c0afa4b827a73c7090f4782ddb3d125d3b5560",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 89,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f089.png",
+      "bytes": 853883,
+      "ms": 2600,
+      "sha256": "37c70655a94063db1f296c7c23c2235c3ef3a6ce50bdb2ee4d55facc0185b2fd",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 90,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f090.png",
+      "bytes": 853749,
+      "ms": 2566,
+      "sha256": "2f7e78fdd8a092e0966547cc92cf0480efc76755e00a26db6e73b6e6f4b96353",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 91,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f091.png",
+      "bytes": 853643,
+      "ms": 2597,
+      "sha256": "b078cf7435ea402f0c94a3a67d55d785a03284471ff17120e8ed919853e106f9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 92,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f092.png",
+      "bytes": 853910,
+      "ms": 2595,
+      "sha256": "3e9649665c59ed374ab51c5a9cec16677767a16e0862c3d88dcfcc451485e840",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 93,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f093.png",
+      "bytes": 853788,
+      "ms": 2401,
+      "sha256": "d8d8616266d3b70377550a195b25a1a4aeaeaefd9aea05a81e5d80286f42a90e",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 94,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f094.png",
+      "bytes": 853583,
+      "ms": 2391,
+      "sha256": "961dbf205fdb1ba2a0c504e8dfaf3232491b858384795d4d24b0852575c28da0",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 95,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f095.png",
+      "bytes": 853362,
+      "ms": 2319,
+      "sha256": "86d17d90bb00c62aea3dce78d2ecb766ebeeb7bec3ed1802529280ed09230fe4",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 96,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f096.png",
+      "bytes": 852293,
+      "ms": 2391,
+      "sha256": "efe6b72c5303920683498b04de5747441e358dec231f304035e995ac70e002bc",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 97,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f097.png",
+      "bytes": 852029,
+      "ms": 2275,
+      "sha256": "0c5861524bedc7503f7ec76f27d92da0a4da9b072bf2ca3748b581c420743c04",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 98,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f098.png",
+      "bytes": 852361,
+      "ms": 2192,
+      "sha256": "312f69b44ded318e013a4453530c60bd4d09de84e242a58ec3cff9339ba2089d",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 99,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f099.png",
+      "bytes": 852090,
+      "ms": 2134,
+      "sha256": "098914f2e2d2d830ad82fcfcc5e86a65ba2e9733431dd1825fdc36bf0131bee8",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 100,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f100.png",
+      "bytes": 852267,
+      "ms": 2218,
+      "sha256": "d7501da1e77851f5c1ae79b743070382bb36d0eea63140268dcb0604a61fa062",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 101,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f101.png",
+      "bytes": 852272,
+      "ms": 2219,
+      "sha256": "8adff0c7d9968ae1efb8bd95c80bf2c1176aacdc1afeef51a325d446d9d27fa2",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 102,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f102.png",
+      "bytes": 852116,
+      "ms": 2355,
+      "sha256": "3114b38d24587cdfb4c3ae713fac355f001aa0c6003e629d71cbab0db2c63657",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 103,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f103.png",
+      "bytes": 822993,
+      "ms": 2476,
+      "sha256": "13bd2a81a30f66c60d27e64ea5bb7af290f32069bf958495e0942981bf6ec2d3",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 104,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f104.png",
+      "bytes": 822933,
+      "ms": 2597,
+      "sha256": "d4c83a082a2797a7a7db2942622e658874d9e0e948e8e419f6933a94246ed5b9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 105,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f105.png",
+      "bytes": 822693,
+      "ms": 2448,
+      "sha256": "27711ee772b21a5c37cd516a92314dfe51fbdebc8029c7e635a53fea9fe4228b",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 106,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f106.png",
+      "bytes": 823033,
+      "ms": 2365,
+      "sha256": "c8da13c6270dadc5084792b7c76d3a15df21a8428dfe0c0a91b3533f0d3cf2d9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 107,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f107.png",
+      "bytes": 822847,
+      "ms": 2296,
+      "sha256": "cb7db1679a3d566b1fb20d29dc374e64675f5704d51876046492da0c66b90551",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 108,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f108.png",
+      "bytes": 822597,
+      "ms": 2156,
+      "sha256": "8b831093bba17648b0ffe534b4e3e517efcdedaf7a9003a11d7192124483907b",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 109,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f109.png",
+      "bytes": 822727,
+      "ms": 2107,
+      "sha256": "6848499fb2a7a1956d6d48347016b3fa01b87ad72d1a9495958d18fb6d62c3cc",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 110,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f110.png",
+      "bytes": 822527,
+      "ms": 2129,
+      "sha256": "d51c6999c832d61065b824a75227c1d4ca95e709269548b3099385757db9adcc",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 111,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f111.png",
+      "bytes": 822595,
+      "ms": 2105,
+      "sha256": "e3194979bf46709d6971f1a9360b4cbd2d9a201fd4ce4d2401670bc3beba5018",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 112,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f112.png",
+      "bytes": 822850,
+      "ms": 2142,
+      "sha256": "b38e97a4032a6c2e2564a3a5ea674a68da4c254bdbc7c92e324d51bbea832315",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 113,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f113.png",
+      "bytes": 822744,
+      "ms": 2380,
+      "sha256": "d797148ed97bd3b1f48985f8808489a03e5ace84736f91c580355e7818e5a113",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 114,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f114.png",
+      "bytes": 822589,
+      "ms": 2373,
+      "sha256": "3d631a3686678c84b03e362f965ec69c18eefdf2d184032b3fc7518cfe23a27d",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 115,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f115.png",
+      "bytes": 822553,
+      "ms": 2308,
+      "sha256": "284cb5e1a3fe4a8a2e7648a80410c41e7651bfe00136d8e402381a08411434c5",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 116,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f116.png",
+      "bytes": 822888,
+      "ms": 2422,
+      "sha256": "1245a555dcb3eba20649d42e5f4e3b69418c0cdd5a1005302897a4bc16fe2fff",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 117,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f117.png",
+      "bytes": 822945,
+      "ms": 2316,
+      "sha256": "ac4052d7b487b92b7bca68e3d9fc68d197c54da69af3793bb2b90833a2615cf9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 118,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f118.png",
+      "bytes": 823097,
+      "ms": 2405,
+      "sha256": "e9708c79ec893fb48fca09b3c0c8820a5aa2ada9b9ce32cb9027dd58f1e8503b",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 119,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f119.png",
+      "bytes": 822870,
+      "ms": 2298,
+      "sha256": "af8db03c1f9f5030c0f7b8f4fc78a6d340120044f04649684c759767335d8a38",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 120,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f120.png",
+      "bytes": 823441,
+      "ms": 2234,
+      "sha256": "e358c9b8ff219f6fa02efdc373b32f1cfe525b90c7de15df1c1cd7d9a94efeb7",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 121,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f121.png",
+      "bytes": 823124,
+      "ms": 2284,
+      "sha256": "9c6d802d7399669f39675ea367b7876daf38703848097bc3fce930f5d54d2408",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 122,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f122.png",
+      "bytes": 822886,
+      "ms": 2117,
+      "sha256": "4170a0c05de7d8a543fb38284c001cc254ec75d3dc0383cd8cac0e6385eff480",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 123,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f123.png",
+      "bytes": 823150,
+      "ms": 2296,
+      "sha256": "e287ae383411ee0ab0e8e1065861c8641892f08aacaedd62eb691d7a1a9120dd",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 124,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f124.png",
+      "bytes": 822837,
+      "ms": 2240,
+      "sha256": "061634be998c54412a20e4dd74fc3cc84f6087f0face2b272a326a70f7ec664f",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 125,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f125.png",
+      "bytes": 822672,
+      "ms": 2252,
+      "sha256": "c73e6f37e6c5443b04695a77864c64ed003e2464491d5ca6a6ca68bc9f39f2ad",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 126,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f126.png",
+      "bytes": 822658,
+      "ms": 2251,
+      "sha256": "cf5367bd9120ab4359ac7d03b0820a5d1310fe9c9613d6f6c9734ad1e9aecee9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 127,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f127.png",
+      "bytes": 822367,
+      "ms": 2316,
+      "sha256": "7587a42fd1c41eedd4aedcdf53473fdb81d994c4dfdaa4fc69d4c2b192fe09a3",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 128,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f128.png",
+      "bytes": 822527,
+      "ms": 2338,
+      "sha256": "8e7bc87bb040b8f5594c435594578adffb9331dd315f5c5020bdf003906b33d8",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 129,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f129.png",
+      "bytes": 822308,
+      "ms": 2417,
+      "sha256": "654b039e7e565a54ac4d12389f952158516f521a826a5c399be1896530f9da56",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 130,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f130.png",
+      "bytes": 822315,
+      "ms": 2354,
+      "sha256": "5f5ab751ea9528767c3e442cf3f922462426561077808ab56737b02fd21cba9c",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 131,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f131.png",
+      "bytes": 822154,
+      "ms": 2434,
+      "sha256": "d17d934ed73eb21516d5642220f32af1c3158679067dedc540349068d8720d6a",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 132,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f132.png",
+      "bytes": 822198,
+      "ms": 2330,
+      "sha256": "4325c895e07e7fd06ed02f60eb899784472e9056bdd998114c07eaf2f175c47e",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 133,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f133.png",
+      "bytes": 822259,
+      "ms": 2393,
+      "sha256": "d156d3af6fdc67535870dd79fea53583bf3a5862a907abbe6f8523974f5a17eb",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 134,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f134.png",
+      "bytes": 822305,
+      "ms": 2350,
+      "sha256": "6a1d9073bd382bcf68499acb74df0c2b52d283a912cbce93bf2c0976cdabf71d",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 135,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f135.png",
+      "bytes": 822303,
+      "ms": 2382,
+      "sha256": "82f94f75d1ce83dfd3f144e7754fba57b8a16610f8e8f212345de9d9fb8214a9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 136,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f136.png",
+      "bytes": 822255,
+      "ms": 2318,
+      "sha256": "208ee264885b7b90b3af90eb5d0bb291ca0b5878467bc5188f8388df00700871",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 137,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f137.png",
+      "bytes": 822232,
+      "ms": 2230,
+      "sha256": "a53dc54a2868db4149d0e467e7e07e9d6e4ce6ac1228e4b54e0d874e5bdf9e31",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 138,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f138.png",
+      "bytes": 822212,
+      "ms": 2348,
+      "sha256": "3fccb9190beb1a83349e210b51c6df5ed4c7f68c3f033dc3fca2316af211e665",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 139,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f139.png",
+      "bytes": 822149,
+      "ms": 2330,
+      "sha256": "565e174d48f0b059c26efede42ae118c78b830f918147828bb644fee15c59555",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 140,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f140.png",
+      "bytes": 822343,
+      "ms": 2162,
+      "sha256": "8f0ef189010a18d9ae190068eba28a089db4b1fba59f817c7e44c8a332997af8",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 141,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f141.png",
+      "bytes": 822418,
+      "ms": 2097,
+      "sha256": "5afa10dae559259802ee40038eba2858565705ad11313883a4684b75eef658c8",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 142,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f142.png",
+      "bytes": 822271,
+      "ms": 2055,
+      "sha256": "8bbd7d071a04bbe51fa0b4655a14c531dca8248e100e2ee6d73370867f8c0366",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 143,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f143.png",
+      "bytes": 822109,
+      "ms": 2008,
+      "sha256": "4ab709fe4ea4dc9355bc69bde95a6c3e7af5636a1b9786371000d2198f70c283",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 144,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f144.png",
+      "bytes": 822315,
+      "ms": 2017,
+      "sha256": "fdd931c912a99560bee274cfb7cfa1d20043f79a05ad929c9a9cc59efd5fabd4",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 145,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f145.png",
+      "bytes": 822537,
+      "ms": 2156,
+      "sha256": "3c137182d405cd6d3f5279a56bae994f393adfacc4b360861c38afa310756245",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 146,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f146.png",
+      "bytes": 822372,
+      "ms": 2172,
+      "sha256": "3482e6251c29e0e0c8f0f04f12d28bd1be9d6c5deabcff43e4e4d38ccbc0098a",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 147,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f147.png",
+      "bytes": 822164,
+      "ms": 2105,
+      "sha256": "0c6a18733c0ebffccc2a7e45d87e106a62b00c249453ebaf594ce2c0074d083a",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 148,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f148.png",
+      "bytes": 822240,
+      "ms": 2110,
+      "sha256": "35895975f2f19b3b31f1702d54ee2e01e7df755f13889b600da6efd61b42ecf9",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 149,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f149.png",
+      "bytes": 822245,
+      "ms": 2099,
+      "sha256": "d0a3170d2a5b05e09ed7253b67b36b84eca88e4795cc2b82aaab792498c5757e",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    },
+    {
+      "frame": 150,
+      "file": "/mnt/d/vibe/agentic-animation/.scratch/4622-first-owner/frames/f150.png",
+      "bytes": 822024,
+      "ms": 2118,
+      "sha256": "7b1a357db381b42bdb631fc5ccfb832e3d4c89d58d11986cf046e00b20d4a670",
+      "serveUrlBasename": "remotion-webpack-bundle-oLVGDr",
+      "durationInFrames": 277
+    }
+  ],
+  "notes": [
+    "The opening state is a window decision: the scene holds a giver-only state at f13-f48; the previous clip started at f100.",
+    "Every frame goes through renderPerformanceStillWith with an explicit studioEntry; no bundle is shared with the tree.",
+    "No verdict in this file."
+  ]
+}

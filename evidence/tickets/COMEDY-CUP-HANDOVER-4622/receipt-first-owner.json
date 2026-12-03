@@ -1,0 +1,6108 @@
+{
+  "manifest": ".scratch/3176/offer/performance-B-offer.json",
+  "frames": 278,
+  "windowStart": 100,
+  "gates": {
+    "maxNearPx": 55,
+    "separableRatio": 1.5,
+    "transform": "screen = (2/3) * world, camera.zoom 1, no punch (verified)"
+  },
+  "truth_holds_giverOnly_spans": [
+    [
+      27,
+      118
+    ]
+  ],
+  "separableGiverSpans_allFrames": [
+    [
+      13,
+      61
+    ],
+    [
+      66,
+      66
+    ],
+    [
+      80,
+      84
+    ]
+  ],
+  "separableReceiverSpans_allFrames": [
+    [
+      104,
+      133
+    ]
+  ],
+  "summary": {
+    "exists": true,
+    "framesBeforeWindow": 100,
+    "separableGiverFramesBeforeWindow": 19,
+    "firstFrame": 49,
+    "lastFrame": 84,
+    "framesSpan": 36,
+    "secondsSpan": 1.5,
+    "minRatioInWindow": 1.5,
+    "maxNearPxInWindow": 24.18,
+    "winnersBeforeWindow": [
+      "None",
+      "giver",
+      "neither"
+    ]
+  },
+  "rows": [
+    {
+      "frame": 0,
+      "t": 0.0,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 1,
+      "t": 0.042,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 2,
+      "t": 0.083,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 3,
+      "t": 0.125,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 4,
+      "t": 0.167,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 5,
+      "t": 0.208,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 6,
+      "t": 0.25,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 7,
+      "t": 0.292,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 8,
+      "t": 0.333,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 9,
+      "t": 0.375,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 10,
+      "t": 0.417,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 11,
+      "t": 0.458,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 12,
+      "t": 0.5,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": null,
+      "distGiver": null,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": null,
+      "winnerBasis": "no-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 13,
+      "t": 0.542,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        550.1,
+        307.8
+      ],
+      "receiverScreen": null,
+      "distGiver": 98.86,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 14,
+      "t": 0.583,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        550.5,
+        307.6
+      ],
+      "receiverScreen": null,
+      "distGiver": 98.44,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 15,
+      "t": 0.625,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        551.9,
+        306.7
+      ],
+      "receiverScreen": null,
+      "distGiver": 96.77,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 16,
+      "t": 0.667,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        554.9,
+        305.0
+      ],
+      "receiverScreen": null,
+      "distGiver": 93.36,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 17,
+      "t": 0.708,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        559.4,
+        302.3
+      ],
+      "receiverScreen": null,
+      "distGiver": 88.16,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 18,
+      "t": 0.75,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        565.2,
+        299.1
+      ],
+      "receiverScreen": null,
+      "distGiver": 81.58,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 19,
+      "t": 0.792,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        571.5,
+        294.6
+      ],
+      "receiverScreen": null,
+      "distGiver": 73.93,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 20,
+      "t": 0.833,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        578.0,
+        289.0
+      ],
+      "receiverScreen": null,
+      "distGiver": 65.91,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 21,
+      "t": 0.875,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        584.4,
+        283.4
+      ],
+      "receiverScreen": null,
+      "distGiver": 58.04,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 22,
+      "t": 0.917,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        590.9,
+        277.8
+      ],
+      "receiverScreen": null,
+      "distGiver": 50.38,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 23,
+      "t": 0.958,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        597.3,
+        272.2
+      ],
+      "receiverScreen": null,
+      "distGiver": 43.05,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 24,
+      "t": 1.0,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        603.8,
+        266.6
+      ],
+      "receiverScreen": null,
+      "distGiver": 36.23,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 25,
+      "t": 1.042,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        610.8,
+        260.5
+      ],
+      "receiverScreen": null,
+      "distGiver": 29.83,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 26,
+      "t": 1.083,
+      "cupScreen": [
+        640.0,
+        266.7
+      ],
+      "giverScreen": [
+        619.4,
+        253.0
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.74,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 27,
+      "t": 1.125,
+      "cupScreen": [
+        638.3,
+        262.1
+      ],
+      "giverScreen": [
+        619.6,
+        246.8
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 28,
+      "t": 1.167,
+      "cupScreen": [
+        633.7,
+        259.1
+      ],
+      "giverScreen": [
+        615.0,
+        243.8
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 29,
+      "t": 1.208,
+      "cupScreen": [
+        627.0,
+        257.9
+      ],
+      "giverScreen": [
+        608.2,
+        242.7
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 30,
+      "t": 1.25,
+      "cupScreen": [
+        618.7,
+        258.0
+      ],
+      "giverScreen": [
+        600.0,
+        242.7
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 31,
+      "t": 1.292,
+      "cupScreen": [
+        609.5,
+        258.8
+      ],
+      "giverScreen": [
+        590.8,
+        243.5
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 32,
+      "t": 1.333,
+      "cupScreen": [
+        600.0,
+        260.1
+      ],
+      "giverScreen": [
+        581.3,
+        244.8
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 33,
+      "t": 1.375,
+      "cupScreen": [
+        592.0,
+        261.3
+      ],
+      "giverScreen": [
+        573.3,
+        246.0
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 34,
+      "t": 1.417,
+      "cupScreen": [
+        583.6,
+        262.7
+      ],
+      "giverScreen": [
+        564.9,
+        247.4
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 35,
+      "t": 1.458,
+      "cupScreen": [
+        578.1,
+        263.7
+      ],
+      "giverScreen": [
+        559.4,
+        248.4
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 36,
+      "t": 1.5,
+      "cupScreen": [
+        573.8,
+        264.3
+      ],
+      "giverScreen": [
+        555.1,
+        249.1
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 37,
+      "t": 1.542,
+      "cupScreen": [
+        571.0,
+        264.7
+      ],
+      "giverScreen": [
+        552.3,
+        249.4
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 38,
+      "t": 1.583,
+      "cupScreen": [
+        569.9,
+        264.6
+      ],
+      "giverScreen": [
+        551.1,
+        249.3
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 39,
+      "t": 1.625,
+      "cupScreen": [
+        569.6,
+        264.3
+      ],
+      "giverScreen": [
+        550.9,
+        249.0
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 40,
+      "t": 1.667,
+      "cupScreen": [
+        569.3,
+        264.2
+      ],
+      "giverScreen": [
+        550.6,
+        248.9
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 41,
+      "t": 1.708,
+      "cupScreen": [
+        569.2,
+        264.1
+      ],
+      "giverScreen": [
+        550.4,
+        248.8
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 42,
+      "t": 1.75,
+      "cupScreen": [
+        569.0,
+        264.0
+      ],
+      "giverScreen": [
+        550.3,
+        248.7
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 43,
+      "t": 1.792,
+      "cupScreen": [
+        568.9,
+        263.9
+      ],
+      "giverScreen": [
+        550.1,
+        248.7
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 44,
+      "t": 1.833,
+      "cupScreen": [
+        568.7,
+        263.9
+      ],
+      "giverScreen": [
+        550.0,
+        248.6
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 45,
+      "t": 1.875,
+      "cupScreen": [
+        568.6,
+        263.9
+      ],
+      "giverScreen": [
+        549.8,
+        248.6
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 46,
+      "t": 1.917,
+      "cupScreen": [
+        568.4,
+        263.9
+      ],
+      "giverScreen": [
+        549.7,
+        248.6
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 47,
+      "t": 1.958,
+      "cupScreen": [
+        568.2,
+        263.8
+      ],
+      "giverScreen": [
+        549.5,
+        248.5
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 48,
+      "t": 2.0,
+      "cupScreen": [
+        567.9,
+        263.8
+      ],
+      "giverScreen": [
+        549.2,
+        248.5
+      ],
+      "receiverScreen": null,
+      "distGiver": 24.18,
+      "distReceiver": null,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "giver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 49,
+      "t": 2.042,
+      "cupScreen": [
+        567.5,
+        263.9
+      ],
+      "giverScreen": [
+        548.8,
+        248.6
+      ],
+      "receiverScreen": [
+        665.9,
+        306.2
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 107.08,
+      "ratio": 4.43,
+      "gapHands": 130.51,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 50,
+      "t": 2.083,
+      "cupScreen": [
+        567.2,
+        264.0
+      ],
+      "giverScreen": [
+        548.4,
+        248.7
+      ],
+      "receiverScreen": [
+        665.0,
+        305.5
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 106.27,
+      "ratio": 4.39,
+      "gapHands": 129.67,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 51,
+      "t": 2.125,
+      "cupScreen": [
+        566.8,
+        264.1
+      ],
+      "giverScreen": [
+        548.1,
+        248.8
+      ],
+      "receiverScreen": [
+        662.8,
+        303.6
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 103.75,
+      "ratio": 4.29,
+      "gapHands": 127.09,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 52,
+      "t": 2.167,
+      "cupScreen": [
+        566.6,
+        264.3
+      ],
+      "giverScreen": [
+        547.8,
+        249.0
+      ],
+      "receiverScreen": [
+        659.0,
+        301.2
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 99.56,
+      "ratio": 4.12,
+      "gapHands": 122.85,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 53,
+      "t": 2.208,
+      "cupScreen": [
+        566.4,
+        264.5
+      ],
+      "giverScreen": [
+        547.6,
+        249.2
+      ],
+      "receiverScreen": [
+        653.8,
+        298.4
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 93.83,
+      "ratio": 3.88,
+      "gapHands": 117.07,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 54,
+      "t": 2.25,
+      "cupScreen": [
+        566.2,
+        264.7
+      ],
+      "giverScreen": [
+        547.5,
+        249.4
+      ],
+      "receiverScreen": [
+        647.8,
+        295.3
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 87.15,
+      "ratio": 3.6,
+      "gapHands": 110.34,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 55,
+      "t": 2.292,
+      "cupScreen": [
+        566.2,
+        264.9
+      ],
+      "giverScreen": [
+        547.4,
+        249.6
+      ],
+      "receiverScreen": [
+        641.6,
+        292.0
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 80.16,
+      "ratio": 3.32,
+      "gapHands": 103.28,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 56,
+      "t": 2.333,
+      "cupScreen": [
+        566.2,
+        265.2
+      ],
+      "giverScreen": [
+        547.5,
+        249.9
+      ],
+      "receiverScreen": [
+        635.5,
+        286.5
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 72.48,
+      "ratio": 3.0,
+      "gapHands": 95.32,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 57,
+      "t": 2.375,
+      "cupScreen": [
+        566.3,
+        265.4
+      ],
+      "giverScreen": [
+        547.6,
+        250.1
+      ],
+      "receiverScreen": [
+        629.3,
+        281.1
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 64.89,
+      "ratio": 2.68,
+      "gapHands": 87.38,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 58,
+      "t": 2.417,
+      "cupScreen": [
+        566.5,
+        265.6
+      ],
+      "giverScreen": [
+        547.8,
+        250.3
+      ],
+      "receiverScreen": [
+        623.1,
+        275.6
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 57.47,
+      "ratio": 2.38,
+      "gapHands": 79.47,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 59,
+      "t": 2.458,
+      "cupScreen": [
+        566.8,
+        265.8
+      ],
+      "giverScreen": [
+        548.0,
+        250.5
+      ],
+      "receiverScreen": [
+        616.9,
+        270.2
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 50.32,
+      "ratio": 2.08,
+      "gapHands": 71.63,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 60,
+      "t": 2.5,
+      "cupScreen": [
+        567.1,
+        265.9
+      ],
+      "giverScreen": [
+        548.4,
+        250.6
+      ],
+      "receiverScreen": [
+        610.6,
+        264.7
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 43.51,
+      "ratio": 1.8,
+      "gapHands": 63.81,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 61,
+      "t": 2.542,
+      "cupScreen": [
+        567.5,
+        266.0
+      ],
+      "giverScreen": [
+        548.7,
+        250.7
+      ],
+      "receiverScreen": [
+        603.5,
+        257.8
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 36.99,
+      "ratio": 1.53,
+      "gapHands": 55.26,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 62,
+      "t": 2.583,
+      "cupScreen": [
+        567.8,
+        266.1
+      ],
+      "giverScreen": [
+        549.0,
+        250.8
+      ],
+      "receiverScreen": [
+        595.6,
+        248.4
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 33.02,
+      "ratio": 1.37,
+      "gapHands": 46.67,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 63,
+      "t": 2.625,
+      "cupScreen": [
+        568.0,
+        266.1
+      ],
+      "giverScreen": [
+        549.2,
+        250.8
+      ],
+      "receiverScreen": [
+        592.8,
+        245.7
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 32.11,
+      "ratio": 1.33,
+      "gapHands": 43.85,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 64,
+      "t": 2.667,
+      "cupScreen": [
+        568.4,
+        266.1
+      ],
+      "giverScreen": [
+        549.6,
+        250.8
+      ],
+      "receiverScreen": [
+        594.4,
+        244.2
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 34.0,
+      "ratio": 1.41,
+      "gapHands": 45.25,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 65,
+      "t": 2.708,
+      "cupScreen": [
+        568.8,
+        266.1
+      ],
+      "giverScreen": [
+        550.0,
+        250.8
+      ],
+      "receiverScreen": [
+        596.1,
+        242.6
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 36.03,
+      "ratio": 1.49,
+      "gapHands": 46.77,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 66,
+      "t": 2.75,
+      "cupScreen": [
+        569.1,
+        266.0
+      ],
+      "giverScreen": [
+        550.4,
+        250.7
+      ],
+      "receiverScreen": [
+        596.7,
+        242.0
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 36.52,
+      "ratio": 1.51,
+      "gapHands": 47.1,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 67,
+      "t": 2.792,
+      "cupScreen": [
+        569.5,
+        265.9
+      ],
+      "giverScreen": [
+        550.7,
+        250.6
+      ],
+      "receiverScreen": [
+        596.7,
+        242.1
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 36.17,
+      "ratio": 1.5,
+      "gapHands": 46.74,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 68,
+      "t": 2.833,
+      "cupScreen": [
+        569.8,
+        265.7
+      ],
+      "giverScreen": [
+        551.0,
+        250.4
+      ],
+      "receiverScreen": [
+        596.7,
+        242.1
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 35.83,
+      "ratio": 1.48,
+      "gapHands": 46.42,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 69,
+      "t": 2.875,
+      "cupScreen": [
+        570.0,
+        265.5
+      ],
+      "giverScreen": [
+        551.3,
+        250.2
+      ],
+      "receiverScreen": [
+        596.7,
+        242.0
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 35.54,
+      "ratio": 1.47,
+      "gapHands": 46.14,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 70,
+      "t": 2.917,
+      "cupScreen": [
+        570.2,
+        265.3
+      ],
+      "giverScreen": [
+        551.4,
+        250.0
+      ],
+      "receiverScreen": [
+        596.6,
+        241.9
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 35.29,
+      "ratio": 1.46,
+      "gapHands": 45.9,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 71,
+      "t": 2.958,
+      "cupScreen": [
+        570.3,
+        265.1
+      ],
+      "giverScreen": [
+        551.5,
+        249.8
+      ],
+      "receiverScreen": [
+        596.6,
+        241.8
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 35.1,
+      "ratio": 1.45,
+      "gapHands": 45.74,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 72,
+      "t": 3.0,
+      "cupScreen": [
+        570.3,
+        264.8
+      ],
+      "giverScreen": [
+        551.5,
+        249.5
+      ],
+      "receiverScreen": [
+        596.5,
+        241.7
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 34.98,
+      "ratio": 1.45,
+      "gapHands": 45.64,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 73,
+      "t": 3.042,
+      "cupScreen": [
+        570.2,
+        264.6
+      ],
+      "giverScreen": [
+        551.5,
+        249.3
+      ],
+      "receiverScreen": [
+        596.4,
+        241.5
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 34.92,
+      "ratio": 1.44,
+      "gapHands": 45.61,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 74,
+      "t": 3.083,
+      "cupScreen": [
+        570.0,
+        264.4
+      ],
+      "giverScreen": [
+        551.3,
+        249.1
+      ],
+      "receiverScreen": [
+        596.3,
+        241.3
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 34.95,
+      "ratio": 1.45,
+      "gapHands": 45.66,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 75,
+      "t": 3.125,
+      "cupScreen": [
+        569.8,
+        264.2
+      ],
+      "giverScreen": [
+        551.1,
+        248.9
+      ],
+      "receiverScreen": [
+        596.2,
+        241.1
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 35.04,
+      "ratio": 1.45,
+      "gapHands": 45.78,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 76,
+      "t": 3.167,
+      "cupScreen": [
+        569.5,
+        264.0
+      ],
+      "giverScreen": [
+        550.8,
+        248.7
+      ],
+      "receiverScreen": [
+        596.1,
+        240.9
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 35.21,
+      "ratio": 1.46,
+      "gapHands": 45.97,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 77,
+      "t": 3.208,
+      "cupScreen": [
+        569.2,
+        263.9
+      ],
+      "giverScreen": [
+        550.4,
+        248.6
+      ],
+      "receiverScreen": [
+        596.0,
+        240.7
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 35.43,
+      "ratio": 1.47,
+      "gapHands": 46.22,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 78,
+      "t": 3.25,
+      "cupScreen": [
+        568.8,
+        263.8
+      ],
+      "giverScreen": [
+        550.1,
+        248.5
+      ],
+      "receiverScreen": [
+        595.9,
+        240.5
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 35.71,
+      "ratio": 1.48,
+      "gapHands": 46.52,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 79,
+      "t": 3.292,
+      "cupScreen": [
+        568.4,
+        263.8
+      ],
+      "giverScreen": [
+        549.6,
+        248.5
+      ],
+      "receiverScreen": [
+        595.8,
+        240.4
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 36.04,
+      "ratio": 1.49,
+      "gapHands": 46.86,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 80,
+      "t": 3.333,
+      "cupScreen": [
+        568.0,
+        263.8
+      ],
+      "giverScreen": [
+        549.2,
+        248.5
+      ],
+      "receiverScreen": [
+        595.7,
+        240.2
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 36.39,
+      "ratio": 1.5,
+      "gapHands": 47.22,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 81,
+      "t": 3.375,
+      "cupScreen": [
+        567.6,
+        263.8
+      ],
+      "giverScreen": [
+        548.8,
+        248.5
+      ],
+      "receiverScreen": [
+        595.7,
+        240.1
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 36.75,
+      "ratio": 1.52,
+      "gapHands": 47.59,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 82,
+      "t": 3.417,
+      "cupScreen": [
+        567.2,
+        263.9
+      ],
+      "giverScreen": [
+        548.5,
+        248.6
+      ],
+      "receiverScreen": [
+        595.6,
+        240.1
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 37.12,
+      "ratio": 1.54,
+      "gapHands": 47.96,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 83,
+      "t": 3.458,
+      "cupScreen": [
+        566.9,
+        264.1
+      ],
+      "giverScreen": [
+        548.1,
+        248.8
+      ],
+      "receiverScreen": [
+        595.6,
+        240.1
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 37.47,
+      "ratio": 1.55,
+      "gapHands": 48.31,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 84,
+      "t": 3.5,
+      "cupScreen": [
+        566.7,
+        264.2
+      ],
+      "giverScreen": [
+        547.9,
+        248.9
+      ],
+      "receiverScreen": [
+        595.4,
+        240.4
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 37.26,
+      "ratio": 1.54,
+      "gapHands": 48.18,
+      "winner": "giver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 85,
+      "t": 3.542,
+      "cupScreen": [
+        566.4,
+        264.4
+      ],
+      "giverScreen": [
+        547.7,
+        249.1
+      ],
+      "receiverScreen": [
+        593.8,
+        242.2
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 35.21,
+      "ratio": 1.46,
+      "gapHands": 46.61,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 86,
+      "t": 3.583,
+      "cupScreen": [
+        566.3,
+        264.6
+      ],
+      "giverScreen": [
+        547.5,
+        249.3
+      ],
+      "receiverScreen": [
+        592.3,
+        243.9
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 33.25,
+      "ratio": 1.38,
+      "gapHands": 45.11,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 87,
+      "t": 3.625,
+      "cupScreen": [
+        566.2,
+        264.8
+      ],
+      "giverScreen": [
+        547.4,
+        249.5
+      ],
+      "receiverScreen": [
+        590.9,
+        245.5
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 31.38,
+      "ratio": 1.3,
+      "gapHands": 43.68,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 88,
+      "t": 3.667,
+      "cupScreen": [
+        566.2,
+        265.1
+      ],
+      "giverScreen": [
+        547.4,
+        249.8
+      ],
+      "receiverScreen": [
+        590.2,
+        246.5
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 30.37,
+      "ratio": 1.26,
+      "gapHands": 42.9,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 89,
+      "t": 3.708,
+      "cupScreen": [
+        566.3,
+        265.3
+      ],
+      "giverScreen": [
+        547.5,
+        250.0
+      ],
+      "receiverScreen": [
+        590.3,
+        246.7
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 30.39,
+      "ratio": 1.26,
+      "gapHands": 42.89,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 90,
+      "t": 3.75,
+      "cupScreen": [
+        566.4,
+        265.5
+      ],
+      "giverScreen": [
+        547.7,
+        250.2
+      ],
+      "receiverScreen": [
+        590.4,
+        246.9
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 30.33,
+      "ratio": 1.25,
+      "gapHands": 42.8,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 91,
+      "t": 3.792,
+      "cupScreen": [
+        566.7,
+        265.7
+      ],
+      "giverScreen": [
+        547.9,
+        250.4
+      ],
+      "receiverScreen": [
+        590.4,
+        247.1
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 30.19,
+      "ratio": 1.25,
+      "gapHands": 42.64,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 92,
+      "t": 3.833,
+      "cupScreen": [
+        567.0,
+        265.9
+      ],
+      "giverScreen": [
+        548.2,
+        250.6
+      ],
+      "receiverScreen": [
+        590.5,
+        247.3
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 30.0,
+      "ratio": 1.24,
+      "gapHands": 42.42,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 93,
+      "t": 3.875,
+      "cupScreen": [
+        567.3,
+        266.0
+      ],
+      "giverScreen": [
+        548.6,
+        250.7
+      ],
+      "receiverScreen": [
+        590.6,
+        247.5
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 29.74,
+      "ratio": 1.23,
+      "gapHands": 42.13,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 94,
+      "t": 3.917,
+      "cupScreen": [
+        567.7,
+        266.1
+      ],
+      "giverScreen": [
+        549.0,
+        250.8
+      ],
+      "receiverScreen": [
+        591.8,
+        246.5
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 31.01,
+      "ratio": 1.28,
+      "gapHands": 43.04,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 95,
+      "t": 3.958,
+      "cupScreen": [
+        568.1,
+        266.1
+      ],
+      "giverScreen": [
+        549.4,
+        250.8
+      ],
+      "receiverScreen": [
+        593.4,
+        245.2
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 32.81,
+      "ratio": 1.36,
+      "gapHands": 44.36,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 96,
+      "t": 4.0,
+      "cupScreen": [
+        568.8,
+        266.1
+      ],
+      "giverScreen": [
+        550.0,
+        250.8
+      ],
+      "receiverScreen": [
+        595.1,
+        243.7
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 34.55,
+      "ratio": 1.43,
+      "gapHands": 45.61,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 97,
+      "t": 4.042,
+      "cupScreen": [
+        569.9,
+        266.2
+      ],
+      "giverScreen": [
+        551.2,
+        250.9
+      ],
+      "receiverScreen": [
+        596.8,
+        242.5
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 35.83,
+      "ratio": 1.48,
+      "gapHands": 46.39,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 98,
+      "t": 4.083,
+      "cupScreen": [
+        572.3,
+        266.4
+      ],
+      "giverScreen": [
+        553.6,
+        251.1
+      ],
+      "receiverScreen": [
+        597.4,
+        243.3
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 34.05,
+      "ratio": 1.41,
+      "gapHands": 44.5,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 99,
+      "t": 4.125,
+      "cupScreen": [
+        575.7,
+        266.7
+      ],
+      "giverScreen": [
+        557.0,
+        251.4
+      ],
+      "receiverScreen": [
+        598.2,
+        244.8
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 31.41,
+      "ratio": 1.3,
+      "gapHands": 41.76,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 100,
+      "t": 4.167,
+      "cupScreen": [
+        580.0,
+        267.1
+      ],
+      "giverScreen": [
+        561.2,
+        251.8
+      ],
+      "receiverScreen": [
+        599.3,
+        246.6
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 28.21,
+      "ratio": 1.17,
+      "gapHands": 38.46,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 101,
+      "t": 4.208,
+      "cupScreen": [
+        584.8,
+        267.6
+      ],
+      "giverScreen": [
+        566.0,
+        252.3
+      ],
+      "receiverScreen": [
+        600.7,
+        248.8
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 24.64,
+      "ratio": 1.02,
+      "gapHands": 34.85,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 102,
+      "t": 4.25,
+      "cupScreen": [
+        590.0,
+        268.2
+      ],
+      "giverScreen": [
+        571.3,
+        252.9
+      ],
+      "receiverScreen": [
+        602.4,
+        251.3
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 20.88,
+      "ratio": 1.16,
+      "gapHands": 31.15,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 103,
+      "t": 4.292,
+      "cupScreen": [
+        595.5,
+        268.7
+      ],
+      "giverScreen": [
+        576.8,
+        253.5
+      ],
+      "receiverScreen": [
+        604.4,
+        254.1
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 17.1,
+      "ratio": 1.41,
+      "gapHands": 27.63,
+      "winner": "neither",
+      "winnerBasis": "tie",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 104,
+      "t": 4.333,
+      "cupScreen": [
+        601.0,
+        269.3
+      ],
+      "giverScreen": [
+        582.3,
+        254.1
+      ],
+      "receiverScreen": [
+        606.6,
+        257.1
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 13.49,
+      "ratio": 1.79,
+      "gapHands": 24.55,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 105,
+      "t": 4.375,
+      "cupScreen": [
+        605.9,
+        269.9
+      ],
+      "giverScreen": [
+        587.1,
+        254.6
+      ],
+      "receiverScreen": [
+        610.7,
+        258.3
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 106,
+      "t": 4.417,
+      "cupScreen": [
+        611.0,
+        270.5
+      ],
+      "giverScreen": [
+        592.2,
+        255.2
+      ],
+      "receiverScreen": [
+        615.8,
+        258.9
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 107,
+      "t": 4.458,
+      "cupScreen": [
+        615.6,
+        271.0
+      ],
+      "giverScreen": [
+        596.9,
+        255.7
+      ],
+      "receiverScreen": [
+        620.4,
+        259.4
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 108,
+      "t": 4.5,
+      "cupScreen": [
+        619.6,
+        271.5
+      ],
+      "giverScreen": [
+        600.9,
+        256.2
+      ],
+      "receiverScreen": [
+        624.4,
+        259.9
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 109,
+      "t": 4.542,
+      "cupScreen": [
+        622.8,
+        271.9
+      ],
+      "giverScreen": [
+        604.0,
+        256.6
+      ],
+      "receiverScreen": [
+        627.6,
+        260.3
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 110,
+      "t": 4.583,
+      "cupScreen": [
+        625.0,
+        272.2
+      ],
+      "giverScreen": [
+        606.2,
+        256.9
+      ],
+      "receiverScreen": [
+        629.8,
+        260.6
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 111,
+      "t": 4.625,
+      "cupScreen": [
+        626.0,
+        272.4
+      ],
+      "giverScreen": [
+        607.3,
+        257.1
+      ],
+      "receiverScreen": [
+        630.8,
+        260.8
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 112,
+      "t": 4.667,
+      "cupScreen": [
+        625.9,
+        272.5
+      ],
+      "giverScreen": [
+        607.1,
+        257.2
+      ],
+      "receiverScreen": [
+        630.7,
+        260.9
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 113,
+      "t": 4.708,
+      "cupScreen": [
+        625.5,
+        272.5
+      ],
+      "giverScreen": [
+        606.7,
+        257.2
+      ],
+      "receiverScreen": [
+        630.3,
+        260.9
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 114,
+      "t": 4.75,
+      "cupScreen": [
+        625.1,
+        272.6
+      ],
+      "giverScreen": [
+        606.4,
+        257.4
+      ],
+      "receiverScreen": [
+        629.9,
+        261.0
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 115,
+      "t": 4.792,
+      "cupScreen": [
+        624.8,
+        272.8
+      ],
+      "giverScreen": [
+        606.0,
+        257.5
+      ],
+      "receiverScreen": [
+        629.6,
+        261.2
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 116,
+      "t": 4.833,
+      "cupScreen": [
+        624.5,
+        273.0
+      ],
+      "giverScreen": [
+        605.8,
+        257.7
+      ],
+      "receiverScreen": [
+        629.3,
+        261.4
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 117,
+      "t": 4.875,
+      "cupScreen": [
+        624.3,
+        273.2
+      ],
+      "giverScreen": [
+        605.6,
+        257.9
+      ],
+      "receiverScreen": [
+        629.1,
+        261.6
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 118,
+      "t": 4.917,
+      "cupScreen": [
+        624.2,
+        273.4
+      ],
+      "giverScreen": [
+        605.5,
+        258.1
+      ],
+      "receiverScreen": [
+        629.0,
+        261.8
+      ],
+      "distGiver": 24.18,
+      "distReceiver": 12.55,
+      "ratio": 1.93,
+      "gapHands": 23.83,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": "cup",
+      "truth_receiverHolds": null
+    },
+    {
+      "frame": 119,
+      "t": 4.958,
+      "cupScreen": [
+        624.3,
+        273.6
+      ],
+      "giverScreen": [
+        604.3,
+        259.0
+      ],
+      "receiverScreen": [
+        629.1,
+        262.0
+      ],
+      "distGiver": 24.72,
+      "distReceiver": 12.55,
+      "ratio": 1.97,
+      "gapHands": 24.98,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 120,
+      "t": 5.0,
+      "cupScreen": [
+        625.8,
+        273.1
+      ],
+      "giverScreen": [
+        598.7,
+        262.7
+      ],
+      "receiverScreen": [
+        630.6,
+        261.5
+      ],
+      "distGiver": 29.05,
+      "distReceiver": 12.55,
+      "ratio": 2.31,
+      "gapHands": 31.94,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 121,
+      "t": 5.042,
+      "cupScreen": [
+        628.6,
+        272.1
+      ],
+      "giverScreen": [
+        593.1,
+        266.3
+      ],
+      "receiverScreen": [
+        633.4,
+        260.5
+      ],
+      "distGiver": 35.98,
+      "distReceiver": 12.55,
+      "ratio": 2.87,
+      "gapHands": 40.71,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 122,
+      "t": 5.083,
+      "cupScreen": [
+        632.3,
+        270.8
+      ],
+      "giverScreen": [
+        587.5,
+        269.9
+      ],
+      "receiverScreen": [
+        637.1,
+        259.2
+      ],
+      "distGiver": 44.78,
+      "distReceiver": 12.55,
+      "ratio": 3.57,
+      "gapHands": 50.71,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 123,
+      "t": 5.125,
+      "cupScreen": [
+        636.6,
+        269.2
+      ],
+      "giverScreen": [
+        581.9,
+        273.5
+      ],
+      "receiverScreen": [
+        641.4,
+        257.6
+      ],
+      "distGiver": 54.81,
+      "distReceiver": 12.55,
+      "ratio": 4.37,
+      "gapHands": 61.54,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 124,
+      "t": 5.167,
+      "cupScreen": [
+        641.2,
+        267.4
+      ],
+      "giverScreen": [
+        576.3,
+        277.1
+      ],
+      "receiverScreen": [
+        646.0,
+        255.8
+      ],
+      "distGiver": 65.61,
+      "distReceiver": 12.55,
+      "ratio": 5.23,
+      "gapHands": 72.88,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 125,
+      "t": 5.208,
+      "cupScreen": [
+        646.0,
+        265.5
+      ],
+      "giverScreen": [
+        570.7,
+        280.8
+      ],
+      "receiverScreen": [
+        650.8,
+        253.9
+      ],
+      "distGiver": 76.81,
+      "distReceiver": 12.55,
+      "ratio": 6.12,
+      "gapHands": 84.46,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 126,
+      "t": 5.25,
+      "cupScreen": [
+        650.7,
+        263.9
+      ],
+      "giverScreen": [
+        565.1,
+        284.4
+      ],
+      "receiverScreen": [
+        655.5,
+        252.3
+      ],
+      "distGiver": 88.03,
+      "distReceiver": 12.55,
+      "ratio": 7.01,
+      "gapHands": 95.94,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 127,
+      "t": 5.292,
+      "cupScreen": [
+        654.8,
+        262.4
+      ],
+      "giverScreen": [
+        559.5,
+        288.0
+      ],
+      "receiverScreen": [
+        659.6,
+        250.8
+      ],
+      "distGiver": 98.69,
+      "distReceiver": 12.55,
+      "ratio": 7.86,
+      "gapHands": 106.8,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 128,
+      "t": 5.333,
+      "cupScreen": [
+        658.0,
+        261.2
+      ],
+      "giverScreen": [
+        554.3,
+        291.4
+      ],
+      "receiverScreen": [
+        662.8,
+        249.6
+      ],
+      "distGiver": 107.92,
+      "distReceiver": 12.55,
+      "ratio": 8.6,
+      "gapHands": 116.19,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 129,
+      "t": 5.375,
+      "cupScreen": [
+        659.7,
+        260.5
+      ],
+      "giverScreen": [
+        551.8,
+        293.0
+      ],
+      "receiverScreen": [
+        664.5,
+        248.9
+      ],
+      "distGiver": 112.69,
+      "distReceiver": 12.55,
+      "ratio": 8.98,
+      "gapHands": 121.02,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 130,
+      "t": 5.417,
+      "cupScreen": [
+        660.1,
+        260.3
+      ],
+      "giverScreen": [
+        550.8,
+        293.7
+      ],
+      "receiverScreen": [
+        664.9,
+        248.7
+      ],
+      "distGiver": 114.32,
+      "distReceiver": 12.55,
+      "ratio": 9.11,
+      "gapHands": 122.69,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 131,
+      "t": 5.458,
+      "cupScreen": [
+        660.5,
+        260.1
+      ],
+      "giverScreen": [
+        550.4,
+        293.9
+      ],
+      "receiverScreen": [
+        665.3,
+        248.5
+      ],
+      "distGiver": 115.16,
+      "distReceiver": 12.55,
+      "ratio": 9.18,
+      "gapHands": 123.53,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 132,
+      "t": 5.5,
+      "cupScreen": [
+        660.9,
+        260.0
+      ],
+      "giverScreen": [
+        550.2,
+        294.0
+      ],
+      "receiverScreen": [
+        665.7,
+        248.4
+      ],
+      "distGiver": 115.76,
+      "distReceiver": 12.55,
+      "ratio": 9.22,
+      "gapHands": 124.14,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 133,
+      "t": 5.542,
+      "cupScreen": [
+        661.3,
+        259.9
+      ],
+      "giverScreen": [
+        550.2,
+        294.1
+      ],
+      "receiverScreen": [
+        666.1,
+        248.3
+      ],
+      "distGiver": 116.27,
+      "distReceiver": 12.55,
+      "ratio": 9.26,
+      "gapHands": 124.64,
+      "winner": "receiver",
+      "winnerBasis": "separable",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 134,
+      "t": 5.583,
+      "cupScreen": [
+        661.7,
+        259.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.5,
+        248.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 135,
+      "t": 5.625,
+      "cupScreen": [
+        662.2,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.0,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 136,
+      "t": 5.667,
+      "cupScreen": [
+        662.6,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.4,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 137,
+      "t": 5.708,
+      "cupScreen": [
+        663.0,
+        260.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.8,
+        248.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 138,
+      "t": 5.75,
+      "cupScreen": [
+        663.4,
+        260.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.2,
+        248.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 139,
+      "t": 5.792,
+      "cupScreen": [
+        663.7,
+        260.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.5,
+        248.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 140,
+      "t": 5.833,
+      "cupScreen": [
+        663.9,
+        260.6
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.7,
+        249.0
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 141,
+      "t": 5.875,
+      "cupScreen": [
+        664.0,
+        260.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.8,
+        249.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 142,
+      "t": 5.917,
+      "cupScreen": [
+        664.1,
+        261.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.9,
+        249.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 143,
+      "t": 5.958,
+      "cupScreen": [
+        664.0,
+        261.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.8,
+        249.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 144,
+      "t": 6.0,
+      "cupScreen": [
+        663.9,
+        261.6
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.7,
+        250.0
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 145,
+      "t": 6.042,
+      "cupScreen": [
+        663.7,
+        261.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.5,
+        250.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 146,
+      "t": 6.083,
+      "cupScreen": [
+        663.4,
+        262.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.2,
+        250.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 147,
+      "t": 6.125,
+      "cupScreen": [
+        663.0,
+        262.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.8,
+        250.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 148,
+      "t": 6.167,
+      "cupScreen": [
+        662.6,
+        262.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.4,
+        250.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 149,
+      "t": 6.208,
+      "cupScreen": [
+        662.2,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.0,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 150,
+      "t": 6.25,
+      "cupScreen": [
+        661.7,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.5,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 151,
+      "t": 6.292,
+      "cupScreen": [
+        661.3,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.1,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 152,
+      "t": 6.333,
+      "cupScreen": [
+        660.9,
+        262.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.7,
+        250.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 153,
+      "t": 6.375,
+      "cupScreen": [
+        660.5,
+        262.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.3,
+        250.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 154,
+      "t": 6.417,
+      "cupScreen": [
+        660.1,
+        262.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.9,
+        250.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 155,
+      "t": 6.458,
+      "cupScreen": [
+        659.9,
+        261.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.7,
+        250.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 156,
+      "t": 6.5,
+      "cupScreen": [
+        659.7,
+        261.5
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.5,
+        249.9
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 157,
+      "t": 6.542,
+      "cupScreen": [
+        659.6,
+        261.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 158,
+      "t": 6.583,
+      "cupScreen": [
+        659.6,
+        261.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 159,
+      "t": 6.625,
+      "cupScreen": [
+        659.7,
+        260.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.5,
+        249.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 160,
+      "t": 6.667,
+      "cupScreen": [
+        659.8,
+        260.5
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.6,
+        248.9
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 161,
+      "t": 6.708,
+      "cupScreen": [
+        660.1,
+        260.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.9,
+        248.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 162,
+      "t": 6.75,
+      "cupScreen": [
+        660.4,
+        260.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.2,
+        248.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 163,
+      "t": 6.792,
+      "cupScreen": [
+        660.8,
+        260.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.6,
+        248.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 164,
+      "t": 6.833,
+      "cupScreen": [
+        661.2,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.0,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 165,
+      "t": 6.875,
+      "cupScreen": [
+        661.7,
+        259.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.5,
+        248.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 166,
+      "t": 6.917,
+      "cupScreen": [
+        662.1,
+        259.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.9,
+        248.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 167,
+      "t": 6.958,
+      "cupScreen": [
+        662.5,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.3,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 168,
+      "t": 7.0,
+      "cupScreen": [
+        663.0,
+        260.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.8,
+        248.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 169,
+      "t": 7.042,
+      "cupScreen": [
+        663.3,
+        260.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.1,
+        248.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 170,
+      "t": 7.083,
+      "cupScreen": [
+        663.6,
+        260.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.4,
+        248.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 171,
+      "t": 7.125,
+      "cupScreen": [
+        663.9,
+        260.6
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.7,
+        249.0
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 172,
+      "t": 7.167,
+      "cupScreen": [
+        664.0,
+        260.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.8,
+        249.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 173,
+      "t": 7.208,
+      "cupScreen": [
+        664.1,
+        261.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.9,
+        249.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 174,
+      "t": 7.25,
+      "cupScreen": [
+        664.1,
+        261.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.9,
+        249.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 175,
+      "t": 7.292,
+      "cupScreen": [
+        663.9,
+        261.6
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.7,
+        250.0
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 176,
+      "t": 7.333,
+      "cupScreen": [
+        663.7,
+        261.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.5,
+        250.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 177,
+      "t": 7.375,
+      "cupScreen": [
+        663.5,
+        262.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.3,
+        250.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 178,
+      "t": 7.417,
+      "cupScreen": [
+        663.1,
+        262.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.9,
+        250.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 179,
+      "t": 7.458,
+      "cupScreen": [
+        662.7,
+        262.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.5,
+        250.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 180,
+      "t": 7.5,
+      "cupScreen": [
+        662.3,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.1,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 181,
+      "t": 7.542,
+      "cupScreen": [
+        661.8,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.6,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 182,
+      "t": 7.583,
+      "cupScreen": [
+        661.4,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.2,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 183,
+      "t": 7.625,
+      "cupScreen": [
+        660.9,
+        262.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.7,
+        250.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 184,
+      "t": 7.667,
+      "cupScreen": [
+        660.6,
+        262.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.4,
+        250.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 185,
+      "t": 7.708,
+      "cupScreen": [
+        660.2,
+        262.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.0,
+        250.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 186,
+      "t": 7.75,
+      "cupScreen": [
+        659.9,
+        261.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.7,
+        250.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 187,
+      "t": 7.792,
+      "cupScreen": [
+        659.7,
+        261.6
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.5,
+        250.0
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 188,
+      "t": 7.833,
+      "cupScreen": [
+        659.6,
+        261.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 189,
+      "t": 7.875,
+      "cupScreen": [
+        659.6,
+        261.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 190,
+      "t": 7.917,
+      "cupScreen": [
+        659.6,
+        260.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 191,
+      "t": 7.958,
+      "cupScreen": [
+        659.8,
+        260.6
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.6,
+        249.0
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 192,
+      "t": 8.0,
+      "cupScreen": [
+        660.0,
+        260.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.8,
+        248.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 193,
+      "t": 8.042,
+      "cupScreen": [
+        660.3,
+        260.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.1,
+        248.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 194,
+      "t": 8.083,
+      "cupScreen": [
+        660.7,
+        260.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.5,
+        248.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 195,
+      "t": 8.125,
+      "cupScreen": [
+        661.1,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.9,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 196,
+      "t": 8.167,
+      "cupScreen": [
+        661.6,
+        259.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.4,
+        248.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 197,
+      "t": 8.208,
+      "cupScreen": [
+        662.0,
+        259.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.8,
+        248.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 198,
+      "t": 8.25,
+      "cupScreen": [
+        662.5,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.3,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 199,
+      "t": 8.292,
+      "cupScreen": [
+        662.9,
+        260.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.7,
+        248.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 200,
+      "t": 8.333,
+      "cupScreen": [
+        663.3,
+        260.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.1,
+        248.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 201,
+      "t": 8.375,
+      "cupScreen": [
+        663.6,
+        260.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.4,
+        248.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 202,
+      "t": 8.417,
+      "cupScreen": [
+        663.8,
+        260.5
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.6,
+        248.9
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 203,
+      "t": 8.458,
+      "cupScreen": [
+        664.0,
+        260.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.8,
+        249.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 204,
+      "t": 8.5,
+      "cupScreen": [
+        664.1,
+        261.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.9,
+        249.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 205,
+      "t": 8.542,
+      "cupScreen": [
+        664.1,
+        261.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.9,
+        249.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 206,
+      "t": 8.583,
+      "cupScreen": [
+        664.0,
+        261.5
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.8,
+        249.9
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 207,
+      "t": 8.625,
+      "cupScreen": [
+        663.8,
+        261.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.6,
+        250.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 208,
+      "t": 8.667,
+      "cupScreen": [
+        663.5,
+        262.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.3,
+        250.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 209,
+      "t": 8.708,
+      "cupScreen": [
+        663.2,
+        262.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.0,
+        250.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 210,
+      "t": 8.75,
+      "cupScreen": [
+        662.8,
+        262.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.6,
+        250.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 211,
+      "t": 8.792,
+      "cupScreen": [
+        662.4,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.2,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 212,
+      "t": 8.833,
+      "cupScreen": [
+        661.9,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.7,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 213,
+      "t": 8.875,
+      "cupScreen": [
+        661.5,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.3,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 214,
+      "t": 8.917,
+      "cupScreen": [
+        661.0,
+        262.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.8,
+        250.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 215,
+      "t": 8.958,
+      "cupScreen": [
+        660.6,
+        262.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.4,
+        250.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 216,
+      "t": 9.0,
+      "cupScreen": [
+        660.3,
+        262.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.1,
+        250.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 217,
+      "t": 9.042,
+      "cupScreen": [
+        660.0,
+        261.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.8,
+        250.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 218,
+      "t": 9.083,
+      "cupScreen": [
+        659.8,
+        261.6
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.6,
+        250.0
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 219,
+      "t": 9.125,
+      "cupScreen": [
+        659.6,
+        261.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 220,
+      "t": 9.167,
+      "cupScreen": [
+        659.6,
+        261.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 221,
+      "t": 9.208,
+      "cupScreen": [
+        659.6,
+        260.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 222,
+      "t": 9.25,
+      "cupScreen": [
+        659.8,
+        260.6
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.6,
+        249.0
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 223,
+      "t": 9.292,
+      "cupScreen": [
+        660.0,
+        260.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.8,
+        248.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 224,
+      "t": 9.333,
+      "cupScreen": [
+        660.3,
+        260.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.1,
+        248.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 225,
+      "t": 9.375,
+      "cupScreen": [
+        660.6,
+        260.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.4,
+        248.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 226,
+      "t": 9.417,
+      "cupScreen": [
+        661.0,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.8,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 227,
+      "t": 9.458,
+      "cupScreen": [
+        661.5,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.3,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 228,
+      "t": 9.5,
+      "cupScreen": [
+        661.9,
+        259.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.7,
+        248.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 229,
+      "t": 9.542,
+      "cupScreen": [
+        662.4,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.2,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 230,
+      "t": 9.583,
+      "cupScreen": [
+        662.8,
+        260.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.6,
+        248.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 231,
+      "t": 9.625,
+      "cupScreen": [
+        663.2,
+        260.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.0,
+        248.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 232,
+      "t": 9.667,
+      "cupScreen": [
+        663.5,
+        260.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.3,
+        248.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 233,
+      "t": 9.708,
+      "cupScreen": [
+        663.8,
+        260.5
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.6,
+        248.9
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 234,
+      "t": 9.75,
+      "cupScreen": [
+        664.0,
+        260.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.8,
+        249.1
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 235,
+      "t": 9.792,
+      "cupScreen": [
+        664.1,
+        261.0
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.9,
+        249.4
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 236,
+      "t": 9.833,
+      "cupScreen": [
+        664.1,
+        261.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.9,
+        249.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 237,
+      "t": 9.875,
+      "cupScreen": [
+        664.0,
+        261.5
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.8,
+        249.9
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 238,
+      "t": 9.917,
+      "cupScreen": [
+        663.8,
+        261.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.6,
+        250.1
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 239,
+      "t": 9.958,
+      "cupScreen": [
+        663.6,
+        261.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.4,
+        250.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 240,
+      "t": 10.0,
+      "cupScreen": [
+        663.3,
+        262.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.1,
+        250.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 241,
+      "t": 10.042,
+      "cupScreen": [
+        662.9,
+        262.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.7,
+        250.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 242,
+      "t": 10.083,
+      "cupScreen": [
+        662.5,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.3,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 243,
+      "t": 10.125,
+      "cupScreen": [
+        662.0,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.8,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 244,
+      "t": 10.167,
+      "cupScreen": [
+        661.6,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.4,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 245,
+      "t": 10.208,
+      "cupScreen": [
+        661.1,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.9,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 246,
+      "t": 10.25,
+      "cupScreen": [
+        660.7,
+        262.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.5,
+        250.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 247,
+      "t": 10.292,
+      "cupScreen": [
+        660.3,
+        262.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.1,
+        250.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 248,
+      "t": 10.333,
+      "cupScreen": [
+        660.0,
+        261.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.8,
+        250.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 249,
+      "t": 10.375,
+      "cupScreen": [
+        659.8,
+        261.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.6,
+        250.1
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 250,
+      "t": 10.417,
+      "cupScreen": [
+        659.6,
+        261.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 251,
+      "t": 10.458,
+      "cupScreen": [
+        659.6,
+        261.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 252,
+      "t": 10.5,
+      "cupScreen": [
+        659.6,
+        260.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.4,
+        249.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 253,
+      "t": 10.542,
+      "cupScreen": [
+        659.7,
+        260.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.5,
+        249.1
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 254,
+      "t": 10.583,
+      "cupScreen": [
+        659.9,
+        260.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        664.7,
+        248.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 255,
+      "t": 10.625,
+      "cupScreen": [
+        660.2,
+        260.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.0,
+        248.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 256,
+      "t": 10.667,
+      "cupScreen": [
+        660.6,
+        260.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.4,
+        248.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 257,
+      "t": 10.708,
+      "cupScreen": [
+        660.9,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.7,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 258,
+      "t": 10.75,
+      "cupScreen": [
+        661.4,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.2,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 259,
+      "t": 10.792,
+      "cupScreen": [
+        661.8,
+        259.8
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.6,
+        248.2
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 260,
+      "t": 10.833,
+      "cupScreen": [
+        662.3,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.1,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 261,
+      "t": 10.875,
+      "cupScreen": [
+        662.7,
+        259.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.5,
+        248.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 262,
+      "t": 10.917,
+      "cupScreen": [
+        663.1,
+        260.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.9,
+        248.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 263,
+      "t": 10.958,
+      "cupScreen": [
+        663.5,
+        260.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.3,
+        248.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 264,
+      "t": 11.0,
+      "cupScreen": [
+        663.7,
+        260.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.5,
+        248.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 265,
+      "t": 11.042,
+      "cupScreen": [
+        663.9,
+        260.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.7,
+        249.1
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 266,
+      "t": 11.083,
+      "cupScreen": [
+        664.1,
+        260.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.9,
+        249.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 267,
+      "t": 11.125,
+      "cupScreen": [
+        664.1,
+        261.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.9,
+        249.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 268,
+      "t": 11.167,
+      "cupScreen": [
+        664.0,
+        261.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.8,
+        249.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 269,
+      "t": 11.208,
+      "cupScreen": [
+        663.9,
+        261.7
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.7,
+        250.1
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 270,
+      "t": 11.25,
+      "cupScreen": [
+        663.6,
+        261.9
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.4,
+        250.3
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 271,
+      "t": 11.292,
+      "cupScreen": [
+        663.3,
+        262.1
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        668.1,
+        250.5
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 272,
+      "t": 11.333,
+      "cupScreen": [
+        663.0,
+        262.2
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.8,
+        250.6
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 273,
+      "t": 11.375,
+      "cupScreen": [
+        662.5,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        667.3,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 274,
+      "t": 11.417,
+      "cupScreen": [
+        662.1,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.9,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 275,
+      "t": 11.458,
+      "cupScreen": [
+        661.7,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.5,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 276,
+      "t": 11.5,
+      "cupScreen": [
+        661.2,
+        262.4
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        666.0,
+        250.8
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    },
+    {
+      "frame": 277,
+      "t": 11.542,
+      "cupScreen": [
+        660.8,
+        262.3
+      ],
+      "giverScreen": null,
+      "receiverScreen": [
+        665.6,
+        250.7
+      ],
+      "distGiver": null,
+      "distReceiver": 12.55,
+      "ratio": null,
+      "gapHands": null,
+      "winner": "receiver",
+      "winnerBasis": "sole-hand",
+      "truth_giverHolds": null,
+      "truth_receiverHolds": "cup"
+    }
+  ]
+}
