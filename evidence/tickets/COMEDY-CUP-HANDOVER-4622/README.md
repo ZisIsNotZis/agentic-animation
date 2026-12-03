@@ -4,7 +4,6 @@ Capture, not a contract. The finding it supports lives in
 `docs/`; this tree holds the artifact and the receipts behind it.
 
 ## Open this first
-## Open this first
 
 The shortest path, no clone and no git account needed — one HTTP request:
 
