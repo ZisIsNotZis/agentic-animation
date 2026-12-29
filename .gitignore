@@ -91,3 +91,16 @@ library/figure/_testrig/v1/
 
 # Local viewing references and associated comments
 /ref/
+
+# Disposable working directories and local research probes
+/.scratch/
+/.mk/
+/.tools/
+/rally/
+/visual-review/
+# Archived separately with the historical studies
+/episodes/a-rally/dist/a-rally-preview.mp4
+/episodes/comedy-checkin/dist/comedy-checkin.mp4
+/episodes/comedy-checkin-2shot/dist/comedy-checkin-2shot.mp4
+/episodes/comedy-checkin-2shot-b/dist/comedy-checkin-2shot-b.mp4
+/evidence/tickets/orient-same-frame-stills/*.png

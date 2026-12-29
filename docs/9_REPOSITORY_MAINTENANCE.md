@@ -83,3 +83,46 @@ last option on a short phone viewport as well as from desktop.
 
 Compile performance regression inputs from tracked episode scripts with fixed
 speech timings. Missing local renders or scratch captures must not skip checks.
+
+## Recovering the K working set
+
+Keep the CPU workflow on `feature/cpu-animation-workflow`. The public checkout
+contains source and production notes. The maintainer's GitHub **draft**
+`k-recovery` holds local production inputs and evidence. Access requires a
+signed-in account with draft access. Keep the draft unpublished. Download
+only the assets needed. A clone alone does not include them.
+
+In an empty parent directory with Git LFS and the GitHub CLI installed:
+
+```sh
+repo=ZisIsNotZis/agentic-animation
+git clone -b feature/cpu-animation-workflow "https://github.com/$repo.git"
+gh release download k-recovery -R "$repo" -p k-rebuild.zip -p SHA256SUMS
+grep '  k-rebuild.zip$' SHA256SUMS | sha256sum -c -
+unzip -q k-rebuild.zip -d inputs
+(cd inputs && sha256sum -c SHA256SUMS)
+mv inputs/agentic-animation-evidence .
+sha256sum -c inputs/SHA256SUMS
+cd agentic-animation
+git submodule update --init
+npm ci
+```
+
+Use the [four-film instructions](../evidence/tickets/SCREENING-D.md#在本机从空目录重建)
+after setup. For viewing alone extract `screening-k-offline.zip`. For the
+complete local dashboard and A–K screenings, download the evidence parts
+to a separate empty directory, then restore alongside the checkout:
+
+```sh
+gh release download k-recovery -R ZisIsNotZis/agentic-animation -p 'animation-evidence.zip.*' -p SHA256SUMS
+cat animation-evidence.zip.??? > animation-evidence.zip
+grep '  animation-evidence.zip$' SHA256SUMS | sha256sum -c -
+unzip -q animation-evidence.zip -d restored
+(cd restored && sha256sum -c SHA256SUMS)
+```
+
+Place `restored/agentic-animation-evidence` next to the repository. If the
+recordings are already there, compare the two copies before combining.
+`historical-studies.zip` is optional. Extract separately to inspect earlier
+renders, recordings, notes and research scripts. Do not run archival probes
+as setup. Reference downloads, private settings and caches are excluded.

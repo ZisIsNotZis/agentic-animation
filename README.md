@@ -1,6 +1,6 @@
 # agentic-animation
 
-**English** | [简体中文](README.zh-CN.md) | [Project dashboard](dashboard.html) | [Rebuild K (中文)](evidence/tickets/SCREENING-D.md#在本机从空目录重建)
+**English** | [简体中文](README.zh-CN.md) | [Project dashboard](dashboard.html) | [Rebuild K (中文)](evidence/tickets/SCREENING-D.md#在本机从空目录重建) | [Restore local files (maintainer)](docs/9_REPOSITORY_MAINTENANCE.md#recovering-the-k-working-set)
 
 **Local screening**　Open `../agentic-animation-evidence/screening-k.html` before reading on (four shorts, 54 seconds). The adjacent `screening-k-offline.zip` also contains standalone MP4s. This evidence folder is separate from the public checkout.
 

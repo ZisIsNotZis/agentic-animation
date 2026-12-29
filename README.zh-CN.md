@@ -1,6 +1,6 @@
 # agentic-animation
 
-[English](README.md) | **简体中文** | [项目看板](dashboard.html) | [重建 K 版四片](evidence/tickets/SCREENING-D.md#在本机从空目录重建)
+[English](README.md) | **简体中文** | [项目看板](dashboard.html) | [重建 K 版四片](evidence/tickets/SCREENING-D.md#在本机从空目录重建) | [恢复本地素材（维护者）](docs/9_REPOSITORY_MAINTENANCE.md#recovering-the-k-working-set)
 
 **本地首看**　用浏览器打开仓库旁的 `../agentic-animation-evidence/screening-k.html`，四支约 54 秒。先看片再读下文。可携带同目录的 `screening-k-offline.zip`，解压后也能直接播放 MP4。公开仓库不含这个证据目录。
 
