@@ -26,6 +26,21 @@ export interface WholeBodyActor {
   /** World grip point the hands hold while the body hangs from a support
    *  (slice B). Present, it carries the body instead of the feet (I1). */
   grip?: Point;
+  /** This substep swapped the actor's drawing (a view change), re-registering
+   *  the stance anchors by this world offset. A swapped drawing is not a limb
+   *  motion: the joint/segment RATE gates measure motion within one drawing, so
+   *  they are skipped for this actor on this substep only. Every consistency
+   *  gate still runs, against the re-registered anchors. */
+  viewShift?: {l:Point;r:Point};
+  /** RUNNING SUM of every `viewShift` this actor has ever been re-registered by.
+   *  `viewShift` answers "is THIS substep a swap"; the difference of two of
+   *  these answers "did the drawing change between THESE two captures", which is
+   *  what the frame-to-frame presentation check asks. That check spans a swap
+   *  (the reference frame is captured before it, the sample after it), so neither
+   *  capture carries `viewShift` and it used to refuse a swap the substep check
+   *  had already accepted. Re-registration offsets are pure per-side
+   *  translations, so the sum is the exact accumulated anchor displacement. */
+  viewShiftCum?: {l:Point;r:Point};
 }
 /** Trajectory cap for a prop the manifest declares as a projectile (stage
  *  px/s): the fastest a strike may launch it plus the speed a full-stage fall
@@ -145,14 +160,36 @@ function validateState(before:WholeBodyState,after:WholeBodyState,elapsed:number
     const old=before.actors[id]!,joints=worldJoints(a),previous=worldJoints(old);
     check('root-rate',distance([a.x,a.y],[old.x,old.y]),720*elapsed,{actor:id,joint:'root'});
     if(a.scale<=0||!Number.isFinite(a.scale))check('positive-scale',Infinity,0,{actor:id});
-    for(const [name,p] of Object.entries(joints)){
-      if(!previous[name]){check('joint-topology',1,0,{actor:id,joint:name});continue;}
-      check('joint-rate',distance(p,previous[name]),720*elapsed,{actor:id,joint:name});
-    }
-    for(const [from,to] of segments){
-      const p=joints[from]!,q=joints[to]!,r=previous[from]!,s=previous[to]!;
-      const angle=(u:Point,v:Point)=>Math.atan2(v[1]-u[1],v[0]-u[0])*180/Math.PI;
-      check('segment-angle-rate',angleDelta(angle(p,q),angle(r,s)),840*elapsed,{actor:id,joint:to});
+    // Did the DRAWING change between these two captures? `viewShift` only marks
+    // the substep that swaps, so a comparison that spans the swap (the
+    // frame-to-frame presentation check: reference frame -> later frame) sees no
+    // marker on either side and used to refuse it. The accumulated offsets are
+    // what changed: their difference is the re-registration that happened inside
+    // the interval, whichever side of it the swap fell on.
+    const swap:{l:Point;r:Point}|undefined=a.viewShiftCum||old.viewShiftCum
+      ? {l:[(a.viewShiftCum?.l[0]??0)-(old.viewShiftCum?.l[0]??0),(a.viewShiftCum?.l[1]??0)-(old.viewShiftCum?.l[1]??0)],
+         r:[(a.viewShiftCum?.r[0]??0)-(old.viewShiftCum?.r[0]??0),(a.viewShiftCum?.r[1]??0)-(old.viewShiftCum?.r[1]??0)]}
+      : undefined;
+    const redrawn=a.viewShift!==undefined||(swap!==undefined&&
+      [swap.l[0],swap.l[1],swap.r[0],swap.r[1]].some(v=>Math.abs(v)>1e-9));
+    // A view change draws a different body in the same place. Bone lengths and
+    // joint topology are still checked (below and here), but "how far did this
+    // joint travel since the last substep" is a question about MOTION, and a
+    // re-registered drawing has none: the side view's hip simply sits elsewhere
+    // on the same skeleton. Only the rate gates are skipped, and only for the
+    // actor whose drawing changed on this one substep.
+    if(!redrawn){
+      for(const [name,p] of Object.entries(joints)){
+        if(!previous[name]){check('joint-topology',1,0,{actor:id,joint:name});continue;}
+        check('joint-rate',distance(p,previous[name]),720*elapsed,{actor:id,joint:name});
+      }
+      for(const [from,to] of segments){
+        const p=joints[from]!,q=joints[to]!,r=previous[from]!,s=previous[to]!;
+        const angle=(u:Point,v:Point)=>Math.atan2(v[1]-u[1],v[0]-u[0])*180/Math.PI;
+        check('segment-angle-rate',angleDelta(angle(p,q),angle(r,s)),840*elapsed,{actor:id,joint:to});
+      }
+    }else{
+      for(const name of Object.keys(joints)) if(!previous[name]) check('joint-topology',1,0,{actor:id,joint:name});
     }
     check('ground-support',a.support.l||a.support.r||a.grip?0:1,0,{actor:id});
     // The drawn hand of a hanging body stays ON its grip, and the grip is the
@@ -177,7 +214,15 @@ function validateState(before:WholeBodyState,after:WholeBodyState,elapsed:number
       check('foot-reach',distance(foot,solvedFoot(a,side,design,drop)),.02,{actor:id,joint});
       if(!anchor)continue;
       check('support-anchor',distance(foot,anchor),.02,{actor:id,joint:`foot_${side}`});
-      if(old.support[side])check('stance-drift',distance(anchor,old.support[side]!),.02,{actor:id,joint:`foot_${side}`});
+      // A re-registered drawing moves its stance anchors by `viewShift` by
+      // construction. That offset is the drawing change, not the foot sliding:
+      // it is subtracted from the reference so this gate keeps its ORIGINAL
+      // 0.02 px tolerance on the part that would be a slide.
+      if(old.support[side]){
+        const shift=a.viewShift?.[side]??swap?.[side]??[0,0];
+        const reference:Point=[old.support[side]![0]+shift[0],old.support[side]![1]+shift[1]];
+        check('stance-drift',distance(anchor,reference),.02,{actor:id,joint:`foot_${side}`});
+      }
       check('sole-height',Math.abs(foot[1]+a.soleOffset[side]-a.y),.02,{actor:id,joint:`foot_${side}`});
     }
     if(a.palmTarget){

@@ -34,8 +34,13 @@ export const VideoDefaultsSchema = z.object({
 export type VideoDefaults = z.infer<typeof VideoDefaultsSchema>;
 
 export const RenderLimitsSchema = z.object({
-  /** Capped for the 24 GB memory budget (ARCHITECTURE §11). */
-  concurrency: z.number().int().positive().default(4),
+  /**
+   * 1 by default: concurrent Remotion workers rasterize the same frame differently,
+   * so any value above 1 makes the delivered MP4 non-reproducible
+   * (`evidence/tickets/BACKLOG-RENDER-NONDETERMINISM.md`). Raise it only for
+   * throwaway previews; `--threads` overrides per run.
+   */
+  concurrency: z.number().int().positive().default(1),
   offthreadVideoCacheSizeInBytes: z.number().int().positive().default(2 * 1024 * 1024 * 1024),
   /** Final-delivery encode policy. Defaults to smallest-file AV1 delivery (falls back H.265 > H.264 by availability). */
   encode: z.object({

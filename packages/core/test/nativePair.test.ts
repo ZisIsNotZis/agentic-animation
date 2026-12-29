@@ -143,3 +143,26 @@ test("a native athlete serves and a second native athlete returns: two struck co
   assert.ok((baked.props.shuttle ?? []).every((frame) => Number.isFinite(frame.x) && Number.isFinite(frame.y)),
     "the shuttle's flight must stay finite");
 });
+
+// R8: authorable interception window, not a single lucky contact frame.
+test("airborne interception accepts a quarter-second cue window without widening contact", () => {
+  const cues = [1.90, 1.96, 2.00, 2.04, 2.08, 2.12, 2.16, 2.20, 2.26, 2.32, 2.40];
+  const successes: number[] = [];
+  for (const beatAt of cues) {
+    const baked = simulateScene(pairScene({nativeReceiver: true, beatAt, receiverX: 1500}));
+    const events = strikesOf(baked);
+    assert.equal(events[0]?.at, 1.407, "the accepted serve does not move");
+    assert.deepEqual(events[0]?.velocity, [1000, -839], "the serve force and elevation stay fixed");
+    assert.deepEqual(frozenOf(baked), [], JSON.stringify(diagnosticsOf(baked)));
+    assert.ok(Object.values(baked.actors).flat().every(frame => Number.isFinite(frame.x)));
+    assert.ok(Object.values(baked.props).flat().every(frame => Number.isFinite(frame.x) && Number.isFinite(frame.y)));
+    if (events.length === 2 && diagnosticsOf(baked).length === 0) successes.push(beatAt);
+    else {
+      assert.equal(events.length, 1, "a failed return leaves only the serve");
+      assert.ok(diagnosticsOf(baked).length > 0, "a failed return must be classified");
+      assert.ok(diagnosticsOf(baked).every(line => /^strike missed:/.test(line)), JSON.stringify(diagnosticsOf(baked)));
+    }
+  }
+  assert.ok(successes.length >= 6, JSON.stringify(successes));
+  assert.ok(successes.at(-1)! - successes[0]! >= 0.25, JSON.stringify(successes));
+});

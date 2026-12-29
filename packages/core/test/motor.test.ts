@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { simulateScene, type MotorScene } from "../src/motor";
+import { bakeSceneMotor, simulateScene, type MotorScene } from "../src/motor";
 import { readFileSync } from "node:fs";
 import type { MotorActorInput } from "../src/motor";
 const SKELETON: MotorActorInput["skeleton"] = JSON.parse(readFileSync(new URL("../../../library/figure/lin/skeleton.json", import.meta.url), "utf8"));
@@ -323,4 +323,35 @@ test("move: a self-target walk returns the actor to his staged mark (pursuit of 
   const end = frames.at(-1)!;
   assert.ok(Math.abs(end.x - 600) <= 1, `actor must stand on the mark at the end, got ${end.x}`);
   assert.equal(end.facing, -1, "a leftward walk ends facing left");
+});
+
+test("handover distinguishes an existing hold from a transfer and reports a missing pickup", () => {
+  const bake = (holder?: string, hand: "hand_l" | "hand_r" = "hand_r", start=2) => bakeSceneMotor({
+    durationSec: 3,
+    actors: {
+      giver: {at: [.25,.64], skeleton:SKELETON},
+      receiver: {at: [.45,.64], facing:-1, skeleton:SKELETON},
+    },
+    objects: {cup: {at: [.1,.64], ...(holder ? {heldBy:{actor:holder,hand}} : {})}},
+    tracks: [{subject:"giver", events:[{start,end:start+.6,tracks:[{kind:"motor",events:[
+      {intent:"move",actor:"receiver",target:"giver",grab:"cup"},
+    ]}]}]}],
+  })!;
+  const held = bake("receiver");
+  assert.equal(held.actors.receiver![48]!.holds,"cup");
+  assert.match(held.diagnostics?.join(" ") ?? "", /contact cue missed.*receiver already held cup/);
+  const left = bake("receiver","hand_l");
+  assert.equal(left.actors.receiver![48]!.holdsL,"cup");
+  assert.match(left.diagnostics?.join(" ") ?? "", /receiver already held cup/);
+  const valid = bake("giver");
+  assert.equal(valid.actors.giver![47]!.holds,"cup");
+  assert.equal(valid.actors.receiver![48]!.holds,"cup");
+  assert.deepEqual(valid.diagnostics ?? [],[]);
+  assert.equal(valid.missingTransfers,undefined);
+  const late = bake("giver","hand_r",.1);
+  assert.match(late.diagnostics?.join(" ")??"",/contact at /);
+  assert.equal(late.missingTransfers,undefined);
+  const dropped = bake();
+  assert.deepEqual(dropped.missingTransfers,dropped.diagnostics);
+  assert.match(dropped.diagnostics?.join(" ") ?? "", /giver did not hold cup.*pickup/);
 });

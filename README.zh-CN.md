@@ -1,12 +1,16 @@
 # agentic-animation
 
-[English](README.md) | **简体中文**
+[English](README.md) | **简体中文** | [项目看板](dashboard.html) | [重建 K 版四片](evidence/tickets/SCREENING-D.md#在本机从空目录重建)
+
+**本地首看**　用浏览器打开仓库旁的 `../agentic-animation-evidence/screening-k.html`，四支约 54 秒。先看片再读下文。可携带同目录的 `screening-k-offline.zip`，解压后也能直接播放 MP4。公开仓库不含这个证据目录。
 
 ![agentic-animation](assets/logo.svg)
 
 一个由智能代理操作的工具链：把写好的故事变成带旁白的、确定性的 2D 动画 MP4。
 
-**画面里的每一个动作都是代码——分层木偶骨架、类型化的表演调用和关键帧，最后交给 Remotion 渲染——所以同样的输入和随机种子每次都会跑出同样的帧，全程不碰生成式视频。** 生成式静态图只允许用来做资产；动作从不交给模型。故事源、图像生成、TTS、口型同步、音乐和渲染器都是可替换的适配器，在 `anim.config.json` 里选；设置 `ANIM_CORPUS_ROOT` 可以额外启用印度神话语料库。
+目标是让 AI 制作 **B 站商业水准的沙雕动画**：剧情有吸引力，表演、夸张、声音与剪辑一起让观众愿意看下去。现有演示已证明部分技术基础，还没有达到这个观看质量目标。[当前进度](AGENTS.md)与[原创喜剧试作记录](docs/0_ROADMAP.md)。
+
+**画面里的每一个动作都是代码——分层木偶骨架、类型化的表演调用和关键帧，最后交给 Remotion 渲染——动作由随机种子驱动、可以重放，全程不碰生成式视频。** 跨会话的渲染逐帧一致性仍有待解决。生成式静态图只允许用来做资产；动作从不交给模型。故事源、图像生成、TTS、口型同步、音乐和渲染器都是可替换的适配器，在 `anim.config.json` 里选；设置 `ANIM_CORPUS_ROOT` 可以额外启用印度神话语料库。
 
 ## 效果展示
 
@@ -30,7 +34,8 @@
 需要 Node 20+、npm、`ffmpeg` 和一个 POSIX shell。ComfyUI、Kokoro、Rhubarb 都是可选的，`anim doctor` 会报告它们的状态，但 smoke 流程不需要——它用的是仓库里自带的 `_placeholder` 木偶。
 
 ```sh
-npm install                 # 整个 workspace 装一次就够
+git submodule update --init # 文档检查需要固定版本的技能
+npm ci                      # 整个 workspace 装一次就够
 bash tools/setup.sh         # 校验工具链，装 uv、取 rhubarb，并列出可选服务
 npm run typecheck           # 跨包 tsc --noEmit
 npm test                    # 自足的单元测试（core + studio + stage lock）
@@ -38,13 +43,48 @@ npm run anim -- doctor      # 可执行的预检：系统 + 每个适配器
 npm run smoke               # 在 /tmp 的隔离工程里跑规范 YAML 的 check + make
 ```
 
-`npm run smoke` 会在 `/tmp` 里造一个最小的规范 `episode.yml`，跑 `check` 和 `make`，并断言生成的 performance 与音频清单；它不会碰仓库里的任何 episode。要跑真实的一集：
+`npm run smoke` 会在 `/tmp` 里造一个最小的规范 `episode.yml`，跑 `check` 和 `make`，并断言生成的 performance 与音频清单；它不会碰仓库里的任何 episode。预检中的 FAIL 需要处理，WARN 请按本集需要的适配器核对。自写剧本无需外部故事库。第一次出片可以先拍一段无对白的倒茶镜头，预览只放前五秒，完整结尾请看 tea.mp4。准备脚本会在临时工程内补齐缺失的音效。制作只用 CPU，不需要语音账号。有本地录音后可以试[有声喜剧](episodes/comedy-checkin/README.md)。
 
 ```sh
-npm run anim -- check episodes/ai-work-adventure/episode.yml
-npm run anim -- make  episodes/ai-work-adventure/episode.yml
-npm run anim -- preview episodes/ai-work-adventure/episode.yml   # Remotion 预览
-npm run anim -- render-yaml episodes/ai-work-adventure/episode.yml
+export ANIM_RENDER_DEVICE=cpu
+draft="$(mktemp -d)/film"
+(
+set -e
+node tools/tea-study/prepare.mjs "$draft"
+for step in check make preview render-yaml
+do
+  npm run anim -- --cwd "$draft" "$step" episodes/tea/episode.yml
+done
+printf '%s\n' "$draft/episodes/tea/dist/tea.mp4"
+)
+```
+
+想看同一角色跨场景表演，可以试[《全场免费》](tools/club-study/README.md)。一份剧本串起羽球、单杠和倒茶。
+
+### 用自己的录音拍一集
+
+没有旧录音也可以直接用喜剧样片的角色、场景和剧本。[师父的原则](tools/comedy-study/cast/README.md)需要八段录音，[柜台片](tools/comedy-study/resale/README.md)的 K 版需要四段，旧版需要三段。
+
+在新建的剧集目录里放一份 `episode.yml`。下面以 `episodes/my-story` 为例，先查看录音清单，再按清单中的相对路径放入单声道 WAV。
+
+```sh
+episode=episodes/my-story/episode.yml
+npm run anim -- check "$episode" --recording-sheet
+```
+
+导入只有 `audio/` 的旧工程时，请先用原剧本构建并试听，保留 `audio/yaml-audio.json`。改词、换人、换音色或调语速后，如果提示 `stale`，请恢复匹配的剧本和设置，或按录音清单在 `voice/` 提供整套新录音。首次导入无法从文件名判断录音内容。
+
+只要剧集下有 `voice/` 目录，dir 就要求清单里的录音齐全。替换录音后重新执行即可。缺失、无法解码或静音的录音会在改写音频前逐条列出角色和台词。不同角色或台词使用完全相同的录音文件时会提醒，请核对是否误复制。保留上次构建的音频清单时，改词或换角色后沿用同名同内容的录音会收到提醒。移走 voice/ 后，未更换的归档 WAV 也会沿用这条提醒。恢复 voice/ 并换上新录音后重新构建。仍需试听核对台词。既有锁定音色的示范片请复制剧本到新目录再配音。
+
+```sh
+(
+set -e
+export ANIM_RENDER_DEVICE=cpu RHUBARB_PATH="$PWD/vendor/rhubarb/rhubarb"
+for step in make preview render-yaml
+do
+  npm run anim -- "$step" "$episode" --provider dir --voice-speed 1
+done
+)
 ```
 
 `npm run anim -- --help` 会打印完整命令树。环境没问题时 `anim doctor` 全绿；在你自行安装之前，它会把 ComfyUI 和 Kokoro 标成 **未就绪**（`tools/setup-comfyui.sh`、`tools/setup-kokoro.sh`）。
@@ -108,13 +148,7 @@ node tools/prop-track.mjs episodes/a-badminton/performance.json shuttle 2.8 3.7
 
 ## 路线图
 
-已完成——引擎这一里程碑已经收尾（`0.0.0`）：插件宿主引擎走通了规范 `episode.yml` 全链路，三个演示集（外加十四个展示与切片集）都能校验、编译和渲染，美术质量里程碑 M0–M7 都已给出结论。
-
-- M6 电影语言与 M7 迁移——已交付，独立评审 PASS。
-- M4 材质与 M5 表演——已交付，等本人判定。
-- M2 角色与 M3 世界——判定达标；`figure/lin_b_draft` 是推荐的生产角色。
-
-计划中——下一个包是 **R8：回合球自己的一包**：把接球方的手或球拍放到下落的羽毛球*将会*经过的位置，让回球来自一个人能写得出的调用（十一个采样时点里至少六个能打出第二拍）。它后面还有 **M8 默认生产**、切片 B（单杠大回环还 bake 不出来）和切片 C（茶室的 `intent pour`）。更远一点的想法是：一段写下来的故事，没有人碰关键帧就能变成一段能看的短片，并且每一帧都能从哈希复现。
+[AGENTS.md](AGENTS.md) 维护当前优先级，[路线图](docs/0_ROADMAP.md) 记录分项验收和技术待办。早期引擎与美术里程碑证明了限定范围内的技术能力，不代表喜剧吸引力或商业质量已经成立。[原创喜剧试作](episodes/comedy-checkin/README.md) 通过现有引擎组合剧本、表演和直接切镜；美术在隔离草稿库里试验，技术审查与审美判断分别记录。
 
 诚实的边界：仓库里的 episode 是演示，不是产品，也不是成片；DSL、schema 和 IR 都还会破坏性变化；跨会话的渲染不确定性仍未关票。完整记录在 [`docs/0_ROADMAP.md`](docs/0_ROADMAP.md)。
 

@@ -8,21 +8,22 @@ const GOLD = "#f2c14e";
 const TEAL = "#277e83";
 const RED = "#d95d4f";
 
-type PropArtProps = { bound: boolean };
+type PropArtProps = { flightAngle?: number; bound: boolean; marks?: number; checkIn?: EvaluatedProp["checkIn"] };
 
 /** Deterministic, opaque prop art. Source assets are intentionally ignored so
  * performance renders never depend on unresolved filesystem URLs — but the
  * declared ASSET PATH still decides which art a prop draws: an instance may be
  * named anything ("register"), so keying only on the instance id silently fell
  * back to the generic card and a scroll rendered as a yellow placeholder. */
-export const PerformanceProp: React.FC<{ prop: EvaluatedProp }> = ({ prop }) => {
+export const PerformanceProp: React.FC<{ prop: EvaluatedProp; seconds?: number }> = ({ prop, seconds=0 }) => {
   const key = `${prop.src ?? ""} ${prop.id} ${prop.label ?? ""}`.toLowerCase();
   const [width, height] = prop.size;
   const kind = propKind(key);
   const bound = prop.tracks.some((track) => track.kind === "binding" && track.events.some((event) => event.active));
   const Art = PROP_ART[kind];
 
-  return (
+  return (<>
+    {kind === "shuttle" && prop.returnMark && <ReturnMark mark={prop.returnMark} z={prop.z} />}
     <div
       data-prop-id={prop.id}
       data-prop-label={prop.label}
@@ -32,11 +33,23 @@ export const PerformanceProp: React.FC<{ prop: EvaluatedProp }> = ({ prop }) => 
     >
       <svg aria-label={prop.label ?? prop.id} viewBox="0 0 200 160" width="100%" height="100%" style={{ overflow: "visible" }}>
         <title>{prop.label ?? prop.id}</title>
-        <Art bound={bound} />
+        <Art flightAngle={prop.flightAngle} bound={bound} marks={prop.marks} checkIn={prop.checkIn} />
+        {prop.tea && <TeaSurface tea={prop.tea} seconds={seconds} />}
         {bound ? <BindingCue /> : null}
       </svg>
     </div>
-  );
+  </>);
+};
+
+const ReturnMark: React.FC<{mark: NonNullable<EvaluatedProp["returnMark"]>; z:number}> = ({mark,z}) => {
+  const t = mark.age / 0.125;
+  return <svg aria-hidden="true" width="160" height="160" viewBox="-80 -80 160 160"
+    style={{position:"absolute",left:mark.x-80,top:mark.y-80,zIndex:z,opacity:1-t*t}}>
+    <g transform={`scale(${0.82 + t * 0.44})`} stroke={INK} strokeWidth="3" fill={GOLD} strokeLinejoin="round">
+      {[-38, 7, 49, 137, 181].map(angle =>
+        <path key={angle} transform={`rotate(${angle})`} d="M24 0L57 -6L64 3Z"/>)}
+    </g>
+  </svg>;
 };
 
 type PropKind = "desk" | "thermos" | "scroll" | "skillBottle" | "skillCards" | "phone" | "notebook" | "mirror" | "flashlight" | "askMattSign" | "screen" | "racket" | "shuttle" | "highBar" | "teapot" | "teacup" | "generic";
@@ -86,19 +99,64 @@ const Thermos: React.FC<PropArtProps> = () => (
   </g>
 );
 
-const Scroll: React.FC<PropArtProps> = () => (
+const Scroll: React.FC<PropArtProps> = ({ marks = 0, checkIn }) => (
   <g aria-label="scroll">
     <ellipse cx="100" cy="130" rx="72" ry="8" fill="#151526" opacity=".3" />
     <path d="M42 43q0-13 13-13h93v76H55q-13 0-13-13z" fill={PAPER} stroke={INK} strokeWidth="8" />
+    {checkIn ? <CheckInPage count={marks} fast={checkIn === "perSecond"} /> : <>
     <path d="M56 49h75M56 65h61M56 81h75M56 97h45" stroke="#ae7657" strokeWidth="5" strokeLinecap="round" />
+    <TallyMarks count={marks} />
+    </>}
     <path d="M43 39q-18 2-18 17t18 17M148 31q18 2 18 17t-18 17" fill="#e7be83" stroke={INK} strokeWidth="8" />
-    <path d="M34 48q-7 8 0 17m131-17q7 8 0 17" fill="none" stroke={GOLD} strokeWidth="5" /><path d="M102 87l12 12-12 12-12-12z" fill={RED} stroke={INK} strokeWidth="4" />
+    <path d="M34 48q-7 8 0 17m131-17q7 8 0 17" fill="none" stroke={GOLD} strokeWidth="5" />
+    {!checkIn && <path d="M102 87l12 12-12 12-12-12z" fill={RED} stroke={INK} strokeWidth="4" />}
   </g>
 );
 
+const CheckInPage: React.FC<{count: number; fast: boolean}> = ({count, fast}) => (
+  <g data-prop-marks={count}>
+    <rect x="49" y="36" width="92" height="24" rx="4" fill={fast ? "#aa3027" : "#205b5a"} />
+    <text x="95" y="55" textAnchor="middle" fontFamily="'Noto Sans CJK SC',sans-serif"
+      fontSize="20" fontWeight="900" fill={PAPER}>{fast ? "每秒签到" : "每日签到"}</text>
+    {Array.from({length:8},(_,i)=>(
+      <g key={i} transform={`translate(${62+22*(i%4)} ${72+20*Math.floor(i/4)})`}>
+        <rect x="-8" y="-8" width="16" height="16" rx="3" fill="none" stroke="#d8b993" strokeWidth="1"/>
+        {i<count && <g transform={`rotate(${i%2 ? 6 : -7})`}>
+          <rect x="-8" y="-8" width="16" height="16" rx="2" fill="#b93228"/>
+          <path d="M-4 0L-1 3L5 -4" stroke={PAPER} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+        </g>}
+      </g>
+    ))}
+  </g>
+);
+
+/** One visible scratch per started mark on the page, in reading order. */
+const TallyMarks: React.FC<{ count: number }> = ({ count }) => {
+  if (!(count > 0)) return null;
+  // Four heavy scratches per row, a fifth struck through them, in a dark ink
+  // that reads against the page at full-frame size (a thin stroke disappeared
+  // into the ruled lines). Kept inside the drawn page (x 50-140, y 46-100) so
+  // marks never spill onto the rollers.
+  const shown = Math.min(count, 8);
+  // #910 follow-up: the strokes sit in the BLANK BAND under each ruled line
+  // (the page's rules are at y 49/65/81/97), so a tally reads as a column of
+  // sign-ins on a form. The old placement put every stroke straight across a
+  // rule and struck a diagonal through all four, which at 1x reads as the page
+  // being scribbled over rather than as eight separate signatures.
+  const strokes: React.ReactElement[] = [];
+  const RULE_Y = [49, 65, 81, 97];
+  for (let index = 0; index < shown; index++) {
+    const column = index % 4;
+    const row = Math.floor(index / 4);
+    const x = 70 + column * 17;
+    const y = RULE_Y[row]! + 3;
+    strokes.push(<path key={`mark-${index}`} d={`M${x} ${y}l1 11`} stroke="#7a2318" strokeWidth="4.5" strokeLinecap="round" />);
+  }
+  return <g aria-label={`${count} marks`} data-prop-marks={count}>{strokes}</g>;
+};
+
 const Racket: React.FC<PropArtProps> = () => (
   <g aria-label="racket">
-    <ellipse cx="100" cy="154" rx="28" ry="5" fill="#151526" opacity=".3" />
     <path d="M100 62V126" stroke={INK} strokeWidth="9" strokeLinecap="round" />
     <path d="M100 66V122" stroke="#9fb0bf" strokeWidth="3.5" strokeLinecap="round" />
     <path d="M91 58L109 58L103 76L97 76Z" fill={GOLD} stroke={INK} strokeWidth="5" />
@@ -110,9 +168,8 @@ const Racket: React.FC<PropArtProps> = () => (
   </g>
 );
 
-const Shuttle: React.FC<PropArtProps> = () => (
-  <g aria-label="shuttle">
-    <ellipse cx="100" cy="152" rx="20" ry="5" fill="#151526" opacity=".3" />
+const Shuttle: React.FC<PropArtProps> = ({flightAngle}) => (
+  <g aria-label="shuttle" transform={flightAngle===undefined ? undefined : `rotate(${flightAngle} 100 128)`}>
     <path d="M56 30Q56 22 64 22H136Q144 22 144 30L112 118H88Z" fill="#f4fbfa" stroke={INK} strokeWidth="8" />
     <path d="M70 36L89 110M85 34L96 110M100 34V110M115 34L104 110M130 36L111 110" stroke="#a7c3bf" strokeWidth="3.5" />
     <ellipse cx="100" cy="26" rx="44" ry="10" fill="#dff2ef" stroke={INK} strokeWidth="8" />
@@ -133,7 +190,6 @@ const HighBar: React.FC<PropArtProps> = () => (
 
 const Teapot: React.FC<PropArtProps> = () => (
   <g aria-label="teapot">
-    <ellipse cx="100" cy="148" rx="46" ry="6" fill="#151526" opacity=".3" />
     <path d="M64 92C34 96 32 128 66 130" fill="none" stroke={INK} strokeWidth="14" strokeLinecap="round" />
     <path d="M64 94C40 98 38 124 66 126" fill="none" stroke="#1f6f74" strokeWidth="6" strokeLinecap="round" />
     <path d="M132 90L172 62L182 76L142 110Z" fill={TEAL} stroke={INK} strokeWidth="7" />
@@ -143,6 +199,24 @@ const Teapot: React.FC<PropArtProps> = () => (
     <path d="M74 86Q100 62 126 86Z" fill={GOLD} stroke={INK} strokeWidth="7" /><circle cx="100" cy="70" r="6" fill={RED} stroke={INK} strokeWidth="5" />
   </g>
 );
+
+function TeaSurface({tea,seconds}: {tea:NonNullable<EvaluatedProp["tea"]>;seconds:number}) {
+  const {stream,level,steam}=tea;
+  const y=97-6*level;
+  return <g data-tea-level={level}>
+    <ellipse cx="100" cy={y} rx={16+10*level} ry={2+4*level} fill="#ad5518"/>
+    <ellipse cx="96" cy={y-1} rx="12" ry="1.8" fill="#f5b648"/>
+    <g opacity={steam} stroke="#fff8de" fill="none" strokeWidth="3" strokeLinecap="round">
+      {[0,.5].map((offset,i)=>{
+        const t=(seconds*.85+offset)%1;
+        const x=100+(i===0?-1:1)*(9+6*t);
+        return <path key={i} opacity={.88*Math.sin(Math.PI*t)}
+          d={`M${x} ${84-33*t} q-7-7 0-15 t0-16`}/>;
+      })}
+    </g>
+    {stream && <path d={`M${stream[0]} ${stream[1]} V${y}`} fill="none" stroke="#b56322" strokeWidth="6" strokeLinecap="round"/>}
+  </g>;
+}
 
 const Teacup: React.FC<PropArtProps> = () => (
   <g aria-label="teacup">

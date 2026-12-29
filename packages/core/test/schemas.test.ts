@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
+  AnimConfigSchema,
   MANIFEST_SCHEMAS,
   MOODS,
   PuppetSchema,
@@ -19,6 +22,36 @@ test("every manifest schema is registered", () => {
 test("there are exactly 7 moods and 9 visemes", () => {
   assert.equal(MOODS.length, 7);
   assert.equal(VISEMES.length, 9);
+});
+
+// Concurrent Remotion workers rasterize the same frame differently, so any value
+// above 1 makes a delivered MP4 non-reproducible
+// (evidence/tickets/BACKLOG-RENDER-NONDETERMINISM.md). This is what a missing
+// anim.config.json falls back to, so it must stay 1.
+test("render.concurrency defaults to one worker", () => {
+  assert.equal(AnimConfigSchema.parse({}).render.concurrency, 1);
+});
+
+test("an explicit render.concurrency is still honoured", () => {
+  assert.equal(AnimConfigSchema.parse({ render: { concurrency: 4 } }).render.concurrency, 4);
+  assert.ok(!AnimConfigSchema.safeParse({ render: { concurrency: 0 } }).success);
+});
+
+// The published JSON Schema and the zod schema each carry a default. They drifted
+// apart once (zod said 1, the JSON Schema still said 4), so pin them together.
+test("the published anim.config schema agrees with the zod defaults", () => {
+  const path = join(import.meta.dirname, "..", "..", "..", "docs", "schemas", "anim.config.schema.json");
+  const published = JSON.parse(readFileSync(path, "utf8"));
+  // The file is a `$ref` into `definitions`, not a bare object schema.
+  const root = published.definitions["anim.config"];
+  const zodDefaults = AnimConfigSchema.parse({});
+  assert.equal(root.properties.render.properties.concurrency.default, zodDefaults.render.concurrency);
+  assert.equal(
+    root.properties.render.properties.offthreadVideoCacheSizeInBytes.default,
+    zodDefaults.render.offthreadVideoCacheSizeInBytes,
+  );
+  assert.equal(root.properties.video.properties.fps.default, zodDefaults.video.fps);
+  assert.equal(root.properties.video.properties.crf.default, zodDefaults.video.crf);
 });
 
 test("script scene applies pad defaults", () => {

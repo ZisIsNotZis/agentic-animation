@@ -10,13 +10,15 @@
  */
 import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, isAbsolute, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { tmpdir } from "node:os";
 import { execa } from "execa";
 import { bundle } from "@remotion/bundler";
 import { ensureBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import type { VideoConfig } from "remotion/no-react";
+import {renderDeviceOptions} from "./renderDevice";
 import {
+  recipeAudioCues,
   hashString,
   notReadyCheck,
   readJson,
@@ -41,18 +43,14 @@ const OFFTHREAD_CACHE_BYTES = 2 * 1024 * 1024 * 1024;
 // the supported route to Chromium's new headless implementation; the
 // headless-shell path would force `--headless=old` in this Remotion release.
 const CHROME_MODE = "chrome-for-testing" as const;
-const CHROMIUM_OPTIONS = {
-  // EGL is the Linux GPU path for Chrome-for-testing. If the driver cannot
-  // initialize it, Remotion/Chromium falls back rather than failing the job.
-  gl: "egl" as const,
-  enableMultiProcessOnLinux: true,
-} as const;
 let lastProgress = -1;
+
+import { cachedChromium } from "./browser";
 
 function localBrowser(): string | undefined {
   const candidates = [
     process.env.ANIM_BROWSER,
-    "/home/z/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
+    process.platform === "linux" ? cachedChromium() : undefined,
     join(process.cwd(), "node_modules/.remotion/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell"),
   ].filter((p): p is string => Boolean(p));
   return candidates.find((p) => existsSync(p));
@@ -61,19 +59,20 @@ function localBrowser(): string | undefined {
 const require = createRequire(import.meta.url);
 
 /** Absolute path to the studio Remotion entry (registerRoot). */
-function studioEntry(): string {
+function studioEntry(override?: string): string {
+  if (override !== undefined) return override;
   return require.resolve("@anim/studio/remotion-entry");
 }
 
-let bundlePromise: Promise<string> | undefined;
+const bundlePromises = new Map<string, Promise<string>>();
 /** Bundle the studio once per process; the bundle is build-independent. */
-async function serveUrl(): Promise<string> {
-  if (!bundlePromise) {
-    // enableCaching: false — the persistent cache has served stale component
-    // code after source changes, silently rendering outdated frames.
-    bundlePromise = bundle({ entryPoint: studioEntry(), enableCaching: false });
+async function serveUrl(entry: string = studioEntry()): Promise<string> {
+  let pending = bundlePromises.get(entry);
+  if (!pending) {
+    pending = bundle({ entryPoint: entry, enableCaching: false });
+    bundlePromises.set(entry, pending);
   }
-  return bundlePromise;
+  return pending;
 }
 
 interface PreparedPerformance {
@@ -119,13 +118,17 @@ export function preloadLocationScenes(manifestPath: string, manifest: Performanc
     const assetPath = typeof entry.resolved?.identity === "string" ? entry.resolved.identity : entry.resolved?.path;
     if (typeof assetPath !== "string") continue;
     const scenePath = resolve(libraryRoot, assetPath, "scene.svg");
+    // Compare native path components, not a POSIX-only string prefix.
+    const fromLibrary = relative(libraryRoot, scenePath);
+    const insideLibrary = fromLibrary !== ".." && !fromLibrary.startsWith(`..${sep}`) && !isAbsolute(fromLibrary);
+    const readable = insideLibrary && existsSync(scenePath);
     const declared = layeredLocations.get(instance);
-    if (declared && !(scenePath.startsWith(`${libraryRoot}/`) && existsSync(scenePath))) {
+    if (declared && !readable) {
       // A layered set whose art cannot be read must fail the render, never
       // fall back to placeholder stage art (no silent fallback).
       throw new Error(`renderer: ${instance}: world-declaring location has no scene.svg at ${assetPath}`);
     }
-    if (scenePath.startsWith(`${libraryRoot}/`) && existsSync(scenePath)) {
+    if (readable) {
       const svgText = readFileSync(scenePath, "utf8");
       if (declared) {
         for (const layer of declared) {
@@ -224,31 +227,17 @@ function performanceCueInputs(manifest: PerformanceManifest, manifestPath: strin
   const fps = manifest.video?.fps ?? 24;
   const timebase = manifest.timebase ?? "seconds";
   const tracks = performanceTracksForAudio(manifest);
-  const audioTracks: UnresolvedPerformanceAudioInput[] = tracks.flatMap((track) => (track.events ?? []).flatMap((eventValue) => {
-    const event = recordValue(eventValue);
-    if (!event) return [];
+  const audioTracks = Array.from(recipeAudioCues(tracks), ({event, item, value, cue, kind}): UnresolvedPerformanceAudioInput => {
     const eventStart = timedValue(event.start, fps, timebase) ?? 0;
     const eventEnd = timedValue(event.end, fps, timebase);
-    return (Array.isArray(event.tracks) ? event.tracks : []).flatMap((trackValue) => {
-      const track = recordValue(trackValue);
-      if (!track || (track.kind !== "sfx" && track.kind !== "music")) return [];
-      return (Array.isArray(track.events) ? track.events : []).flatMap((itemValue) => {
-        const item = recordValue(itemValue);
-        const value = recordValue(item?.value) ?? item;
-        if (!item || !value) return [];
-        const cue = typeof value.cue === "string" ? value.cue : undefined;
-        if (!cue) return [];
-        const kind: "sfx" | "music" = value.kind === "music" || track.kind === "music" ? "music" : "sfx";
-        const absoluteFrame = finiteNumber(item.frame);
-        const relativeAt = timedValue(item.at, fps, timebase) ?? 0;
-        const startSec = absoluteFrame === undefined ? eventStart + relativeAt : absoluteFrame / fps;
-        const durationSec = timedValue(value.duration ?? item.duration, fps, timebase) ?? (eventEnd === undefined ? undefined : Math.max(0, eventEnd - eventStart));
-        const gain = finiteNumber(value.gain);
-        const loop = value.loop === true;
-        return [{cue, kind, startSec, ...(gain === undefined ? {} : {gain}), ...(durationSec === undefined ? {} : {durationSec}), ...(loop ? {loop} : {})} satisfies UnresolvedPerformanceAudioInput];
-      });
-    });
-  }));
+    const absoluteFrame = finiteNumber(item.frame);
+    const relativeAt = timedValue(item.at, fps, timebase) ?? 0;
+    const startSec = absoluteFrame === undefined ? eventStart + relativeAt : absoluteFrame / fps;
+    const durationSec = timedValue(value.duration ?? item.duration, fps, timebase) ?? (eventEnd === undefined ? undefined : Math.max(0, eventEnd - eventStart));
+    const gain = finiteNumber(value.gain);
+    const loop = value.loop === true;
+    return {cue, kind, startSec, ...(gain === undefined ? {} : {gain}), ...(durationSec === undefined ? {} : {durationSec}), ...(loop ? {loop} : {})};
+  });
   if (!audioTracks.length) return [];
 
   const manifestRecord = manifest as unknown as Record<string, unknown>;
@@ -313,13 +302,6 @@ export interface EncodePolicy {
   audioBitrate?: string;
 }
 
-const DEFAULT_ENCODE: Required<Omit<EncodePolicy, "preset">> & {preset: number | string} = {
-  codec: "auto",
-  crf: 33,
-  preset: 8,
-  audioBitrate: "128k",
-};
-
 let encoderListCache: Promise<string> | undefined;
 
 async function encoderList(): Promise<string> {
@@ -340,15 +322,19 @@ async function pickEncoder(requested: EncodePolicy["codec"]): Promise<"libsvtav1
 }
 
 function videoEncodeArgs(codec: "libsvtav1" | "libx265" | "libx264", encode: EncodePolicy | undefined): string[] {
-  const policy = {...DEFAULT_ENCODE, ...encode};
-  if (codec === "libsvtav1") {
-    // SVT-AV1 constant quality, animation-friendly long GOP, 24fps CFR.
-    return ["-c:v", codec, "-crf", String(policy.crf), "-preset", String(policy.preset), "-g", "240", "-pix_fmt", "yuv420p"];
-  }
-  if (codec === "libx265") {
-    return ["-c:v", codec, "-crf", String(policy.crf ?? 28), "-preset", String(policy.preset === DEFAULT_ENCODE.preset ? "medium" : policy.preset), "-pix_fmt", "yuv420p", "-tag:v", "hvc1"];
-  }
-  return ["-c:v", codec, "-crf", String(policy.crf ?? 20), "-preset", String(policy.preset === DEFAULT_ENCODE.preset ? "medium" : policy.preset), "-pix_fmt", "yuv420p"];
+  const defaults = {
+    libsvtav1: {crf: 33, preset: "8"},
+    libx265: {crf: 28, preset: "medium"},
+    libx264: {crf: 20, preset: "medium"},
+  }[codec];
+  const preset = codec !== "libsvtav1" && typeof encode?.preset === "number"
+    ? defaults.preset : encode?.preset ?? defaults.preset;
+  const args = ["-c:v", codec, "-crf", String(encode?.crf ?? defaults.crf),
+    "-preset", String(preset)];
+  if (codec === "libsvtav1") args.push("-g", "240");
+  args.push("-pix_fmt", "yuv420p");
+  if (codec === "libx265") args.push("-tag:v", "hvc1");
+  return args;
 }
 
 export async function muxArguments(
@@ -358,11 +344,16 @@ export async function muxArguments(
   outPath: string,
   durationSec: number,
   encode: EncodePolicy | undefined,
+  /** Opt in to a toggleable mov_text track; the default deliverable has none. */
+  softSubs = false,
+  language?: unknown,
 ): Promise<string[]> {
   const requested = encode?.codec ?? "auto";
   const codec = await pickEncoder(requested);
+  const base = typeof language === "string" ? language.toLowerCase().split(/[-_]/)[0] : "";
+  const tag = base === "zh" ? "zho" : base === "en" ? "eng" : base === "hi" ? "hin" : "und";
   const haveAudio = audioInputs.length > 0;
-  const haveSrt = captionsPath !== undefined;
+  const haveSrt = captionsPath !== undefined && softSubs;
   const args: string[] = ["-y", "-v", "error", "-i", videoPath];
   for (const input of audioInputs) args.push("-i", input.path);
   if (haveSrt) args.push("-i", captionsPath!);
@@ -390,8 +381,8 @@ export async function muxArguments(
   if (haveSrt) args.push("-map", `${1 + audioInputs.length}:s:0`);
 
   args.push(...videoEncodeArgs(codec, encode));
-  if (haveAudio) args.push("-c:a", "aac", "-b:a", encode?.audioBitrate ?? DEFAULT_ENCODE.audioBitrate);
-  if (haveSrt) args.push("-c:s", "mov_text", "-metadata:s:s:0", "language=eng");
+  if (haveAudio) args.push("-c:a", "aac", "-b:a", encode?.audioBitrate ?? "128k", "-metadata:s:a:0", "language="+tag);
+  if (haveSrt) args.push("-c:s", "mov_text", "-metadata:s:s:0", "language="+tag);
   args.push("-movflags", "+faststart", "-t", String(durationSec), outPath);
   return args;
 }
@@ -436,7 +427,11 @@ export function performanceSubtitles(manifest: PerformanceManifest): string {
   return entries.map((entry, index) => `${index + 1}\n${srtTimestamp(entry.start)} --> ${srtTimestamp(entry.end)}\n${entry.text}\n`).join("\n");
 }
 
-async function preparePerformance(manifestPath: string, requestedFps?: number): Promise<PreparedPerformance> {
+async function preparePerformance(manifestPath: string, requestedFps?: number, entryOverride?: string): Promise<PreparedPerformance> {
+  // The entry is resolved BEFORE the cache key: two studio trees over one
+  // manifest must not share a prepared composition.
+  const entry = studioEntry(entryOverride);
+  const device = renderDeviceOptions();
   const source = preloadLocationScenes(manifestPath, readPerformanceManifest(manifestPath));
   const fps = performanceFps(source, requestedFps);
   const sourceFps = source.video?.fps ?? 24;
@@ -447,24 +442,52 @@ async function preparePerformance(manifestPath: string, requestedFps?: number): 
     video: {...source.video, fps},
     ...(sourceDurationSec === undefined ? {} : {durationInFrames: Math.max(1, Math.round(sourceDurationSec * fps))}),
   } as PerformanceManifest;
-  const key = hashString(JSON.stringify({manifestPath, manifest}));
+  const key = hashString(JSON.stringify({manifestPath, manifest, device, entry}));
   const cached = performanceCompCache.get(key);
   if (cached) return cached;
 
   const browserExecutable = localBrowser();
   if (!browserExecutable) await ensureBrowser({ chromeMode: CHROME_MODE });
-  const serve = await serveUrl();
+  const serve = await serveUrl(entry);
   const composition = await selectComposition({
     serveUrl: serve,
     id: PERFORMANCE_COMPOSITION_ID,
     inputProps: {manifest, ...(process.env.ANIM_DEBUG_PHYSICS === "1" ? {debugPhysics: true} : {})},
     chromeMode: CHROME_MODE,
-    chromiumOptions: CHROMIUM_OPTIONS,
+    chromiumOptions: device.chromiumOptions,
     ...(browserExecutable ? {browserExecutable} : {}),
   });
   const prepared = {manifest, composition, serve, fps};
   performanceCompCache.set(key, prepared);
   return prepared;
+}
+
+/**
+ * Exact-frame QA through the final renderer's manifest and device policy, with
+ * the studio entry chosen by the caller. The default entry is the working tree;
+ * an explicit entry lets a second studio tree be rendered without the first
+ * tree's bundle or prepared composition being reused.
+ */
+export async function renderPerformanceStillWith(
+  options: {manifestPath: string; outPath: string; frame: number; studioEntry: string},
+): Promise<{serveUrl: string; frame: number; durationInFrames: number}> {
+  const {manifestPath, outPath, frame, studioEntry: entry} = options;
+  const p = await preparePerformance(manifestPath, undefined, entry);
+  if (!Number.isInteger(frame) || frame < 0 || frame >= p.composition.durationInFrames) throw new Error("still frame is outside the compiled performance");
+  mkdirSync(dirname(outPath), {recursive: true});
+  const browserExecutable = localBrowser();
+  await renderStill({
+    serveUrl: p.serve, composition: p.composition, inputProps: {manifest: p.manifest},
+    output: outPath, frame, imageFormat: renderDeviceOptions().imageFormat, chromeMode: CHROME_MODE,
+    chromiumOptions: renderDeviceOptions().chromiumOptions,
+    ...(browserExecutable ? {browserExecutable} : {}),
+  });
+  return {serveUrl: p.serve, frame, durationInFrames: p.composition.durationInFrames};
+}
+
+/** Exact-frame QA with the working-tree studio entry. */
+export async function renderPerformanceStill(manifestPath: string, outPath: string, frame: number): Promise<void> {
+  await renderPerformanceStillWith({manifestPath, outPath, frame, studioEntry: studioEntry()});
 }
 
 /** ffmpeg mux: silent video + mix.wav (+ soft captions) capped at `-t total`. */
@@ -475,12 +498,14 @@ async function mux(
   outPath: string,
   durationSec: number,
   encode: EncodePolicy | undefined,
+  softSubs = false,
+  language?: unknown,
 ): Promise<void> {
   const inputs = audioInputs.map((input) => {
     if (!existsSync(input.path)) throw new Error(`renderer: missing audio input ${input.path}`);
     return input;
   });
-  const args = await muxArguments(videoPath, inputs, captionsPath && existsSync(captionsPath) ? captionsPath : undefined, outPath, durationSec, encode);
+  const args = await muxArguments(videoPath, inputs, captionsPath && existsSync(captionsPath) ? captionsPath : undefined, outPath, durationSec, encode, softSubs, language);
   await execa("ffmpeg", args, { stdio: "inherit" });
 }
 
@@ -498,7 +523,10 @@ const adapter: RendererAdapter = {
     const scale = req.scale === undefined
       ? undefined
       : Math.round(p.composition.height * req.scale) / p.composition.height;
-    const subtitlePath = subtitles ? join(tmpdir(), `anim-performance-${hashString(`${req.outPath}:srt`).slice(0, 12)}.srt`) : undefined;
+    // A soft track is opt-in only (`--soft-subs`). The canvas layer drawn by
+    // PerformanceEpisode stays the single default-visible subtitle; relying on a
+    // player to hide its own track is not something the deliverable can promise.
+    const subtitlePath = subtitles && req.softSubs ? join(tmpdir(), `anim-performance-${hashString(`${req.outPath}:srt`).slice(0, 12)}.srt`) : undefined;
     let actualRenderedFrames = 0;
     if (subtitlePath) writeFileSync(subtitlePath, subtitles);
     try {
@@ -506,6 +534,7 @@ const adapter: RendererAdapter = {
         serveUrl: p.serve,
         composition: {...p.composition, durationInFrames: plan.frames},
         codec: "h264",
+        imageFormat: renderDeviceOptions().imageFormat,
         outputLocation: silent,
         inputProps: {manifest: p.manifest, ...(process.env.ANIM_DEBUG_PHYSICS === "1" ? {debugPhysics: true} : {})},
         crf: req.crf,
@@ -516,9 +545,9 @@ const adapter: RendererAdapter = {
         offthreadVideoThreads: 2,
         frameRange: plan.frameRange,
         ...(scale ? {scale} : {}),
-        hardwareAcceleration: "if-possible" as const,
+        hardwareAcceleration: renderDeviceOptions().hardwareAcceleration,
         chromeMode: CHROME_MODE,
-        chromiumOptions: CHROMIUM_OPTIONS,
+        chromiumOptions: renderDeviceOptions().chromiumOptions,
         ...(browserExecutable ? {browserExecutable} : {}),
         muted: true,
         overwrite: true,
@@ -532,7 +561,8 @@ const adapter: RendererAdapter = {
           }
         },
       });
-      await mux(silent, audio, subtitlePath, req.outPath, plan.durationSec, req.encode);
+      await mux(silent, audio, subtitlePath, req.outPath, plan.durationSec, req.encode, req.softSubs === true,
+        (p.manifest.episode as {language?: unknown} | undefined)?.language);
     } finally {
       if (subtitlePath && existsSync(subtitlePath)) unlinkSync(subtitlePath);
       if (existsSync(silent)) unlinkSync(silent);

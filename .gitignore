@@ -57,6 +57,8 @@ episodes/*/artifacts/*/stills/
 *.aac
 *.srt
 *.vtt
+!packages/adapters/tts-edge/test/fixtures/*.srt
+!packages/adapters/tts-edge/test/fixtures/*.vtt
 
 # One cue is not reproducible: the synthesized homage loop library/music/xuehua
 # plays has no recipe in tools/audio-qa/generate-cues.mjs, so that single file
@@ -86,3 +88,6 @@ worktrees/
 # generated pretest figure fixtures (regenerable via pretest/gen:fixtures)
 library/figure/_placeholder/v1/
 library/figure/_testrig/v1/
+
+# Local viewing references and associated comments
+/ref/

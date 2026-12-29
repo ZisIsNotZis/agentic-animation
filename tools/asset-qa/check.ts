@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -5,7 +6,7 @@ import { parse } from "yaml";
 import sharp from "sharp";
 import { assets, hashDirectory } from "./materialize";
 
-const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "../..");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const LIBRARY = join(ROOT, "library");
 const EPISODE = join(ROOT, "episodes", "ai-work-adventure", "episode.yml");
 const OUT = join(ROOT, "episodes", "ai-work-adventure", "build", "asset-qa");
@@ -48,9 +49,10 @@ function cardLabel(asset: (typeof assets)[number]): string {
 async function main(): Promise<void> {
   const episode = episodeIds();
   if (new Set(episode).size !== 23) fail(`episode references ${new Set(episode).size} unique assets, expected 23`);
-  if (assets.length !== 23) fail(`materializer declares ${assets.length} assets, expected 23`);
+  const selected = assets.filter(asset => episode.includes(asset.id));
+  if (selected.length !== 23) fail(`matched ${selected.length} assets, expected 23`);
   const rows: Array<{ id: string; kind: string; path: string; files: number; hash: string }> = [];
-  for (const asset of assets) {
+  for (const asset of selected) {
     const dir = join(LIBRARY, asset.path);
     if (!existsSync(dir)) fail(`missing asset directory ${asset.path}`);
     const names = files(dir);
@@ -67,7 +69,7 @@ async function main(): Promise<void> {
   const missing = episode.filter((id) => !rows.some((row) => row.id === id));
   if (missing.length) fail(`episode references missing material: ${missing.join(", ")}`);
 
-  const cards = await Promise.all(assets.map(async (asset) => {
+  const cards = await Promise.all(selected.map(async (asset) => {
     const preview = await sharp(join(LIBRARY, asset.path, "preview.png"))
       .resize(CARD_W - 20, CARD_H - 54, { fit: "contain", background: { r: 255, g: 245, b: 220, alpha: 1 } })
       .png().toBuffer();

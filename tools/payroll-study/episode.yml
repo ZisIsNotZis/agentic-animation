@@ -1,0 +1,45 @@
+episode: {id: payroll, title: 一视同仁, language: zh-CN}
+actors:
+  elder: {use: figure/supervisor, voice: voice/zh/elder, captionName: 长老}
+  clerk: {use: figure/lin_b_draft, voice: voice/zh/aqiang, captionName: 弟子}
+locations:
+  office: {use: set/accounts}
+  page: {use: set/ruling}
+objects:
+  register: {use: prop/scroll}
+scenes:
+  - id: audit
+    location: office
+    actors:
+      elder: {lane: left, facing: clerk}
+      clerk: {lane: right, facing: elder}
+    objects:
+      register: held-by(elder)
+    script:
+      - elder: '{camera.cut(), {...emotion.skeptical(elder), mode: "nonblock"}}…'
+      - elder: '在我桌上，放了半个时辰。'
+      - elder: '{camera.cut(elder, 1.38), {...prop.handover(elder, register, clerk), mode: "nonblock"}}考核不看情面。'
+      - clerk: '{camera.cut(clerk, 1.72), {...action.nod(clerk), mode: "nonblock"}}弟子明白。'
+      - clerk: '{...gaze.at(clerk, register), mode: "nonblock"}…'
+      - clerk: '{camera.cut(clerk, {shot: "close", zoom: 3.65}), {...emotion.calm(clerk), mode: "nonblock"}}划掉了。'
+  - id: approval
+    location: office
+    actors:
+      elder: {facing: audience}
+    objects: {}
+    script:
+      - elder: '{camera.cut(elder, {shot: "close", zoom: 3.15}), {...emotion.proud(elder), mode: "nonblock"}, {...action.nod(elder), mode: "nonblock"}}…'
+  - id: ruling
+    location: page
+    actors:
+      elder: {facing: audience}
+    objects: {}
+    script:
+      - elder: '{sound.till()}…………'
+  - id: recoil
+    location: office
+    actors:
+      elder: {facing: audience}
+    objects: {}
+    script:
+      - elder: '{camera.cut(elder, {shot: "close", zoom: 3.15}), sound.double_take(), emotion.shocked(elder), {...action.blink(elder), durationSec: 0.21}}{{...emotion.desperate(elder), mode: "nonblock"}}……'

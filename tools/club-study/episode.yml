@@ -1,0 +1,107 @@
+episode:
+  id: club
+  title: 全场免费
+  language: zh-CN
+actors:
+  player: {use: figure/athlete_a, voice: voice/zh/student_a}
+  receiver: {use: figure/returner, voice: voice/zh/aqiang}
+  gymnast: {use: figure/gymnast_b, voice: voice/zh/aqiang}
+  host: {use: figure/tea_host, voice: voice/zh/lin}
+locations:
+  meter: {use: set/tea_meter}
+  hall: {use: set/badminton_hall}
+  yard: {use: set/outdoor_bar}
+  room: {use: set/tea_room}
+  receipt: {use: set/tea_bill}
+  surcharge: {use: set/tea_extra}
+objects:
+  shuttle: {use: prop/shuttle, anchor: [100, 79]}
+  racket: {use: prop/racket}
+  pot: {use: prop/teapot}
+  cup: {use: prop/teacup}
+scenes:
+  - id: serve
+    location: hall
+    actors:
+      player:
+        lane: right
+        facing: left
+      receiver:
+        lane: left
+        entrance: background
+        facing: right
+    objects:
+      shuttle: center
+      racket: held-by(player, left)
+    script:
+      - player: '{sound.shuttle(shuttle)}{pose.orient(player, "left")}{pose.orient(receiver, "front")}'
+      - player: "{prop.pickup(player, shuttle)}…………"
+      - player: "{ {...action.push(player, shuttle, 1.0, 0.16, {recover: true}), durationSec: 0.12} }"
+      - receiver: '{camera.cut(receiver, 1.28), {...action.push(receiver, shuttle, 1.0, 0.16), mode: "nonblock"}}…'
+      - receiver: '{camera.cut()}………'
+  - id: giant_swing
+    location: yard
+    actors:
+      gymnast: {lane: right, facing: right}
+      player: {lane: left, facing: gymnast}
+    script:
+      - gymnast: '{pose.orient(gymnast, "right")}…'
+      - gymnast: '{sound.bar_turn(), {...action.swing(gymnast, {tuck: true}), mode: "nonblock"}}…'
+      - player: '…'
+      - player: '{...action.raise_hand(player), mode: "nonblock"}…'
+      - player: '…'
+      - gymnast: '…'
+      - gymnast: '{camera.cut(gymnast, 1.35)}…'
+      - player: '{camera.cut(player, {shot: "close", zoom: 4}), sound.double_take(), emotion.shocked(player), {...action.blink(player), durationSec: 0.21}}{{...emotion.confused(player), mode: "nonblock"}}……'
+  - id: welcome
+    location: room
+    actors:
+      host: {lane: left, facing: player}
+      player: {lane: right, facing: host}
+    objects:
+      pot: held-by(host)
+      cup: on(tray)
+    script:
+      - host: '…'
+      - host: '{camera.cut(cup, {shot: "close", zoom: 1.32}), sound.water(), {...action.pour(host, pot, cup), mode: "nonblock"}}……'
+      - host: '{camera.cut(cup, {shot: "close", zoom: 5.2})}………'
+      - player: '{camera.cut(player, {shot: "close", zoom: 2.3}), sound.sniff(), {...emotion.relief(player), mode: "nonblock"}, {...action.nod(player), mode: "nonblock"}}…'
+      - player: '{...emotion.calm(player), mode: "nonblock"}…'
+  - id: bill
+    location: receipt
+    actors:
+      player: {facing: audience}
+    objects: {}
+    script:
+      - player: '{sound.till()}…………'
+  - id: reaction
+    location: room
+    actors:
+      host: {lane: left, facing: player}
+      player: {lane: right, facing: host}
+    objects: {pot: held-by(host)}
+    script:
+      - player: '{camera.cut(player, {shot: "close", zoom: 3.4}), sound.gasp(), {...emotion.shocked(player), mode: "nonblock"}}…'
+  - id: extra
+    location: surcharge
+    actors:
+      player: {facing: audience}
+    objects: {}
+    script:
+      - player: '{sound.till()}………'
+  - id: hold
+    location: room
+    actors:
+      host: {lane: left, facing: player}
+      player: {lane: right, facing: host}
+    objects: {pot: held-by(host)}
+    script:
+      - player: '{camera.cut(player, {shot: "close", zoom: 3.4}), sound.double_take(), emotion.shocked(player), {...action.blink(player), durationSec: 0.21}}{{...emotion.embarrassed(player), mode: "nonblock"}}…'
+  - id: freeze
+    location: meter
+    actors:
+      host: {lane: left, facing: player}
+      player: {lane: right, facing: host}
+    objects: {pot: held-by(host)}
+    script:
+      - player: '{camera.cut(player, {shot: "close", zoom: 3.4}), {...emotion.fearful(player), mode: "nonblock"}}……'

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<g id="wood"><rect width="1920" height="1080" fill="#594738"/></g>
+<g id="stock" font-family="'Noto Sans CJK SC',sans-serif" font-weight="900" text-anchor="middle">
+<rect width="1920" height="1080" fill="#4d483c"/>
+<path d="M0 45H1920V500H0Z M0 562H1920V1012H0Z" fill="#76503d"/>
+<path d="M0 506H1920M0 1020H1920" stroke="#c5895e" stroke-width="32"/>
+<!-- inventory -->
+<g transform="rotate(-4 960 530)">
+<rect x="400" y="240" width="1120" height="596" rx="32" fill="#31271e" opacity=".45"/>
+<rect x="382" y="217" width="1120" height="596" rx="24" fill="#fff0c8" stroke="#49382d" stroke-width="15"/>
+<rect x="412" y="247" width="1060" height="536" rx="10" fill="none" stroke="#b56b4e" stroke-width="6"/>
+<path d="M737 190H1150V284H737Z" fill="#d3b788" opacity=".85"/>
+<text x="940" y="421" font-size="112" letter-spacing="15" fill="#344e49">二手保温杯</text>
+<path d="M515 477H1366" stroke="#b99b73" stroke-width="6" stroke-dasharray="15 10"/>
+<text x="940" y="692" font-size="194" letter-spacing="19" fill="#af432e">现捡现卖</text></g>
+</g></svg>

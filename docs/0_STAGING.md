@@ -1,4 +1,6 @@
-# In flight
+# INFERRED
+
+## In flight
 
 Information that deserves filing but whose home is not yet written. Append here
 the moment it arrives; nothing in flight goes unrecorded. An entry leaves this

@@ -8,6 +8,15 @@ import { evaluatePerformance } from "../src/performance/evaluate";
 import { sceneForFrame } from "../src/components/performance/Stage";
 import type { PerformanceManifest } from "../src/performance";
 
+test("manifest camera keeps its pivot without requesting a persistent transform layer", () => {
+  const manifest = {video:{width:1280,height:720,fps:24},actors:[],sceneTrack:[]} as unknown as PerformanceManifest;
+  const state = evaluatePerformance(manifest, 0);
+  const html = renderToStaticMarkup(React.createElement(PerformanceFrame,{manifest,state}));
+  const camera = html.match(/data-camera="[^"]+"[^>]+/)?.[0] ?? "";
+  assert.match(camera,/transform-origin:0 0;transform:scale\(/);
+  assert.doesNotMatch(camera,/will-change/);
+});
+
 test("each actor paints on its own declared plane, so a declared depth can stand between two actors", () => {
   // D1's wrapper half: one shared actor wrapper carries its own stacking
   // context, so a set layer at depth 45 composites above BOTH players. The
@@ -122,4 +131,58 @@ test("Remotion keeps legacy episode and registers continuous performance", () =>
   assert.match(source, /PerformanceEpisode/);
   assert.match(source, /qaFrames\?\.length/);
   assert.match(source, /durationInFrames: performanceProps\.qaFrames\.length/);
+});
+
+test("subtitle labels are escaped, optional and leave the screen with the line", () => {
+  const manifest: PerformanceManifest = {
+    video: {width: 1280, height: 720, fps: 24},
+    durationInFrames: 24,
+    subtitles: [
+      {id: "a", startFrame: 0, endFrame: 6, captionName: "<甲>", text: "给。"},
+      {id: "b", startFrame: 6, endFrame: 12, text: "谢了。"},
+    ],
+  };
+  const frame = (n: number) => renderToStaticMarkup(React.createElement(PerformanceFrame, {
+    manifest, state: evaluatePerformance(manifest, n),
+  }));
+  assert.match(frame(5), /&lt;甲&gt;<\/span>给。/);
+  assert.doesNotMatch(frame(6), /甲|给。/);
+  assert.match(frame(6), /谢了。/);
+  assert.doesNotMatch(frame(12), /data-subtitle/);
+});
+
+test("a measured caption starts on the nearest frame and keeps the compiled end", () => {
+  const manifest = {
+    video: {width: 1280, height: 720, fps: 24},
+    totalDuration: 3, sceneTrack: [],
+    performanceTracks: [{subject: "finder", events: [
+      {kind: "speech", start: 1.1, captionStart: 1.43, end: 2, text: "你的杯子。", speed: 1},
+      {kind: "speech", start: 2, end: 2.5, text: "给。", speed: 1},
+    ]}],
+  } as unknown as PerformanceManifest;
+  const lines = (frame: number) => evaluatePerformance(manifest, frame).subtitles?.map(cue => cue.text);
+  assert.deepEqual(lines(33), []);
+  assert.deepEqual(lines(34), ["你的杯子。"]);
+  assert.deepEqual(lines(47), ["你的杯子。"]);
+  assert.deepEqual(lines(48), ["给。"]);
+});
+
+test("compact captions reserve width for speaker names and keep long tokens inside the stage", () => {
+  const render = (text: string, captionName?: string) => {
+    const manifest: PerformanceManifest = {
+      video:{width:1280,height:720,fps:24}, durationInFrames:24,
+      subtitles:[{id:"a",startFrame:0,endFrame:10,text,captionName}],
+    };
+    return renderToStaticMarkup(React.createElement(PerformanceFrame,{
+      manifest,state:evaluatePerformance(manifest,1),
+    })).split('data-subtitle="voice"')[1]!;
+  };
+  const short = render("划掉了。","弟子");
+  assert.match(short,/font-size:56px/);
+  assert.match(short,/background:rgba\(27, 23, 33, 0.9\)/);
+  assert.doesNotMatch(short,/text-shadow:4px/);
+  const sentence = "你的保温杯，掉地上了，捡到了。";
+  const size = (label:string) => Number(render(sentence,label).match(/font-size:(\d+)px/)![1]);
+  assert.ok(size("红衣人") > size("柜台的红衣人"));
+  assert.match(render("W".repeat(120)),/overflow-wrap:anywhere/);
 });

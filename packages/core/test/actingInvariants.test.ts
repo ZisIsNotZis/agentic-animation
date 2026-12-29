@@ -17,8 +17,10 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readdirSync, readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
-import {resolve} from "node:path";
+import {join, resolve} from "node:path";
 import {compileEpisode, loadAssetRegistry, loadNarrowEpisode, loadPlugins} from "../src/index";
+import {figureViewForOrientation, type FigureView} from "../src/schemas/figureArtwork";
+import type {Skeleton} from "../src/schemas/libraryMeta";
 import {simulateScene} from "../src/motor";
 import {solidSupport, thermosSolid, transformSolid} from "../src/motor/propGeometry";
 import {bodyOverlap, drawnElbowAngle, type BakedActorFrame} from "./helpers/actedBodies";
@@ -28,13 +30,17 @@ const STAGE_HEIGHT = 1080;
 /** A drawn-body intersection under this is ink touching ink, not a staged collision. */
 const OVERLAP_TOLERANCE = 25;
 
-type MotorFrame = BakedActorFrame & {lean?: number; reach?: [number, number]; holds?: string; crouch?: number};
+type MotorFrame = BakedActorFrame & {orientation?: string; lean?: number; reach?: [number, number]; holds?: string; crouch?: number};
 
-async function compile(slug: string) {
+async function compile(slug: string, firstLine = 1) {
   const registry = await loadAssetRegistry(resolve(REPO, "library"));
   const plugins = await loadPlugins(resolve(REPO, "library"));
   return compileEpisode(resolve(REPO, "episodes", slug, "episode.yml"), {
-    registry, plugins, speechTiming: () => ({durationSec: 1, markers: {}}),
+    registry, plugins,
+    speechTiming: ({inlineTokens, statementIndex}) => ({
+      durationSec: statementIndex === 0 ? firstLine : 1,
+      markers: Object.fromEntries(inlineTokens.map(token => [token, 0])),
+    }),
   });
 }
 
@@ -44,51 +50,52 @@ interface MotorSceneShape {
   motor: {actors: Record<string, MotorFrame[]>; props: Record<string, Array<{x: number; y: number; rotation?: number}>>; diagnostics?: string[]};
 }
 
-const frontSkeleton = (compiled: Awaited<ReturnType<typeof compile>>, id: string) => {
-  const resolved = (compiled as unknown as {assets: {actors: Record<string, {use: {resolved: {artwork?: {views: {front: {skeleton: never}}}; skeleton?: never}}}>}}).assets.actors[id]!.use.resolved;
-  return (resolved.artwork ? resolved.artwork.views.front.skeleton : resolved.skeleton) as never;
-};
+function drawnSkeleton(compiled: Awaited<ReturnType<typeof compile>>, id: string, orientation?: string) {
+  const figure = compiled.assets.actors[id]!.use.resolved as {
+    artwork?: {views: Record<FigureView, {skeleton: Skeleton}>};
+    skeleton: Skeleton;
+  };
+  return figure.artwork?.views[figureViewForOrientation(orientation)].skeleton ?? figure.skeleton;
+}
+
+function episodeSources(folder = ""): string[] {
+  const entries = readdirSync(resolve(REPO, "episodes", folder), {withFileTypes: true});
+  return entries.flatMap(entry => {
+    if (entry.isFile() && entry.name === "episode.yml") return [folder];
+    if (!entry.isDirectory() || entry.name === "dist" || entry.name.startsWith(".")) return [];
+    return episodeSources(join(folder, entry.name));
+  });
+}
 
 test("invariant: no actored episode draws one actor's torso or head inside another's", async (t) => {
-  const slugs = readdirSync(resolve(REPO, "episodes"), {withFileTypes: true})
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort();
   let checked = 0;
-  const skipped: string[] = [];
+  const slugs = episodeSources().sort();
+  for (const view of ["front", "front-left", "front-right", "left", "right", "back", "back-left", "back-right"]) {
+    assert.ok(slugs.includes(join("qa-orientations", "contact-" + view)), `missing contact fixture for ${view}`);
+  }
   for (const slug of slugs) {
-    let actorsInScript: string[];
-    try {
-      const episode = await loadNarrowEpisode(resolve(REPO, "episodes", slug, "episode.yml"));
-      actorsInScript = [...new Set(episode.scenes.flatMap((scene) => Object.keys(scene.actors ?? {})))];
-    } catch (error) {
-      skipped.push(`${slug}: ${(error as Error).message}`);
-      continue;
-    }
-    if (actorsInScript.length < 2) continue;
-    let compiled: Awaited<ReturnType<typeof compile>>;
-    try {
-      compiled = await compile(slug);
-    } catch (error) {
-      // Two demonstration episodes need authored speech alignment before they
-      // compile at all; their motor geometry is not exercised here.
-      skipped.push(`${slug}: ${(error as Error).message}`);
-      continue;
-    }
+    const episode = await loadNarrowEpisode(resolve(REPO, "episodes", slug, "episode.yml"));
+    if (!episode.scenes.some(scene => Object.keys(scene.actors ?? {}).length >= 2)) continue;
+    const compiled = await compile(slug);
     for (const scene of compiled.sceneTrack as unknown as MotorSceneShape[]) {
       if (!scene.motor) continue;
       const ids = Object.keys(scene.motor.actors).sort();
       if (ids.length < 2) continue;
       checked++;
-      const frames = Math.min(...ids.map((id) => scene.motor.actors[id]!.length));
+      const frames = scene.motor.actors[ids[0]!]!.length;
+      assert.ok(frames > 0 && ids.every(id => scene.motor.actors[id]!.length === frames),
+        `${slug}: incomplete actor samples`);
+      const body = (id: string, index: number) => {
+        const frame = scene.motor.actors[id]![index]!;
+        const stage = scene.staging.actors[id]!;
+        return {skeleton: drawnSkeleton(compiled, id, frame.orientation), frame,
+          scale: stage.scale, groundY: stage.at[1] * STAGE_HEIGHT};
+      };
       let worst = {frame: -1, area: 0, pair: ""};
       for (let frame = 0; frame < frames; frame++) {
         for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
           const a = ids[i]!, b = ids[j]!;
-          const overlap = bodyOverlap(
-            {skeleton: frontSkeleton(compiled, a), frame: scene.motor.actors[a]![frame]!, scale: scene.staging.actors[a]!.scale, groundY: scene.staging.actors[a]!.at[1] * STAGE_HEIGHT},
-            {skeleton: frontSkeleton(compiled, b), frame: scene.motor.actors[b]![frame]!, scale: scene.staging.actors[b]!.scale, groundY: scene.staging.actors[b]!.at[1] * STAGE_HEIGHT},
-          );
+          const overlap = bodyOverlap(body(a, frame), body(b, frame));
           const area = overlap.torso + overlap.head;
           if (area > worst.area) worst = {frame, area, pair: `${a}/${b}`};
         }
@@ -97,8 +104,8 @@ test("invariant: no actored episode draws one actor's torso or head inside anoth
         `${slug}: ${worst.pair} drawn bodies overlap ${worst.area.toFixed(0)}px² at frame ${worst.frame} (tolerance ${OVERLAP_TOLERANCE})`);
     }
   }
-  assert.ok(checked >= 4, `expected at least 4 actored scenes, checked ${checked}; skipped ${skipped.join("; ")}`);
-  if (skipped.length) t.diagnostic(`not exercised: ${skipped.join("; ")}`);
+  assert.ok(checked >= 4, `expected at least 4 actored scenes, checked ${checked}`);
+  t.diagnostic(`Checked ${checked} multi-actor motor scenes across ${slugs.length} sources`);
 });
 
 test("invariant: a placed prop's drawn base sits on the declared support, above its top art", async () => {
@@ -161,7 +168,7 @@ test("invariant: acting joint angles stay inside the documented envelopes", asyn
     if (!scene.motor) continue;
     assert.equal(scene.motor.diagnostics ?? null, null, "the acting episode must bake without a motor diagnostic");
     for (const [id, frames] of Object.entries(scene.motor.actors)) {
-      const pitchMax = (frontSkeleton(compiled, id) as unknown as {waist: {pitchMax: number}}).waist.pitchMax;
+      const pitchMax = (drawnSkeleton(compiled, id) as unknown as {waist: {pitchMax: number}}).waist.pitchMax;
       for (const [index, frame] of frames.entries()) {
         // Acting (posture held without a reach) stays inside the envelope the
         // figure's artwork declares; a reach posture is a physical necessity
@@ -220,4 +227,15 @@ test("invariant: a point's drawn elbow keeps a shaped bend and reaches its aim",
     assert.ok(elbow >= 100, `frame ${index}: the point's elbow is folded (${elbow.toFixed(1)}°)`);
   }
   assert.equal(movie.diagnostics ?? null, null);
+});
+
+test("right profile transfers the thermos at the cue without folding to the floor", async () => {
+  const film = await compile("qa-orientations/contact-right", 3.5);
+  const [scene] = film.sceneTrack as unknown as MotorSceneShape[];
+  const {actors, diagnostics} = scene!.motor;
+  assert.deepEqual(diagnostics ?? [], []);
+  assert.equal(actors.lin![83]!.holds, "thermos");
+  assert.equal(actors.awei!.findIndex(frame => frame.holds === "thermos"), 84);
+  assert.equal(actors.lin![84]!.holds, undefined);
+  assert.ok(actors.awei!.every(frame => Math.abs(frame.skeletonPose?.waistPitch ?? 0) < 85));
 });

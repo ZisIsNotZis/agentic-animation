@@ -14,8 +14,23 @@ rendered episode. The flow is the pipeline's, not this document's
 ([pipeline](9_PIPELINE.md)): map the story onto actors, locations, objects and
 beats; bind library assets; author `episode.yml` with semantic calls; run
 `check`, then `make`; inspect stills at the beats; `render-yaml`; verify the
-media. Done means the episode compiles, the cues it authored appear in
-`audio.cues`, and a reviewer who did not build it passes the stills.
+media. Technical delivery requires compilation, authored cues in `audio.cues`
+and independent visual review. Audience acceptance additionally requires the
+intended narrative and performance to work in the actual voiced clip.
+To reproduce the second screening, add `--trial` after `--cast` or `--resale` before any recording options, or after the club draft path. For the separate chin comparison use `--cast --chin` instead. Each prepares an editable draft for the same four commands. Omitting the cut keeps the original.
+For the resale draft, show the clerk holding and dropping the cup before pickup. Retime only the identified archived opening take. Let the impact finish before the first word. Keep the words, total length and handoff cue intact. Fresh recordings retain their own pauses.
+
+The current production probe is a complete comic beat: establish an expectation,
+reveal a contradiction and show a character's reaction. Judge writing, drawing,
+performance, editing and sound together. The primary style reference is
+[the user's favourite](https://www.bilibili.com/video/BV1Zf421m76o/);
+[reference two](https://www.bilibili.com/video/BV177oKBsEUe/) and
+[reference three](https://www.bilibili.com/video/BV1QnVUzgEZU/) are secondary,
+with the third described by the person as more serious. These are taste
+references, not permission to copy artwork, dialogue, music or whole scenes.
+Agent reviews remain separate from the person's aesthetic acceptance.
+A second distinct beat must reuse the production workflow.
+The combined short follows one blue-shirted player through a free sports offer, a rally, a bar demonstration and tea. Two sniffs incur a breathing charge. The gasp at the receipt incurs another. The player clamps his mouth shut and the meter pauses. One episode and one draft library must carry the same player across these changes of role.
 
 ## P1 · the three new situations (the asset programme)
 
@@ -29,7 +44,8 @@ settles, the camera follows it, and the racket stays in his other hand. The rall
 extends it: the receiver's hand is placed where the descending shuttle will be, so
 a second hit lands from a cue a person could author.
 
-- **Accepted rendition:** `episodes/a-badminton/artifacts/sa1-d1p-2026-10-23/`
+- **Accepted rendition:** the D1p rendition pinned in the episode's
+  [review record](../episodes/a-badminton/REVIEWS.md)
   (1280×720, 132 frames, 5.5 s, 24 fps), and the R7 rendition beside it with the
   racket in the off hand and the serve's events unmoved.
 - **What a later cut owes:** a second `projectile.struck` from at least six of
@@ -41,15 +57,12 @@ a second hit lands from a cue a person could author.
 
 A compact, heavy gymnast rotates a full circle about a fixed bar while a second
 figure reacts; the support is the bar, not the ground, and both hands share one
-grip. **State:** the capability is proven (grip error 0.000000 px over 86 frames,
-zero diagnostics) but the shot does not bake, and the reason is staging and
-sub-pixel invariants, not the swing ([roadmap](0_ROADMAP.md)).
+grip. See the [roadmap](0_ROADMAP.md) for the filmed study and acceptance limits.
 
 ### C · pouring tea
 
 An older host tilts a pot into a cup; the tilt is authored intent and the stream,
-cup level and steam are derived from it. **State:** `intent pour` is declared and
-fails loud, the pot and cup exist, the room and the two cast members do not.
+cup level and steam are derived from it. See the [roadmap](0_ROADMAP.md) for evidence.
 
 ## P2 · capability demonstrations
 

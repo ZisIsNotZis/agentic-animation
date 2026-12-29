@@ -17,16 +17,15 @@
  *     (ComfyUI, chromium) are WARN-ONLY: they always report `ok: true` and fold
  *     the "not ready" state + remedy into `detail`, so a fresh, correctly set-up
  *     environment is green even before ComfyUI is running.
- *   - Fetched prerequisites (uv, vendor/rhubarb) and the corpus report `ok`
- *     honestly — they are present the moment `tools/setup.sh` + the fetch
- *     scripts have run, which is the documented pre-session step.
+ *   - Optional sidecars and the vendored lip-sync copy are advisory. An
+ *     explicitly configured story corpus must point to an existing directory.
  */
-import { existsSync, statfsSync } from "node:fs";
+import { statSync, statfsSync } from "node:fs";
 import { freemem, totalmem } from "node:os";
 import { join } from "node:path";
 import { execa } from "execa";
 import type { Check } from "@anim/core";
-import { resolvePath, type AnimConfig } from "@anim/core";
+import { configuredCorpusRoot, resolvePath, type AnimConfig } from "@anim/core";
 
 /** Stage memory budgets (GB) — ARCHITECTURE §11. Image gen and render never run
  * concurrently, so the machine only ever needs the larger of the two free. */
@@ -52,7 +51,10 @@ function comfyuiUrl(config: AnimConfig): string {
 /** First non-empty line of a binary's version banner, or null if it is absent. */
 async function binaryVersion(bin: string, args: string[] = ["-version"]): Promise<string | null> {
   try {
-    const { stdout, stderr } = await execa(bin, args, { reject: false });
+    const { stdout, stderr, exitCode } = await execa(bin, args, { reject: false });
+    // A missing binary on Windows exits non-zero and puts "not recognized" on
+    // stderr; without this guard that message is mistaken for a version banner.
+    if (exitCode !== 0) return null;
     const out = (stdout || stderr || "").split("\n")[0]?.trim();
     return out ?? "";
   } catch {
@@ -69,6 +71,11 @@ function nodeCheck(): Check {
     detail: `node ${process.version}`,
     ...(ok ? {} : { fix: "Install Node 20+ (this project is verified on v26); e.g. `brew install node`." }),
   };
+}
+
+function optional(check: Check): Check {
+  if (check.ok) return check;
+  return {name: check.name, ok: true, detail: `warn — ${check.detail}. ${check.fix ?? ""}`};
 }
 
 async function binaryPresentCheck(bin: string, fix: string): Promise<Check> {
@@ -191,33 +198,33 @@ async function uvCheck(): Promise<Check> {
 function rhubarbCheck(rootDir: string, config: AnimConfig): Check {
   const vendor = resolvePath(rootDir, config.paths.vendor);
   const candidates = [join(vendor, "rhubarb", "rhubarb"), join(vendor, "rhubarb")];
-  const found = candidates.find((p) => existsSync(p));
+  const found = candidates.find((p) => statSync(p, {throwIfNoEntry:false})?.isFile());
   const ok = Boolean(found);
   return {
     name: "vendor/rhubarb present",
     ok,
     detail: ok ? found! : `not found under ${vendor}`,
-    ...(ok ? {} : { fix: "Fetch the Rhubarb binary: `tools/fetch-rhubarb.sh` (workstream A)." }),
+    ...(ok ? {} : { fix: "Check the Rhubarb adapter or run `tools/fetch-rhubarb.sh`." }),
   };
 }
 
-function corpusCheck(rootDir: string, config: AnimConfig): Check {
-  if (!config.paths.corpus) {
+export function corpusCheck(rootDir: string, config: AnimConfig): Check {
+  const corpus = configuredCorpusRoot(rootDir, config);
+  if (!corpus) {
     return {
       name: "corpus path",
       ok: true,
       detail: "not configured — optional corpus disabled; set ANIM_CORPUS_ROOT or paths.corpus to enable it",
     };
   }
-  const corpus = resolvePath(rootDir, config.paths.corpus);
-  const ok = existsSync(corpus);
+  const ok = statSync(corpus, {throwIfNoEntry:false})?.isDirectory() === true;
   return {
     name: "corpus path",
     ok,
-    detail: ok ? corpus : `not found: ${corpus}`,
+    detail: ok ? corpus : `not a directory: ${corpus}`,
     ...(ok
       ? {}
-      : { fix: "Clone the story corpus beside this repo, or set paths.corpus in anim.config.json." }),
+      : { fix: "Check ANIM_CORPUS_ROOT and paths.corpus. Unset both to disable the optional corpus." }),
   };
 }
 
@@ -237,13 +244,13 @@ async function comfyuiCheck(config: AnimConfig): Promise<Check> {
     return {
       name: "ComfyUI reachable",
       ok: true,
-      detail: `warn — ${url} returned HTTP ${res.status}; only needed for image gen. Start it with tools/setup-comfyui.sh (workstream B).`,
+      detail: `warn — ${url} returned HTTP ${res.status}; only needed for image gen. Start it with tools/setup-comfyui.sh.`,
     };
   } catch {
     return {
       name: "ComfyUI reachable",
       ok: true,
-      detail: `warn — not reachable at ${url}; only needed for image gen. Start it with tools/setup-comfyui.sh (workstream B), or set COMFYUI_URL.`,
+      detail: `warn — not reachable at ${url}; only needed for image gen. Start it with tools/setup-comfyui.sh, or set COMFYUI_URL.`,
     };
   }
 }
@@ -281,8 +288,8 @@ export async function systemChecks(config: AnimConfig, rootDir: string): Promise
     filters,
     memoryCheck(),
     diskCheck(rootDir),
-    uv,
-    rhubarbCheck(rootDir, config),
+    optional(uv),
+    optional(rhubarbCheck(rootDir, config)),
     corpusCheck(rootDir, config),
     comfyui,
     chromiumCheck(),

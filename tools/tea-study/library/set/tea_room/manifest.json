@@ -1,0 +1,12 @@
+{
+  "source": "scene.svg",
+  "provenance": {
+    "artwork": "Original vector room study for the tea scene. Unapproved draft.",
+    "license": "Repository license",
+    "styleAnchor": "Canteen M3 earth and teal palette"
+  },
+  "coordinateSpace": "1920x1080",
+  "layers": ["backdrop", "architecture", "furniture", "interactive-zones"],
+  "supports":[{"name":"tray","paint":"tray","x":[914,915],"y":575}],
+  "safeActorArea": { "x": 260, "y": 180, "width": 1400, "height": 650 }
+}

@@ -28,6 +28,14 @@ in [7_DSL](7_DSL.md), [7_SCHEMAS](7_SCHEMAS.md) or [8_MOTOR](8_MOTOR.md).
 
 ## The drawing direction
 
+The selected drawing direction is a retained baseline, not proof of commercial
+comedy quality. Judge the complete beat: setup, expectation, reveal, reaction
+and payoff. A new expression, edit or effect earns its place by changing that
+beat's reading, not by adding activity. Physical continuity remains the floor.
+Longer story suspense, character appeal and the desire to see what happens next
+also count; the genre is not restricted to short jokes or a fixed gag frequency.
+Specific reference craft remains unverified until actual footage is inspected.
+
 Thin variable contours, anatomical proportions, a receding warm interior and one
 declared light source. **Rejected:** paper-cut silhouettes (edges must survive
 articulation) and ink-and-gouache (fine edges and texture stability are not
@@ -81,7 +89,7 @@ piece must be able to stand *between* two actors (the badminton net at plane 45
 between a far player at 40 and a near one at 50), which a flat background or a
 foreground layer alone cannot express. Evidence:
 [M3](../evidence/art/ART_WORLD_M3.md) and the declarations in
-[7_SCHEMAS](7_SCHEMAS.md#set-world-declarations).
+[7_SCHEMAS](7_SCHEMAS.md#set-world-declarations-m3-additive-implementation).
 
 ## Materials and light
 
@@ -137,3 +145,30 @@ Frozen M0 media and audio, every accepted rendition, and every installed asset
 stay untouched. A new revision is additive: a draft library, a copied episode, a
 rendered comparison. Nothing in this product replaces a difficult interaction with
 an easier demonstration, and a changed composition is declared, never implied.
+
+## Revision: the ledger tally reads as a count (additive)
+
+`comedy-checkin`'s insert shot carries "he keeps signing" with no subtitle, and
+its payload is a tally of eight strokes. As delivered, every stroke was drawn
+straight across one of the page's ruled lines with a diagonal struck through each
+group of four, so at 1x the page read as scribbled over: the count could not be
+read off the frame, and the subtitle was still carrying the beat.
+
+The renderer now places each stroke in the blank band under a rule (11 px tall,
+4.5 wide, 17 apart) and drops the diagonal, so eight strokes read as two rows of
+four sign-ins on a form. This is a renderer change in
+`packages/studio/src/components/performance/Prop.tsx`, not an episode or asset
+change.
+
+**Scope, measured.** `TallyMarks` is drawn only by the `scroll` art, and only when
+the prop carries marks, so only the three renditions with an `action.mark` insert
+are affected (`comedy-checkin`, `comedy-checkin-2shot`, `comedy-checkin-2shot-b`),
+identically. Within each, frames 109–179 differ (0.32% of frame pixels at the
+first stroke, 2.60% at the eighth); frames 60 and 108 are pixel-identical, and
+from f180 to the end every frame is identical. No other episode changes, and
+`performanceProp`/`renderTruth`/`performanceEpisode` pass 15/15.
+
+**Not re-published.** The delivered `episodes/comedy-checkin/dist/
+comedy-checkin.mp4` (`f15d14ac6af0226c`) remains the accepted rendition, unchanged;
+re-rendering is what shows the new page. The two two-shot drafts likewise keep
+their delivered bytes.

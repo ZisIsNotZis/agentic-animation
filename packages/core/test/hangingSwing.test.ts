@@ -43,6 +43,9 @@ test("a swing turns the body a full circle about a grip that never moves", () =>
   const frames = baked.actors.athlete!;
   const turning = frames.filter((frame) => frame.rotation !== undefined);
   assert.ok(turning.length > 40, `the turn must be baked on many frames, got ${turning.length}`);
+  const held = turning.at(-1)!.skeletonPose!;
+  assert.equal(held.armL!.upper, held.armR!.upper);
+  assert.equal(held.armL!.lower, held.armR!.lower);
   const rotations = turning.map((frame) => frame.rotation!);
   // One full circle: the turn spans most of 360deg within the beat's window.
   assert.ok(Math.min(...rotations) <= -350, `the turn must almost complete one circle, reached ${Math.min(...rotations)}deg`);
@@ -57,6 +60,7 @@ test("a swing turns the body a full circle about a grip that never moves", () =>
   const grips = new Set(turning.map((frame) => JSON.stringify(frame.grip)));
   assert.equal(grips.size, 1, `the grip point must not move, got ${[...grips].join(" ")}`);
   for (const frame of turning) {
+    assert.deepEqual(frame.skeletonPose!.armL, frame.skeletonPose!.armR);
     assert.deepEqual(frame.reach, [960, 320] as [number, number]);
     // Hanging: no foot is on a surface, and the placement line is the hang's,
     // not the staged floor (the feet hang BELOW the staged ground).
@@ -70,7 +74,33 @@ test("a swing at a bar the staged figure cannot hold fails loud instead of hangi
   const baked = simulateScene(swingScene(80));
   const diagnostics = baked.diagnostics ?? [];
   assert.equal(diagnostics.length, 1, `expected one diagnostic, got ${JSON.stringify(diagnostics)}`);
+  assert.deepEqual(baked.failedActions,diagnostics);
   assert.match(diagnostics[0]!, /^swing: athlete cannot hold its grip at bar/);
   assert.match(diagnostics[0]!, /stage the bar so its grip line is one extended arm above the staged shoulder/);
   assert.ok(baked.actors.athlete!.every((frame) => frame.rotation === undefined), "an unreachable bar must not bake a turn");
+});
+
+test("tucked swing lifts the ankles at rest and extends them overhead without moving the grip", () => {
+  const scene = swingScene();
+  scene.durationSec = 4.2;
+  Object.assign(scene.actors[0]!.intents[0]!, {tuck:true});
+  const baked = simulateScene(scene);
+  assert.deepEqual(baked.diagnostics ?? [], []);
+  const frames = baked.actors.athlete!.filter(f=>f.grip);
+  const end = frames.at(-1)!;
+  assert.equal(end.rotation,-360);
+  assert.deepEqual(end.reach,[960,320]);
+  const overhead = frames.find(f=>Math.abs(f.rotation!+180)<10)!;
+  for (const side of ['l','r'] as const) {
+    assert.ok(end.worldFootTargets![side][1] < overhead.worldFootTargets![side][1]-45);
+    assert.ok(end.worldFootTargets![side][1] < 688-48*.58);
+  }
+});
+
+test('oblique bars reject a swing without the paired tucked profile',()=>{
+  const scene=swingScene();
+  scene.supports![0]!.grip!.oblique={yaw:30,elevation:12};
+  const result=simulateScene(scene);
+  assert.match(result.failedActions?.join(' ')??'',/oblique.*tucked side/);
+  assert.ok(result.actors.athlete!.every(frame=>!frame.grip));
 });

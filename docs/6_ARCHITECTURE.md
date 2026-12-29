@@ -54,7 +54,7 @@ enlarge the compiler interface; there is no TypeScript-authored catalog.
 
 Compiling source + plugin definitions + measured speech owns blocking, nonblocking,
 concurrent groups, spans, state, interruptions, silence, lifecycle, and claims.
-Final audio timing is authoritative for speech, subtitles, lips, and calls.
+Final audio timing is authoritative for speech, subtitles, lips, and calls. Studio renders dialogue on a compact dark backing, sizing short lines with room for the optional speaker label and wrapping longer lines inside the safe width. This does not retime speech.
 
 ### Staging
 
@@ -72,7 +72,7 @@ as `slam` or `drink`.
 ### Renderer
 
 Evaluating `(manifest, frame)` is pure and seek-safe. It composites approved SVG
-puppets, props, locations, all tracks, voice subtitles, and effects. Parallel
+puppets, props, locations, all tracks, voice subtitles, and effects. Shuttle art follows sampled post-strike travel around the cork centre, retaining its incoming pose at impact and resting on its side after landing. It does not change collision geometry. Parallel
 Remotion workers evaluate arbitrary frames independently.
 
 ### Asset library
@@ -116,8 +116,10 @@ them. Facing flips or selects native 30-45 degree views without mirroring text.
 - Randomness is seeded in IR; rendering has no wall clock or cross-frame state.
 - Mixed audio is produced once. Procedure projection happens before Remotion.
 - Frames do bounded sampling and SVG composition without filesystem/network IO.
-- Rendering keeps configurable concurrency and chunking. Regression check:
-  first 180 seconds, 1280x720, 24fps, four workers.
+- Rendering keeps configurable concurrency and chunking. Delivery renders use
+  **one** worker (`render.concurrency` default 1) so output is byte-reproducible;
+  `--threads N` raises it for bulk previews. Regression check: first 180 seconds,
+  1280x720, 24fps.
 
 ### Ownership
 

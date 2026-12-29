@@ -144,9 +144,17 @@ export function inlineTokens(text: string): string[] | null {
   return groups?.map((group) => group.raw) ?? null;
 }
 
-const ActorDeclaration = z.object({use: AssetRef, voice: AssetRef}).strict();
+const ActorDeclaration = z.object({
+  use: AssetRef, voice: AssetRef,
+  captionName: z.string().regex(/^[^\r\n\u2028\u2029]{1,6}$/u).trim().min(1).optional(),
+}).strict();
 const LocationDeclaration = z.object({use: AssetRef}).strict();
-const ObjectDeclaration = z.object({use: AssetRef}).strict();
+/** An object instance may declare its own `anchor`: the art-space point a hand is
+ * sent to on that prop, replacing the asset's `placement.aim` for this episode
+ * only. It records which anchor a rendition was built against (#910) — not
+ * staging, and not a second copy of the asset. Absent, the asset's own
+ * declaration (or the prop's frame centre) decides. */
+const ObjectDeclaration = z.object({use: AssetRef, anchor: z.tuple([z.number().finite(), z.number().finite()]).optional()}).strict();
 const Facing = z.union([Id, z.enum(["audience", "left", "right"])]);
 const Placement = z.string().regex(/^(?:center|left|right|foreground|background|on\([a-z][a-z0-9_]*\)|held-by\([a-z][a-z0-9_]*(?:, ?(?:left|right))?\))$/);
 const ScriptStatement = z.record(Id, z.string().min(1)).superRefine((item, ctx) => {
@@ -164,7 +172,7 @@ const ScriptStatement = z.record(Id, z.string().min(1)).superRefine((item, ctx) 
 const Scene = z.object({
   id: Id,
   location: Id,
-  actors: z.record(Id, z.object({facing: Facing, entrance: z.enum(["left", "right", "center", "foreground", "background"]).optional()}).strict()).default({}),
+  actors: z.record(Id, z.object({facing: Facing, lane: z.enum(["left", "right"]).optional(), entrance: z.enum(["left", "right", "center", "foreground", "background"]).optional()}).strict()).default({}),
   objects: z.record(Id, Placement).default({}),
   script: z.array(ScriptStatement).min(1),
 }).strict();

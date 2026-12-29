@@ -19,6 +19,7 @@ version.
 ## Set up and run the checks
 
 ```sh
+git submodule update --init  # pinned third-party skills under .agents/skills/* links
 npm install
 bash tools/setup.sh          # toolchain check, uv, optional services
 npm run typecheck

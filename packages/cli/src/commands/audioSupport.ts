@@ -109,10 +109,28 @@ export async function concatWithGaps(chunkPaths: string[], gapS: number, outPath
 }
 
 export interface RegisterOptions {
+  recordingGainDb?: number;
   /** Pitch multiplier for the synthetic register shift (<1 = deeper). */
   pitch?: number;
   /** Tempo multiplier applied after the pitch shift. */
   tempo?: number;
+}
+
+const recordingFilter = "aformat=channel_layouts=mono,highpass=f=60,aresample=44100";
+
+/** Measure the filtered input only. FFmpeg reports "-inf" for sub-block speech. */
+export async function recordingLevels(file: string) {
+  const result = await execa("ffmpeg", ["-nostdin", "-hide_banner", "-nostats", "-xerror",
+    "-abort_on", "empty_output", "-i", file, "-map", "0:a:0", "-af",
+    recordingFilter + ",loudnorm=print_format=json", "-f", "null", "-"], {reject: false});
+  if (result.failed) return undefined;
+  const report = result.stderr.match(/\{\s*"input_i"[^}]*\}/)?.[0];
+  if (!report) throw new Error("Cannot read FFmpeg loudness report for " + file);
+  const {input_i, input_tp} = JSON.parse(report);
+  const db = (value: string) => value === "-inf" ? -Infinity : Number(value);
+  const integrated = db(input_i), peak = db(input_tp);
+  if (Number.isNaN(integrated) || Number.isNaN(peak)) throw new Error("Invalid recording levels for " + file);
+  return {integrated, peak};
 }
 
 /**
@@ -134,7 +152,9 @@ export async function applyStorytellerRegister(
 ): Promise<void> {
   let af: string;
   if (human) {
-    af = "highpass=f=60,loudnorm=I=-17:TP=-2:LRA=9,aresample=44100";
+    af = opts.recordingGainDb === undefined
+      ? "highpass=f=60,loudnorm=I=-17:TP=-2:LRA=9,aresample=44100"
+      : recordingFilter + `,volume=${opts.recordingGainDb}dB`;
   } else {
     const pitch = opts.pitch ?? 0.95;
     const tempo = opts.tempo ?? 1.0;

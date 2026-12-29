@@ -8,12 +8,13 @@ import { track } from "@anim/core/stdlib";
 
 const D = 2.4;
 
-export function swing(subject) {
+export function swing(subject, {tuck = false} = {}) {
+  if (typeof tuck !== "boolean") throw new Error("swing tuck must be boolean");
   return {
     durationSec: D,
     mode: "block",
     *run(world) {
-      track(world, "motor", subject.id, [{ at: 0, duration: D, intent: "swing" }]);
+      track(world, "motor", subject.id, [{ at: 0, duration: D, intent: "swing", ...(tuck ? {tuck} : {}) }]);
       yield D;
     },
   };

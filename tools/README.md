@@ -60,11 +60,13 @@ provider (`adapters.tts: "say"` in `anim.config.local.json`) and the checked-in
 
 - **Hard** (fail → `doctor` exits non-zero): node ≥ 20, `ffmpeg` + `ffprobe`
   present, the four audio filters the audio graph needs (`sidechaincompress`,
-  `loudnorm`, `adelay`, `amix`), free memory vs the ~18 GB image-gen / ~6 GB
-  render budgets, free disk ≥ 20 GB, `uv` present, `vendor/rhubarb` present,
-  corpus path exists.
-- **Warn-only** (always `ok: true`, remedy folded into `detail`): ComfyUI
-  reachable at the configured URL, headless Chromium for Remotion.
+  `loudnorm`, `adelay`, `amix`), total memory for rendering, free disk ≥ 20 GB,
+  and a valid directory when the optional story corpus is explicitly configured.
+  `ANIM_CORPUS_ROOT` overrides `paths.corpus`. Both resolve against the selected project.
+- **Advisory** probes cover current free memory, uv, the project copy of
+  Rhubarb, ComfyUI and Chromium. The CLI separately checks adapter loading
+  (hard) and readiness (advisory). Check the Rhubarb adapter for the binary
+  it actually uses, including `RHUBARB_PATH`.
 
 Run it standalone (no adapter registry) for a fast check:
 

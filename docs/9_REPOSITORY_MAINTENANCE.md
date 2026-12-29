@@ -38,6 +38,10 @@ than waiting for a reviewer to notice.
 5. Record command results, skips, and blockers in [0_ROADMAP](0_ROADMAP.md) or task evidence.
 6. Review `git diff --check` and the scoped diff before handoff.
 
+Doctor checks the selected project root. Core toolchain, capacity, missing explicitly configured corpus directories and adapter load errors block preflight. Unconfigured corpus access is disabled. Each adapter reports readiness separately and counts once even if several probes fail. Optional voice tools and the local vendor copy of Rhubarb are advisory. A successful preflight does not guarantee a particular episode can render.
+
+Both test commands cover the club draft’s spectator gestures and final receipt alongside the comedy studies.
+
 Useful checks:
 
 ```sh
@@ -72,3 +76,10 @@ tested artifacts and representative QA, not merely a passing typecheck.
 Issues should contain reproduction steps, input, environment, and evidence.
 PRs should identify the owning document, include focused validation, and call
 out limitations. Maintainers retain review and merge authority.
+
+On the offline dashboard, selecting a cut or still brings its player into view
+before playback or inspection. Keep visible players in place. Test from the
+last option on a short phone viewport as well as from desktop.
+
+Compile performance regression inputs from tracked episode scripts with fixed
+speech timings. Missing local renders or scratch captures must not skip checks.

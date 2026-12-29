@@ -53,7 +53,16 @@ export function loadConfig(rootDir: string = process.cwd()): LoadedConfig {
   return { config: result.data, rootDir: root, sources };
 }
 
-/** Resolve a config path (which may be relative to the repo root) to absolute. */
+/** The story corpus is opt-in. Environment overrides resolve against the selected project. */
+export function configuredCorpusRoot(rootDir: string, config: AnimConfig): string | undefined {
+  const env = process.env.ANIM_CORPUS_ROOT;
+  if (env) return resolve(rootDir, env);
+  const path = config.paths.corpus;
+  // Older standalone drafts stored a placeholder in this optional field.
+  return path && path !== "ANIM_CORPUS_ROOT_REQUIRED" ? resolve(rootDir, path) : undefined;
+}
+
+/** Resolve a project-relative path to an absolute path. */
 export function resolvePath(rootDir: string, p: string): string {
   return isAbsolute(p) ? p : join(rootDir, p);
 }

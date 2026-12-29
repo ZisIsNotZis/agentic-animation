@@ -2,6 +2,12 @@
 
 What the person said the work is for.
 
+- The original purpose is AI-made **沙雕动画 at Bilibili commercial quality**:
+  viewers want to keep watching and the comedy lands. Expression, acting,
+  exaggeration, shots, narrative, backgrounds and drawing must serve that effect.
+- The existing puppet, motor, dialogue and synchronization work is valuable:
+  it removed jumping limbs, teleporting interactions and missing performance.
+  Preserve it while directing further work toward audience appeal.
 - The deliverable is a tool that turns a written story into a finished, narrated,
   2D animated MP4 — deterministically, locally, with **zero generative video**.
   Generated still images are allowed for asset creation only; all motion is
@@ -9,15 +15,21 @@ What the person said the work is for.
 - Delivery was slower than wanted, so the quality bar is “coarse is correct”: a
   defect counts only when it is visible at normal viewing size, and effort goes
   into not looking wrong rather than into being exact.
-- Priority order: absorb every valuable Huashu mechanism into this engine, its
-  skills and its practice — everything except image-generation models — then
-  continue the engine goal with ready-made example assets. Every step ships as a
-  vertical slice a person can see.
+- The earlier Huashu-first priority supplied useful production mechanisms;
+  current work must connect those mechanisms to compelling comedy on screen.
 
 # INFERRED
 
 The problems this project exists to remove, each traced to the mechanism that
 made it possible.
+
+## Understandable animation is not yet compelling comedy
+
+Mechanical correctness removes distractions but does not create anticipation,
+character contrast, surprise or payoff. Building isolated capabilities without
+testing their combined audience effect produced understandable but mechanical,
+unrewarding clips. A production slice must exercise writing, shots, acting,
+sound and timing together, then prove the workflow can be reused.
 
 ## The artwork does not carry the story
 

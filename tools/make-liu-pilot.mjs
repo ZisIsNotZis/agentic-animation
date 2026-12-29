@@ -1,8 +1,9 @@
+import { fileURLToPath } from "node:url";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const root = new URL("../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../", import.meta.url));
 const dir = join(root, "episodes/liu-secret");
 const audio = join(dir, "audio");
 const cues = join(dir, "cues");

@@ -150,3 +150,47 @@ test("a background entrance stages the body a court-depth further back, at 0.82 
   const foreground = stageScene({location, actors: [{id: "front", entrance: "foreground"}, {id: "near", entrance: "center"}]});
   assert.equal(foreground.actors.front!.scale, Number((near * 1.05).toFixed(3)));
 });
+
+test("a set can stage the cast on a painted standing line", () => {
+  const standing = {x:[.1,.9] as const,y:.85,actorScale:.58};
+  const place = (y:number) => stageScene({location:{id:"field",standing:{...standing,y},
+    safeActorArea:{x:0,y:0,width:1,height:1}},actors:[{id:"a"},{id:"b"}]}, {width:1,height:1});
+  assert.deepEqual(place(.85).actors.b!.at,[.65,.85]);
+  assert.equal(place(.85).actors.b!.scale,.58);
+  assert.throws(()=>place(.99), /standing/);
+});
+
+test("static figures mirror toward the cue unless the art explicitly overrides it", () => {
+  const subject = (facing:string,flip?:boolean)=>stageScene({
+    location,actors:[{id:"guest",facing,...(flip===undefined?{}:{flip})}],
+  }).actors.guest!;
+  assert.equal(subject("left").flip,true);
+  assert.equal(subject("right").flip,false);
+  assert.equal(subject("audience").flip,false);
+  assert.equal(subject("left",false).flip,false);
+  assert.equal(subject("right",true).flip,true);
+  const scene=stageScene({
+    location,actors:[{id:"guest",facing:"cup"},{id:"host",facing:"guest"}],
+    objects:[{id:"cup",relation:"near",target:"guest"}],
+  });
+  assert.equal(scene.actors.host!.flip,scene.actors.host!.at[0]>scene.actors.guest!.at[0]);
+});
+
+test("object facing uses the placed mark rather than an entrance fallback",()=>{
+  const result=stageScene({
+    location,actors:[{id:"guest",facing:"cup"},{id:"host"},{id:"extra"}],
+    objects:[{id:"cup",relation:"near",target:"extra"}],
+  });
+  const actor=result.actors.guest!;
+  assert.equal(actor.facing,result.objects.cup!.at[0]<actor.at[0]?-1:1);
+  assert.equal(actor.flip,actor.facing===-1);
+});
+
+test("lane selects relative slots across renames while preserving depth",()=>{
+  const prior=stageScene({location,actors:{a:{entrance:'background'},z:{}}});
+  const cast=stageScene({location,actors:{a:{lane:'right'},z:{lane:'left',entrance:'background'}}});
+  for(const [from,to] of [['a','z'],['z','a']] as const){
+    assert.deepEqual(cast.actors[to],{...prior.actors[from],id:to});
+  }
+  assert.throws(()=>stageScene({location,actors:{a:{lane:'right'},b:{entrance:'right'}}}),/lane.*entrance/);
+});

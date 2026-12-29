@@ -1,0 +1,32 @@
+episode:
+  id: b_bar_swing
+  title: 大回环（切片 B）
+  language: zh-CN
+actors:
+  gymnast:
+    use: figure/gymnast_b
+    voice: voice/zh/aqiang
+  athlete:
+    use: figure/athlete_a
+    voice: voice/zh/student_a
+
+locations:
+  yard:
+    use: set/outdoor_bar
+
+objects: {}
+scenes:
+  - id: giant_swing
+    location: yard
+    actors:
+      gymnast: {facing: right}
+      athlete: {facing: gymnast}
+    script:
+      - gymnast: '{pose.orient(gymnast, "right")}…'
+      - gymnast: '{sound.bar_turn(), {...action.swing(gymnast, {tuck: true}), mode: "nonblock"}}…'
+      - athlete: '…'
+      - athlete: '{...action.raise_hand(athlete), mode: "nonblock"}…'
+      - athlete: '…'
+      - gymnast: '…'
+      - gymnast: '{camera.cut(gymnast, 1.35)}…'
+      - athlete: '{camera.cut(athlete, {shot: "close", zoom: 4}), sound.double_take(), emotion.shocked(athlete), {...action.blink(athlete), durationSec: 0.21}}{{...emotion.confused(athlete), mode: "nonblock"}}……'

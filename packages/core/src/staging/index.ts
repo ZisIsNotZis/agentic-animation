@@ -12,6 +12,7 @@ export type Entrance = "left" | "right" | "center" | "foreground" | "background"
 
 export interface LocationSemanticMetadata {
   id: string;
+  standing?: {x: readonly [number,number]; y: number; actorScale: number};
   /** Semantic density of the location; it affects spacing, not domain behavior. */
   framing?: "wide" | "balanced" | "intimate";
   /** Which side of the frame has the most visual breathing room. */
@@ -29,6 +30,7 @@ export interface ActorSetup {
   setup?: string;
   facing?: FacingTarget;
   entrance?: Entrance;
+  lane?: "left" | "right";
   /** An explicit mirror is an art/asset choice, separate from facing direction. */
   flip?: boolean;
   prominence?: "supporting" | "normal" | "primary";
@@ -218,14 +220,13 @@ function targetNames(focus: StagingFocus | undefined): string[] {
 function facingFor(
   actor: ActorSetup,
   actorPoints: Readonly<Record<string, StagePoint>>,
-  objectPoints: Readonly<Record<string, StagePoint>>,
   fallback: 1 | -1,
 ): 1 | -1 {
   const target = actor.facing;
   if (!target || target === "audience") return target === "audience" ? 1 : fallback;
   if (target === "left") return -1;
   if (target === "right") return 1;
-  const targetPoint = actorPoints[target] ?? objectPoints[target];
+  const targetPoint = actorPoints[target];
   const own = actorPoints[actor.id];
   if (!targetPoint || !own || targetPoint[0] === own[0]) return fallback;
   return targetPoint[0] > own[0] ? 1 : -1;
@@ -364,16 +365,21 @@ export function stageScene(request: StagingRequest, options: StagingOptions = {}
     }
   }
 
-  const orderedActors = [...actors].sort((a, b) => a.id.localeCompare(b.id));
+  if (actors.some(actor=>actor.lane) &&
+      actors.some(({entrance})=>entrance==="left" || entrance==="right" || entrance==="center")) {
+    fail("lane ordering cannot be combined with a horizontal entrance in the same scene");
+  }
+  const laneOrder = (actor: ActorSetup) => actor.lane === "left" ? -1 : actor.lane === "right" ? 1 : 0;
+  const orderedActors = [...actors].sort((a, b) => laneOrder(a)-laneOrder(b) || a.id.localeCompare(b.id));
   const actorPoints: Record<string, StagePoint> = {};
   const stagedActors: Record<string, StagedActor> = {};
-  const yDefault = height * 0.64;
-  const scale = actorScale(orderedActors.length, request.location.framing);
+  const {standing} = request.location;
+  const scale = standing?.actorScale ?? actorScale(orderedActors.length, request.location.framing);
   const bias = request.location.subjectBias === "left" ? -0.05 : request.location.subjectBias === "right" ? 0.05 : 0;
   const actorBounds = declaredActorBounds(request.location.safeActorArea, width, height);
   for (const [index, actor] of orderedActors.entries()) {
     const x = clamp((baseX(index, orderedActors.length) + bias) * width, actorBounds.x[0], actorBounds.x[1]);
-    const y = clamp(entranceY(actor.entrance, setupY(actor.setup)) * height, actorBounds.y[0], actorBounds.y[1]);
+    const y = standing ? standing.y * height : clamp(entranceY(actor.entrance, setupY(actor.setup)) * height, actorBounds.y[0], actorBounds.y[1]);
     actorPoints[actor.id] = point(entranceX(actor.entrance, x / width) * width, y);
   }
   const safeArea = subjectSafeArea(width, height);
@@ -383,14 +389,18 @@ export function stageScene(request: StagingRequest, options: StagingOptions = {}
     const fallbackFacing: 1 | -1 = orderedActors.length === 2
       ? (actorPoints[orderedActors[1 - orderedActors.indexOf(actor)]!.id]![0] > actorPoints[actor.id]![0] ? 1 : -1)
       : actor.entrance === "left" ? 1 : actor.entrance === "right" ? -1 : 1;
-    const facing = facingFor(actor, actorPoints, {}, fallbackFacing);
+    const [x, y] = actorPoints[actor.id]!;
+    if (standing && (x < standing.x[0] * width || x > standing.x[1] * width || y !== round(standing.y * height))) {
+      fail("actor cannot fit on the declared standing support");
+    }
+    const facing = facingFor(actor, actorPoints, fallbackFacing);
     stagedActors[actor.id] = {
       id: actor.id,
       at: actorPoints[actor.id]!,
       scale: round(scale * setupDepthScale(actor) * (actor.prominence === "primary" ? 1.05 : actor.prominence === "supporting" ? 0.94 : 1)),
       z: 40 + orderedActors.indexOf(actor) * 10,
       facing,
-      flip: actor.flip ?? false,
+      flip: actor.flip ?? (facing === -1),
       ...(actor.entrance ? {entrance: actor.entrance} : {}),
     };
   }
@@ -426,13 +436,30 @@ export function stageScene(request: StagingRequest, options: StagingOptions = {}
     safeArea,
     subtitleSafeArea,
   };
-  return {
+  return facePlacedObjects({
     location: request.location.id,
     viewport: {width, height},
     actors: stagedActors,
     objects: stagedObjects,
     camera,
-  };
+  }, actors);
+}
+
+/** Objects are placed after actors. A compiler can move them again onto a
+ * support, so resolve the look direction against the final marks as well. */
+export function facePlacedObjects(staging: StagingResult, setup: StagingRequest["actors"]): StagingResult {
+  const actors = {...staging.actors};
+  for (const {id, facing: target, flip} of asActors(setup)) {
+    if (!target || target === "audience" || target === "left" || target === "right") continue;
+    const object = staging.objects[target];
+    const actor = actors[id];
+    if (!object || !actor || object.at[0] === actor.at[0]) continue;
+    // A held prop is placed relative to its owner, so it cannot direct that owner.
+    if (object.relation === "held-by" && object.target === id) continue;
+    const facing = object.at[0] < actor.at[0] ? -1 : 1;
+    actors[id] = {...actor, facing, flip: flip ?? (facing === -1)};
+  }
+  return {...staging, actors};
 }
 
 /** Descriptive alias for callers that name the operation by its responsibility. */

@@ -92,6 +92,20 @@
             "properties": {
               "use": {
                 "$ref": "#/definitions/narrow-episode/properties/actors/additionalProperties/properties/use"
+              },
+              "anchor": {
+                "description": "Art-space point a hand is sent to on this prop, replacing the asset's placement.aim for this episode only. Records which anchor a rendition was baked against; it is not staging.",
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
               }
             },
             "required": [

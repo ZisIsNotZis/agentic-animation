@@ -6,7 +6,7 @@ import {
   type CorpusAdapter,
   type CorpusHit,
 } from "@anim/core";
-import { corpusExists, corpusPaths, resolveCorpusRoot } from "./root";
+import { corpusExists, corpusPaths, optionalCorpusRoot, resolveCorpusRoot } from "./root";
 import { loadCatalog, loadEvents, searchCorpus, type SearchOptions } from "./search";
 import { parseMarkdown } from "./parse";
 import type { CorpusDocParsed } from "./types";
@@ -69,18 +69,20 @@ const adapter: CorpusAdapter = {
   async read(ref: string): Promise<CorpusDocParsed> {
     return readDoc(resolveCorpusRoot(), ref);
   },
-  async doctor(): Promise<Check[]> {
+  async doctor(rootDir?: string): Promise<Check[]> {
     const checks: Check[] = [];
     let root: string;
     try {
-      root = resolveCorpusRoot();
+      const configured = optionalCorpusRoot(rootDir);
+      if (!configured) return [{name: `corpus:${ID}`, ok: true, detail: "optional corpus disabled"}];
+      root = configured;
     } catch (err) {
       return [
         {
           name: `corpus:${ID}: root`,
           ok: false,
           detail: `could not resolve corpus root — ${(err as Error).message}`,
-          fix: `Set paths.corpus in anim.config.json (default ../the-Hindu-timeline) or export ANIM_CORPUS_ROOT.`,
+          fix: `Set paths.corpus in anim.config.json or export ANIM_CORPUS_ROOT.`,
         },
       ];
     }

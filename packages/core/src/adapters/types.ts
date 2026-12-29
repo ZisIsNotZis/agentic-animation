@@ -14,7 +14,7 @@ export interface Check {
 export interface Doctorable {
   /** Stable adapter id (matches the value selected in `anim.config.json`). */
   id: string;
-  doctor(): Promise<Check[]>;
+  doctor(rootDir?: string): Promise<Check[]>;
 }
 
 export interface VoiceInfo {

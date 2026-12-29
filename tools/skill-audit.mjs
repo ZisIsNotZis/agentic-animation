@@ -1,7 +1,8 @@
+import { fileURLToPath } from "node:url";
 import {existsSync, lstatSync, readFileSync, readdirSync} from "node:fs";
 import {dirname, join, resolve} from "node:path";
 
-const root = resolve(new URL("..", import.meta.url).pathname);
+const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const skillsRoot = join(root, ".agents", "skills");
 const errors = [];
 const names = new Set();

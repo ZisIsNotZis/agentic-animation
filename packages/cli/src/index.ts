@@ -25,9 +25,10 @@ export function buildProgram(): Command {
   // --- canonical narrow YAML route ---------------------------------------
   program
     .command("check <episode.yml>")
+    .option("--recording-sheet", "list local WAV paths, actors and spoken text")
     .description("validate one canonical episode.yml against the library and compiler")
     .action((episodePath: string, _opts, command) =>
-      stage("check", async (ctx) => { await checkYamlEpisode(ctx, episodePath); })(episodePath, _opts, command),
+      stage("check", async (ctx) => { await checkYamlEpisode(ctx, episodePath, {}, _opts.recordingSheet); })(episodePath, _opts, command),
     );
   program
     .command("make <episode.yml>")
@@ -40,10 +41,12 @@ export function buildProgram(): Command {
     );
   program
     .command("preview <episode.yml>")
+    .option("--provider <id>", "override the TTS adapter id")
+    .option("--voice-speed <n>", "override the TTS voice speed", (v) => Number.parseFloat(v))
     .description("prepare/check a canonical episode and render a short QA preview when supported")
     .action((episodePath: string, _opts, command) =>
       stage("preview", (ctx) =>
-        withStageLock(ctx.rootDir, "render", async () => { await previewYamlEpisode(ctx, episodePath); }),
+        withStageLock(ctx.rootDir, "render", async () => { await previewYamlEpisode(ctx, episodePath, {}, _opts); }),
       )(episodePath, _opts, command),
     );
   program
@@ -56,6 +59,9 @@ export function buildProgram(): Command {
     .option("--crf <n>", "x264 crf override", (v) => Number.parseInt(v, 10))
     .option("--voice-speed <n>", "override the TTS voice speed", (v) => Number.parseFloat(v))
     .option("--force", "forward the force override to the manifest renderer")
+    .option("--provider <id>", "override the TTS adapter id used to prepare audio")
+    .option("--synthesize-unmatched", "local TTS synth for exact-text misses (offline; no network)")
+    .option("--soft-subs", "also mux a toggleable mov_text subtitle track (default: burned-in only)")
     .action((episodePath: string, opts, command) =>
       stage("render-yaml", (ctx) =>
         withStageLock(ctx.rootDir, "render", async () => { await renderYamlEpisode(ctx, episodePath, opts); }),

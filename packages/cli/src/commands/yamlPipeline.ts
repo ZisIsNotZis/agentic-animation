@@ -1,13 +1,14 @@
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import {
   compileEpisode as coreCompileEpisode,
+  recipeAudioCues,
+  hashFile,
   hashJson,
   loadAssetRegistry as coreLoadAssetRegistry,
   loadAudioCues as coreLoadAudioCues,
   loadNarrowEpisode,
   loadPlugins as coreLoadPlugins,
-  readJson,
   synchronizeYamlAudioStarts,
   segmentYamlAudio,
   yamlAudioSourceFromEpisode,
@@ -25,10 +26,45 @@ import {
 } from "@anim/core";
 import type { LipsyncAdapter, RendererAdapter } from "@anim/core";
 import type { StageContext } from "../runtime/context";
-import { assembleYamlAudio, yamlAudioStage } from "./yamlAudio";
+import { assembleYamlAudio, recordingSheet, withYamlAudio } from "./yamlAudio";
 import { stageNow } from "./audioSupport";
 
 import { detectCameraOverflows, describeCameraOverflows, detectPropDiscontinuities, describePropDiscontinuities, detectTeleports, describeTeleports } from "@anim/studio";
+
+/**
+ * Episodes whose accepted delivery audio came from a specific TTS adapter.
+ *
+ * A complete alternate cache can silently replace all delivered takes
+ * with a different voice and change the timeline. Keep the provider pin
+ * local to these episodes even with rollback on incomplete preparation.
+ */
+const PINNED_TTS_PROVIDER: Record<string, string> = {
+  "comedy-checkin": "sapi",
+  "comedy-checkin-2shot": "sapi",
+  "comedy-checkin-2shot-b": "sapi",
+  "showcase-props": "sapi",
+};
+
+/**
+ * The provider a canonical run must use for this episode, or `undefined` when the
+ * caller/config decides. An explicit conflicting `--provider` is refused instead
+ * of honoured: silently accepting it would swap the delivered track, which is the
+ * exact failure this pin exists to prevent.
+ */
+function resolveTtsProvider(slug: string, requested?: string): string | undefined {
+  const pinned = PINNED_TTS_PROVIDER[slug];
+  if (!pinned) return requested;
+  if (requested && requested !== pinned) {
+    throw new Error(
+      `make: episode "${slug}" pins TTS provider "${pinned}" (its delivered audio was synthesized by it); ` +
+      `refusing --provider ${requested}. Drop the pin in PINNED_TTS_PROVIDER to re-record with another provider.`,
+    );
+  }
+  if (!requested) {
+    process.stdout.write(`make: episode "${slug}" pins TTS provider "${pinned}" (configured adapters.tts stays untouched)\n`);
+  }
+  return pinned;
+}
 
 export const YAML_PERFORMANCE_MANIFEST_NAME = "performance.json";
 export const YAML_AUDIO_ARTIFACT_NAME = "yaml-audio.json";
@@ -47,6 +83,12 @@ export interface YamlRenderOptions {
   crf?: number;
   force?: boolean;
   voiceSpeed?: number;
+  /** Override the TTS adapter id used to prepare audio. */
+  provider?: string;
+  /** Prepare audio for exact-text misses with the selected local TTS adapter. */
+  synthesizeUnmatched?: boolean;
+  /** Opt in to a soft (mov_text) subtitle track in the delivered MP4. Off by default. */
+  softSubs?: boolean;
 }
 
 export interface YamlRenderRequest {
@@ -59,6 +101,8 @@ export interface YamlRenderRequest {
   scale?: number;
   force?: boolean;
   encode?: {codec?: "auto" | "av1" | "h265" | "h264"; crf?: number; preset?: number | string; audioBitrate?: string};
+  /** Opt in to a soft subtitle track; when false the MP4 has picture+audio only. */
+  softSubs?: boolean;
 }
 
 export interface YamlPipelineDependencies {
@@ -118,11 +162,27 @@ export async function resolveYamlEpisode(ctx: StageContext, input: string): Prom
   return { path, dir: dirname(path), slug: basename(dirname(path)), episode };
 }
 
+async function validateRecipeCues(stage: "check" | "make", ctx: StageContext, deps: YamlPipelineDependencies, compiled: CompiledEpisode) {
+  const assets = await (deps.loadAudioCues ?? coreLoadAudioCues)(libraryDir(ctx));
+  const seen = new Set<string>();
+  for (const {cue, kind} of recipeAudioCues(compiled.performanceTracks)) {
+    const asset = Object.hasOwn(assets, cue) ? assets[cue] : undefined;
+    if (!asset) throw new Error(`${stage}: missing audio cue "${cue}" in library plugins (expected ${kind})`);
+    if (asset.kind !== kind) throw new Error(`${stage}: audio cue "${cue}" is ${asset.kind}, recipe requires ${kind}`);
+    if (seen.has(cue)) continue;
+    const path = join(asset.dir, asset.file);
+    if (!statSync(path, {throwIfNoEntry:false})?.isFile()) throw new Error(`${stage}: audio cue "${cue}" asset missing: ${path}`);
+    seen.add(cue);
+  }
+  return assets;
+}
+
 /** Validate YAML, immutable assets, procedure contracts, and compiler state. */
 export async function checkYamlEpisode(
   ctx: StageContext,
   input: string,
   deps: YamlPipelineDependencies = {},
+  showRecordings = false,
 ): Promise<YamlCheckResult> {
   const resolved = await resolveYamlEpisode(ctx, input);
   const registry = await (deps.loadAssetRegistry ?? coreLoadAssetRegistry)(libraryDir(ctx));
@@ -132,7 +192,13 @@ export async function checkYamlEpisode(
     plugins,
     speechTiming: deps.speechTimingProvider ?? dryRunSpeechTiming,
   });
+  await validateRecipeCues("check", ctx, deps, compiled);
   const result = resultOf(resolved, compiled, spokenTakeCount(resolved));
+  if (showRecordings) {
+    for (const {path, actor, text} of recordingSheet(resolved.episode)) {
+      process.stdout.write(`${path}\t${actor}\t${JSON.stringify(text)}\n`);
+    }
+  }
   process.stdout.write(
     `check: OK ${resolved.path} (${result.scenes} scene(s), ${result.spokenTakes} spoken take(s))\n`,
   );
@@ -150,21 +216,34 @@ export async function makeYamlEpisode(
   const resolved = await resolveYamlEpisode(ctx, input);
   const registry = await (deps.loadAssetRegistry ?? coreLoadAssetRegistry)(libraryDir(ctx));
   const plugins = await (deps.loadPlugins ?? coreLoadPlugins)(libraryDir(ctx));
-  let preparation = await (deps.prepareAudio ?? prepareYamlAudio)(ctx, resolved.path, opts.provider, opts.synthesizeUnmatched, opts.voiceSpeed);
-  if (preparation.unmatchedCount) {
-    throw new Error(
-      `make: ${preparation.unmatchedCount} YAML speech take(s) have no exact source audio; ` +
-      "rerun with --synthesize-unmatched or provide exact legacy takes",
-    );
-  }
-  const timing = deps.speechTimingProvider ?? speechTimingFromPreparation(preparation);
-  const compiled = await (deps.compileEpisode ?? coreCompileEpisode)(resolved.path, {
-    registry,
-    plugins,
-    speechTiming: timing,
-    voiceSpeed: opts.voiceSpeed ?? ctx.config.tts.speed,
-  });
-  const starts = speechStarts(preparation, compiled);
+  const provider = resolveTtsProvider(resolved.slug, opts.provider);
+  const compileMeasured = async (preparation: YamlAudioPreparationArtifact) => {
+    if (preparation.unmatchedCount) {
+      throw new Error(
+        `make: ${preparation.unmatchedCount} YAML speech take(s) have no exact source audio; ` +
+        "rerun with --synthesize-unmatched or provide exact legacy takes",
+      );
+    }
+    const timing = deps.speechTimingProvider ?? speechTimingFromPreparation(preparation);
+    const compiled = await (deps.compileEpisode ?? coreCompileEpisode)(resolved.path, {
+      registry,
+      plugins,
+      speechTiming: timing,
+      voiceSpeed: opts.voiceSpeed ?? ctx.config.tts.speed,
+    });
+    const missed = compiled.sceneTrack.flatMap(scene =>
+      [...(scene.motor?.missingTransfers ?? []), ...(scene.motor?.failedActions ?? [])].map(reason => `scene ${scene.id}: ${reason}`));
+    if (missed.length) throw new Error("make: incomplete action after measuring speech\n" + missed.join("\n"));
+    const cueAssets = await validateRecipeCues("make", ctx, deps, compiled);
+    const starts = speechStarts(preparation, compiled);
+    return {preparation, compiled, cueAssets, starts};
+  };
+  const args = [ctx, resolved.path, provider, opts.synthesizeUnmatched, opts.voiceSpeed] as const;
+  const measured = deps.prepareAudio
+    ? await compileMeasured(await deps.prepareAudio(...args))
+    : await prepareYamlAudio(compileMeasured, ...args);
+  const {compiled, cueAssets, starts} = measured;
+  let preparation = measured.preparation;
   preparation = synchronizeYamlAudioStarts(preparation, starts);
   const audioPath = preparation.takes.some((take) => take.audioPath)
     ? await assembleYamlAudio(resolved.dir, preparation, compiled.totalDuration)
@@ -174,15 +253,14 @@ export async function makeYamlEpisode(
     stage: "yaml-audio",
     tool: "yaml-audio-migration",
     at: deps.now?.() ?? stageNow(),
-    inputs: { episode: resolved.episode, provider: opts.provider ?? ctx.config.adapters.tts, starts, totalDuration: compiled.totalDuration },
+    inputs: { episode: resolved.episode, provider: provider ?? ctx.config.adapters.tts, starts, totalDuration: compiled.totalDuration },
   });
   const manifestPath = join(resolved.dir, YAML_PERFORMANCE_MANIFEST_NAME);
   await attachMouthCues(ctx, resolved, preparation);
-  attachSpeechMouth(compiled, preparation);
+  attachSpeechCues(compiled, preparation);
   const manifest = performanceManifest(ctx, resolved, compiled, preparation, deps.now?.() ?? stageNow());
   // Cue audio is plugin-owned: resolve each cue's file here so the manifest is
   // self-contained and the renderer never looks up library paths itself.
-  const cueAssets = await (deps.loadAudioCues ?? coreLoadAudioCues)(libraryDir(ctx));
   const embeddedCues: Record<string, {kind: string; path: string}> = {};
   for (const [cue, asset] of Object.entries(cueAssets)) {
     const abs = join(asset.dir, asset.file);
@@ -192,7 +270,7 @@ export async function makeYamlEpisode(
   const audioRecord = (manifest as Record<string, unknown>).audio;
   const manifestWithCues = {...manifest, audio: {...(audioRecord ?? {} as Record<string, unknown>), cues: embeddedCues}};
   writeFileSync(manifestPath, JSON.stringify(manifestWithCues, null, 2) + "\n");
-  const result = resultOf(resolved, compiled, preparation.takes.length, {
+  const result = resultOf(resolved, compiled, preparation.takes.filter(take => !take.silence).length, {
     audioPath,
     manifestPath,
     totalDuration: compiled.totalDuration,
@@ -219,8 +297,9 @@ export async function previewYamlEpisode(
   ctx: StageContext,
   input: string,
   deps: YamlPipelineDependencies = {},
+  options: YamlMakeOptions = {},
 ): Promise<YamlRenderResult> {
-  const made = await makeYamlEpisode(ctx, input, {}, deps);
+  const made = await makeYamlEpisode(ctx, input, options, deps);
   const outPath = join(dirname(made.manifestPath), "dist", `${basename(dirname(made.manifestPath))}-preview.mp4`);
   const report = await renderYamlManifest(ctx, made, {duration: 5, force: true}, deps, outPath, true);
   if (!report) {
@@ -239,7 +318,11 @@ export async function renderYamlEpisode(
   deps: YamlPipelineDependencies = {},
 ): Promise<YamlRenderResult> {
   validateVoiceSpeed(opts.voiceSpeed, "render-yaml");
-  const made = await makeYamlEpisode(ctx, input, {voiceSpeed: opts.voiceSpeed}, deps);
+  const made = await makeYamlEpisode(ctx, input, {
+    ...(opts.provider ? {provider: opts.provider} : {}),
+    voiceSpeed: opts.voiceSpeed,
+    ...(opts.synthesizeUnmatched ? {synthesizeUnmatched: true} : {}),
+  }, deps);
   const outPath = join(dirname(made.manifestPath), "dist", `${basename(dirname(made.manifestPath))}.mp4`);
   const report = await renderYamlManifest(ctx, made, opts, deps, outPath, false);
   if (!report) throw manifestRendererMissing();
@@ -247,13 +330,14 @@ export async function renderYamlEpisode(
   return {...made, rendered: true, outPath: report.outPath, report};
 }
 
-async function prepareYamlAudio(
+async function prepareYamlAudio<T>(
+  beforePublish: (artifact: YamlAudioPreparationArtifact) => Promise<T>,
   ctx: StageContext,
   episodePath: string,
   provider?: string,
   synthesizeUnmatched?: boolean,
   voiceSpeed?: number,
-): Promise<YamlAudioPreparationArtifact> {
+): Promise<T> {
   const resolved = await resolveYamlEpisode(ctx, episodePath);
   const audioContext: StageContext = {
     ...ctx,
@@ -266,13 +350,12 @@ async function prepareYamlAudio(
       },
     },
   };
-  await yamlAudioStage(audioContext, {
+  return withYamlAudio(audioContext, {
     episode: resolved.slug,
     ...(provider ? {provider} : {}),
     ...(synthesizeUnmatched ? {synthesizeUnmatched: true} : {}),
     ...(voiceSpeed !== undefined ? {voiceSpeed} : {}),
-  });
-  return readJson(join(resolved.dir, "audio", YAML_AUDIO_ARTIFACT_NAME), YamlAudioPreparationSchema);
+  }, beforePublish);
 }
 
 async function renderYamlManifest(
@@ -290,10 +373,11 @@ async function renderYamlManifest(
     fps: opts.fps ?? ctx.config.video.fps,
     crf: opts.crf ?? ctx.config.video.crf,
     threads: opts.threads ?? ctx.config.render.concurrency,
-    encode: ctx.config.render.encode,
+    ...(ctx.config.render.encode !== undefined ? {encode: ctx.config.render.encode} : {}),
     ...(opts.duration !== undefined ? {duration: opts.duration} : {}),
     ...(opts.scale !== undefined ? {scale: opts.scale} : {}),
     ...(opts.force !== undefined ? {force: opts.force} : {}),
+    ...(opts.softSubs ? {softSubs: true} : {}),
   };
   if (deps.renderManifest) return deps.renderManifest(ctx, request);
   const renderer = ctx.registry.find("renderer", ctx.config.adapters.renderer) as (RendererAdapter & {
@@ -335,6 +419,8 @@ function performanceManifest(
   preparation: YamlAudioPreparationArtifact,
   at: string,
 ): Record<string, unknown> {
+  const {generatedBy: _source, reuseCount: _reuse, ...audio} = preparation;
+  const mixHash = audio.mixPath ? hashFile(resolve(resolved.dir, audio.mixPath)) : undefined;
   return {
     version: 1,
     timebase: "seconds",
@@ -347,44 +433,27 @@ function performanceManifest(
       stage: "yaml-make",
       tool: "@anim/core/compileEpisode",
       at,
-      inputHash: hashJson({episode: resolved.episode, audio: preparation}),
+      inputHash: hashJson({episode: resolved.episode, audio, mixHash}),
     },
   };
 }
 
-/**
- * Correlate take-level viseme cues with compiled speech events (same pairing
- * rule as speechStarts: per scene, takes in order zip speech events by start
- * time) and rewrite the top-level performance tracks with scene-absolute
- * `mouth` cue lists the renderer can consume.
- */
-function attachSpeechMouth(compiled: CompiledEpisode, preparation: YamlAudioPreparationArtifact): void {
-  const takesByScene = new Map<string, typeof preparation.takes>();
+// Reuse the synchronized start. A failed analysis leaves only that take bare.
+function attachSpeechCues(compiled: CompiledEpisode, preparation: YamlAudioPreparationArtifact): void {
   for (const take of preparation.takes) {
-    if (!take.mouth?.length) continue;
-    const list = takesByScene.get(take.sceneId) ?? [];
-    list.push(take);
-    takesByScene.set(take.sceneId, list);
-  }
-  if (!takesByScene.size) return;
-  for (const scene of compiled.sceneTrack) {
-    const takes = takesByScene.get(scene.id);
-    if (!takes?.length) continue;
-    const speech = scene.performanceTracks
-      .flatMap((track) => track.events)
-      .filter((event): event is Extract<typeof event, {kind: "speech"}> => event.kind === "speech")
-      .sort((a, b) => a.start - b.start);
-    for (const [index, event] of speech.entries()) {
-      const take = takes[index];
-      if (!take?.mouth?.length) continue;
-      const shift = event.start;
-      const mouth = take.mouth.map((cue) => ({start: shift + cue.start, end: shift + cue.end, viseme: cue.viseme}));
-      for (const track of compiled.performanceTracks) {
-        if (track.subject !== event.subject) continue;
-        for (const candidate of track.events) {
-          if (candidate.kind !== "speech") continue;
-          if (Math.abs(candidate.start - shift) > 0.05) continue;
-          (candidate as {mouth?: typeof mouth}).mouth = mouth;
+    if (take.silence) continue;
+    const shift = take.timing.startSec;
+    const mouth = take.mouth?.map(cue => ({
+      start: shift + cue.start, end: shift + cue.end, viseme: cue.viseme,
+    }));
+    for (const track of compiled.performanceTracks) {
+      if (track.subject !== take.actor) continue;
+      for (const event of track.events) {
+        if (event.kind === "speech" && event.start === shift &&
+            event.text.trim() === take.text.trim() && !!event.interruption === !!take.interruptOf) {
+          if (mouth?.length) event.mouth = mouth;
+          const onset = take.captions[0]?.startSec;
+          if (onset !== undefined && onset > shift) event.captionStart = onset;
         }
       }
     }
@@ -418,15 +487,21 @@ async function attachMouthCues(ctx: StageContext, resolved: ResolvedEpisode, pre
 
 function speechStarts(preparation: YamlAudioPreparationArtifact, compiled: CompiledEpisode): Record<string, number> {
   const result: Record<string, number> = {};
-  const takesByScene = new Map<string, typeof preparation.takes>();
-  for (const take of preparation.takes) takesByScene.set(take.sceneId, [...(takesByScene.get(take.sceneId) ?? []), take]);
   for (const scene of compiled.sceneTrack) {
-    const speech = scene.performanceTracks.flatMap((track) => track.events)
-      .filter((event): event is Extract<typeof event, {kind: "speech"}> => event.kind === "speech")
+    const speech = scene.performanceTracks.flatMap(track => track.events)
+      .filter(event => event.kind === "speech")
       .sort((a, b) => a.start - b.start);
-    for (const [index, event] of speech.entries()) {
-      const take = takesByScene.get(scene.id)?.[index];
-      if (take) result[take.id] = event.start;
+    for (const take of preparation.takes) {
+      if (take.sceneId !== scene.id || take.silence) continue;
+      const index = speech.findIndex(event => event.subject === take.actor &&
+        event.text.trim() === take.text.trim() && !!event.interruption === !!take.interruptOf);
+      if (index < 0) throw new Error(`make: no compiled speech for take "${take.id}"`);
+      result[take.id] = speech.splice(index, 1)[0]!.start;
+    }
+  }
+  for (const take of preparation.takes) {
+    if (!take.silence && result[take.id] === undefined) {
+      throw new Error(`make: no compiled scene for take "${take.id}"`);
     }
   }
   return result;
@@ -454,7 +529,7 @@ function libraryDir(ctx: StageContext): string {
 }
 
 function spokenTakeCount(resolved: ResolvedEpisode): number {
-  return segmentYamlAudio(yamlAudioSourceFromEpisode(resolved.episode)).length;
+  return segmentYamlAudio(yamlAudioSourceFromEpisode(resolved.episode)).filter(take => !take.silence).length;
 }
 
 const dryRunSpeechTiming: SpeechTimingProvider = (request) => ({
@@ -468,6 +543,11 @@ function speechTimingFromPreparation(preparation: YamlAudioPreparationArtifact):
     const take = byId.get(request.lineId);
     if (!take) throw new Error(`make: audio preparation has no take for ${request.lineId}`);
     const markers: Record<string, number> = {};
+    // Brace groups are removed when audio is split. A call after a measured
+    // chunk can use its end directly. Never infer timing within a recording.
+    if (take.inlineEvents.length === 0) {
+      for (const token of request.inlineTokens) markers[token] = take.durationSec;
+    }
     for (const event of take.inlineEvents) {
       if (event.atSec === null) {
         throw new Error(

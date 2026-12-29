@@ -17,6 +17,11 @@ test('canonical PerformanceActor consumes native art without built-in character 
   assert.match(html,/data-figure-artwork="svg-bone-parts"/);
   assert.match(html,/data-native-figure-view="side"/);
   assert.match(html,/data-art-part="arm_u_r"/);
+  const suspended=renderToStaticMarkup(React.createElement(PerformanceActor,{actor:{...actor,grip:[200,45]},props:[]}));
+  for(const side of ["l","r"] as const) {
+    const behind=artwork.views.side.rearArms.includes(side);
+    assert.equal(suspended.indexOf(`data-art-chain="arm_${side}"`) < suspended.indexOf('data-art-chain="head"'),behind);
+  }
 });
 
 test('native CSS bottom-centre scaling preserves the declared world anchor',async () => {
@@ -118,4 +123,39 @@ test('a native object composites on its holder plane while held and on its stage
   const heldHtml=renderToStaticMarkup(React.createElement(PerformanceFrame,{manifest,state:held}));
   assert.match(heldHtml,/data-layer="native-interaction-props" data-prop-plane="50"/,'a held object sits on its holder plane, not above a declared set depth');
   assert.match(heldHtml,/data-layer="native-contact-hand" data-actor-plane="51"/,'the gripping hand is one plane above the object it closes on');
+  const off={...free,actors:free.actors.map(actor=>actor.id==="near"?{...actor,holdsL:"shuttle"}:actor)};
+  const offHtml=renderToStaticMarkup(React.createElement(PerformanceFrame,{manifest,state:off}));
+  const fingers=offHtml.split('data-layer="native-contact-hand"')[1]??"";
+  assert.match(fingers,/data-art-part="hand_l"/);
+  assert.doesNotMatch(fingers,/data-art-part="hand_r"/);
+});
+
+test('a late line samples absolute viseme times after a silent beat', async () => {
+  const artwork = await artworkFixture();
+  const manifest = {
+    video: {width:1280,height:720,fps:24}, durationInFrames:258,
+    actors: [{id:'hero', artwork, skeleton:artwork.views.front.skeleton,
+      placement:{at:[500,650],scale:.7},
+      tracks:[{kind:'speech',events:[{frame:219,endFrame:258,text:'那',mouth:[
+        {start:9.139205,end:9.189205,viseme:'B'},
+        {start:9.189205,end:9.239205,viseme:'C'},
+      ]}]}]}],
+  } as PerformanceManifest;
+  for (const [frame,key] of [[219,'X'],[220,'B'],[221,'C'],[222,'X']] as const) {
+    const actor = evaluatePerformance(manifest,frame).actors[0]!;
+    const html = renderToStaticMarkup(React.createElement(PerformanceActor,{actor,props:[]}));
+    assert.ok(html.includes('data-native-viseme="'+key+'"'), 'frame '+frame+' expected '+key);
+  }
+});
+
+test("tea is visible only from the baked cup channel", async () => {
+  const {PerformanceProp}=await import("../src/components/performance/Prop");
+  const manifest={video:{width:1280,height:720,fps:24},durationInFrames:2,
+    props:[{id:"cup",src:"prop/teacup",scale:.6,size:[200,160],tracks:[]}],
+    sceneTrack:[{start:0,motor:{actors:{},props:{cup:[{x:100,y:200},{x:100,y:200,tea:{stream:[94,-40],level:.4,steam:.8}}]}}}]} as unknown as PerformanceManifest;
+  const html=(frame:number)=>renderToStaticMarkup(React.createElement(PerformanceProp,{prop:evaluatePerformance(manifest,frame).props[0]!}));
+  assert.equal(evaluatePerformance(manifest,1).props[0]!.scale,.6);
+  assert.doesNotMatch(html(0),/data-tea/);
+  assert.match(html(1),/data-tea-level="0.4"/);
+  assert.match(html(1),/M94 -40/);
 });

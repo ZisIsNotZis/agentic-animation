@@ -17,6 +17,9 @@ export interface ArmAngles {
 
 /** Pose input for FK. All angles are SVG-convention degrees (clockwise, y down). */
 export interface SkeletonPose {
+  /** Side projection of paired arms, in design units along the rail. */
+  railHalfSpan?: number;
+  railView?: {yaw:number; elevation:number};
   /** Torso pitch about the declared waist joint (deg; + leans toward facing). */
   waistPitch?: number;
   facing?: 1 | -1;

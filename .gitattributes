@@ -1,1 +1,6 @@
 episodes/ai-work-adventure/dist/ai-work-adventure.mp4 filter=lfs diff=lfs merge=lfs -text
+# Treat CRLF as an end-of-line in shared Windows/Linux source trees.
+*.ts whitespace=trailing-space,space-before-tab,cr-at-eol
+*.js whitespace=trailing-space,space-before-tab,cr-at-eol
+*.mjs whitespace=trailing-space,space-before-tab,cr-at-eol
+*.json whitespace=trailing-space,space-before-tab,cr-at-eol

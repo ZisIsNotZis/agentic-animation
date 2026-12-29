@@ -11,8 +11,8 @@ approved plugin contract is in [6_WORLD_PLUGIN_CONTRACT](6_WORLD_PLUGIN_CONTRACT
 - Actors bind figure and voice category assets; locations and objects bind category assets.
 - A scene selects a location, declares actors and semantic object relations,
   then contains non-empty single-key dialogue statements.
-- Facing targets actor, object, `audience`, `left`, or `right`. Entrances and
-  placement relations are validated semantic values, not executable strings.
+- Facing targets an actor, a staged object, `audience`, `left`, or `right`. For a static pose the default mirror follows facing, including after support placement. An explicit staging mirror overrides that default.
+  Entrances and placement relations are validated semantic values, not executable strings.
 
 ### Category assets and plugins
 
@@ -125,16 +125,16 @@ forearm or hand segment preserves that arm's authored gesture; presentation's
 own recipe claims are not independent gestures. Other actions retain gestures.
 Native-bound interaction objects composite between body art and foreground grip
 parts, so the existing whole-actor layer cannot hide a carried/placed object.
-This is conditional on native-art participation; legacy-only layering is unchanged.
+During free flight between two active native pushers the projectile draws at least on the rear player’s plane, after the body but before the contact hand and intervening net. Single-player releases keep staged depth. This is conditional on native-art participation; legacy-only layering is unchanged. For a shuttle’s second or later baked strike in the same scene, draw a 125 ms accent fixed at the sampled cork base, starting on the nearest frame. For the first strike require an overlapping racket push with serveAccent enabled. Never infer a return from a push cue alone. With returnInFront on the serving push, draw the airborne return above that native server starting one frame after the second strike until it settles or is struck again. Contact and trajectory stay unchanged.
 Draft previews use a disposable library; no draft becomes a production asset
 until sampled orientation, expression, speech and contact QA passes.
 
 ### Set world declarations (M3 additive implementation)
-
 A `library/set/<name>/manifest.json` may declare a world in
 `coordinateSpace` units (e.g. `"1920x1080"`): `layers` as an ordered
-back-to-front list of group ids in `scene.svg` (an entry may instead be
-`{id, foreground?, blend?, opacity?, depth?}` to composite in front of actors, with
+back-to-front list of self-contained group ids in `scene.svg` (gradient and
+clip definitions belong inside their consuming layer; an entry may instead be
+`{id, foreground?, blend?, opacity?, depth?, offsetX?}` to composite in front of actors, with
 `blend` one of `normal`/`multiply`/`screen`/`hue`/`saturation`/`color`/
 `luminosity`/`soft-light`, default `normal`, and `opacity`
 in 0..1, default 1 — the stage applies them as `mix-blend-mode` and element
@@ -147,9 +147,8 @@ composites at that plane instead of under every actor or over every actor,
 which is what lets a set piece stand between two actors — the badminton net
 at 45 between a far player at 40 and a near one at 50 (D1 in
 [0_ROADMAP](0_ROADMAP.md)); a layer that names none keeps the planes above.
-`safeActorArea` as a rect, and `supports` as `{name, x: [min, max], y, paint}`. The modes added
-after `screen` are the ones whose blend keeps a property of the backdrop:
-`hue`, `saturation` and `color` keep a backdrop's luminosity, `luminosity`
+One flat set support may add positive `actorScale` to `{name,x:[min,max],y,paint}`. Its y and base scale govern staging within its span and `safeActorArea`. Impossible placements fail. For a tucked side-view swing with paired arms, a hanging grip may declare `oblique: {yaw, elevation}` in degrees (yaw 10–55 from end-on, elevation 0–25). The x range spans the projected rail, y and data-support-top mark its midpoint. The right end is nearer. Projection affects artwork and framing, not motor-space trajectories.
+Blend modes `hue`, `saturation` and `color` keep backdrop luminosity. `luminosity`
 replaces it, and `soft-light` scales its change with it ([5_PRODUCT](5_PRODUCT.md)).
 A set becomes a world-declaring set exactly when its `scene.svg` carries
 `<g id="...">` groups (double-quoted, like the `figureArtwork` resource
@@ -163,9 +162,9 @@ loading (never a silent fallback) when a world-declaring set is missing
 entry whose painted element (the SVG element with id `paint`, carrying
 `data-support-top="<y>"`) disagrees with the declared `y` by more than 8
 coordinateSpace units. Legacy sets keep raw art-unit `supports` passthrough.
-The compiled scene IR carries normalized `setLayers`
-(`{id, foreground, blend, opacity, depth}`),
-`safeArea`, `supportSurfaces`, and the intrinsic `setViewBox`; the
+Motor frames own pose. Draw each prop at its staged scale about its base, matching projected handle, spout and contact geometry.
+Optional `offsetX` pairs [scene seconds, intrinsic x shift] use strictly increasing nonnegative times, smoothstep between keys and hold outside them. Visual only, supports stay fixed.
+The compiled scene IR carries normalized `setLayers`, `safeArea`, `supportSurfaces`, and the intrinsic `setViewBox`. The
 renderer-remotion preloader injects per-layer group text into
 `locationScenes` keyed `"<instance>/<layerId>"` for world sets (legacy sets
 keep the whole-document blob keyed by instance) and fails the render when a

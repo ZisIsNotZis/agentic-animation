@@ -77,7 +77,7 @@ export interface PerformanceGestureKey {
 }
 
 export type PerformanceTrackKind =
-  | "bone" | "transform" | "expression" | "gaze" | "movement" | "binding" | "speech"
+  | "motor" | "bone" | "transform" | "expression" | "gaze" | "movement" | "binding" | "speech"
   | "object" | "camera" | "vfx" | "sfx" | "lifecycle";
 
 export interface PerformanceTrackEvent {
@@ -256,6 +256,7 @@ export interface PerformanceCameraTrack {
 }
 
 export interface PerformanceSubtitle {
+  captionName?: string;
   id: string;
   startFrame?: number;
   endFrame?: number;
@@ -394,7 +395,8 @@ export interface EvaluatedActor {
   /** World-space hand position while reaching/exerting. */
   reach?: [number, number];
   reachInfluence?: number;
-  gripDepth?: "front" | "behind";
+  chin?: boolean;
+  gripDepth?: "front" | "behind"; gripDepthL?: "front" | "behind";
   /** Declared figure skeleton (threaded to the renderer for FK painting). */
   skeleton?: Skeleton;
   artwork?: FigureArtwork;
@@ -435,6 +437,9 @@ export interface EvaluatedTrackEvent extends PerformanceTrackEvent {
 }
 
 export interface EvaluatedProp {
+  flightAngle?: number;
+  returnMark?: {x:number; y:number; age:number};
+  tea?: {level:number; steam:number; stream?:[number,number]};
   id: string;
   /** Art-space y of the base line (bottom-center anchor; default = art bottom). */
   base?: number;
@@ -448,6 +453,9 @@ export interface EvaluatedProp {
   z: number;
   size: [number, number];
   src?: string;
+  /** Marks written onto this prop so far by `prop.mark`; absent when none. */
+  marks?: number;
+  checkIn?: "daily" | "perSecond";
   tracks: EvaluatedTrack[];
 }
 

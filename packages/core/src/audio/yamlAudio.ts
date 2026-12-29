@@ -1,3 +1,4 @@
+import {dialogueExpressions, inlineSpeed, inlineSpeech, interruptionId} from "../invocation/dialogue";
 import type { NarrowEpisode } from "../schemas/narrowEpisode";
 import { scanInlineGroups } from "../schemas/narrowEpisode";
 /** Brace-token classification and callee extraction (expressions, not grammar). */
@@ -5,11 +6,6 @@ const CALLEE = /^([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\s*\(/;
 function calleePath(token: string): string | null {
   const match = token.trim().match(CALLEE);
   return match ? match[1]! : null;
-}
-const SAY = /^([a-z][a-z0-9_]*)\.say\(\s*"((?:\\.|[^"\\])*)"\s*\)$/;
-function sayOf(token: string): {subject: string; text: string} | null {
-  const match = token.trim().match(SAY);
-  return match ? {subject: match[1]!, text: JSON.parse(`"${match[2]!}"`) as string} : null;
 }
 import { hashJson } from "../util/hash";
 import { z } from "zod";
@@ -26,6 +22,7 @@ export interface YamlAudioScene {
 }
 
 export interface YamlAudioSource {
+  voiceSpeed?: number;
   episodeId: string;
   actors: Readonly<Record<string, YamlAudioActor>>;
   scenes: readonly YamlAudioScene[];
@@ -80,6 +77,12 @@ export interface TtsSynthesisResult {
   path: string;
   durationSec: number;
   boundaries?: readonly BoundaryAlignment[];
+  /**
+   * The voice the engine actually used, when the engine can name it. Adapters that
+   * cannot must omit it rather than return an empty string: silence here is a
+   * missing attribution, and the schema forbids an empty value.
+   */
+  voice?: string;
 }
 
 export const BoundaryAlignmentSchema = z.object({
@@ -110,6 +113,8 @@ export interface TtsMeasurement {
   boundaries?: readonly BoundaryAlignment[];
   /** Audio path is carried through for the downstream lip-sync adapter. */
   audioPath?: string;
+  /** Voice the engine reported using; absent means the engine did not say. */
+  voice?: string;
 }
 
 export const TtsMeasurementSchema = z.object({
@@ -117,6 +122,10 @@ export const TtsMeasurementSchema = z.object({
   startSec: z.number().finite().nonnegative().optional(),
   boundaries: z.array(BoundaryAlignmentSchema).optional(),
   audioPath: z.string().min(1).optional(),
+  // min(1): an empty string is not an attribution, it is the exact defect this
+  // field exists to expose. An adapter whose engine cannot name its voice omits
+  // the field instead of reporting "".
+  voice: z.string().min(1).optional(),
 });
 
 /** Normalize a TTS adapter result at the audio seam. */
@@ -125,6 +134,7 @@ export function measuredTts(result: TtsSynthesisResult): TtsMeasurement {
     audioPath: result.path,
     durationSec: result.durationSec,
     ...(result.boundaries ? { boundaries: result.boundaries } : {}),
+    ...(result.voice ? { voice: result.voice } : {}),
   };
 }
 
@@ -219,7 +229,10 @@ export interface PreparedYamlAudioTake {
   /** Ordinal among spoken statements in this scene. */
   spokenIndex: number;
   actor: string;
+  /** The library voice asset the episode asked for. */
   voiceAsset: string;
+  /** The voice the engine reported using; absent when it did not name one. */
+  voice?: string;
   profile: string;
   compilerVersion: string;
   cacheKey: string;
@@ -318,6 +331,8 @@ export const PreparedYamlAudioTakeSchema = z.object({
   spokenIndex: z.number().int().nonnegative(),
   actor: z.string().min(1),
   voiceAsset: z.string().min(1),
+  // Absent means "the engine did not name a voice"; empty is rejected on purpose.
+  voice: z.string().min(1).optional(),
   profile: z.string().min(1),
   compilerVersion: z.string().min(1),
   cacheKey: z.string().regex(/^[a-f0-9]{64}$/),
@@ -358,6 +373,10 @@ export const YamlAudioPreparationSchema = z.object({
   compilerVersion: z.string().min(1),
   takes: z.array(PreparedYamlAudioTakeSchema),
   mixPath: z.string().min(1).optional(),
+  recordingSources: z.array(z.object({
+    path: z.string(), sha256: z.string().regex(/^[a-f0-9]{64}$/), preparedSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+    actor: z.string(), text: z.string(),
+  })).optional(),
   reuseCount: z.number().int().nonnegative().optional(),
   unmatchedCount: z.number().int().nonnegative().optional(),
   unmatched: z.array(z.object({
@@ -481,11 +500,11 @@ export const DEFAULT_ELLIPSIS_BEAT_SEC = 0.55;
 export function segmentYamlAudio(source: YamlAudioSource, voiceSpeed?: number): YamlAudioSpeechChunk[] {
   const chunks: YamlAudioSpeechChunk[] = [];
   for (const scene of source.scenes) {
+    let speed = voiceSpeed ?? source.voiceSpeed ?? 1;
     for (const [statementIndex, statement] of scene.script.entries()) {
       const lineId = stableTakeId(scene.id, statementIndex);
       let cursor = 0;
       let chunkIndex = 0;
-      let speed = voiceSpeed ?? 1;
       let interruptionIndex = 0;
       let pendingEvents: Array<{name: string; sourceStart: number}> = [];
       let previousChunk: YamlAudioSpeechChunk | undefined;
@@ -511,33 +530,21 @@ export function segmentYamlAudio(source: YamlAudioSource, voiceSpeed?: number): 
         const open = groupSpan.start;
         const close = groupSpan.end - 1;
         addText(cursor, open);
-        const group = statement.text.slice(open + 1, close);
-        const speedInGroup = group.match(/voice\.speed\(\s*([0-9.]+)\s*\)/);
-        if (speedInGroup && Number(speedInGroup[1]) > 0) speed = Number(speedInGroup[1]);
-        const says = group.split(",").map((part) => sayOf(part.trim())).filter((say): say is {subject: string; text: string} => say !== null);
-        const groupEvents: Array<{name: string; sourceStart: number; at: "end"}> = [];
-        for (const part of group.split(",")) {
-          const token = part.trim();
-          if (!token || sayOf(token)) continue;
+        for (const token of dialogueExpressions(groupSpan.raw)) {
+          const say = inlineSpeech(token);
+          if (say) {
+            chunks.push({
+              id: interruptionId(lineId, interruptionIndex++), lineId, sceneId: scene.id,
+              statementIndex, chunkIndex: interruptionIndex, actor: say.subject, text: say.text,
+              sourceText: statement.text, sourceStart: open, sourceEnd: close + 1,
+              speed, silence: isEllipsisSilence(say.text), interruptOf: lineId,
+            });
+            continue;
+          }
+          speed = inlineSpeed(token) ?? speed;
           const name = CUE.test(token) ? token : calleePath(token);
-          if (name) groupEvents.push({name, sourceStart: open, at: "end"});
-        }
-        if (groupEvents.length) {
-          const anchor = previousChunk;
-          if (anchor) anchor.calls = [...(anchor.calls ?? []), ...groupEvents];
-        }
-        if (says.length) {
-          for (const say of says) {
-            {
-              const value = say.text;
-              const id = `${lineId}.interrupt${interruptionIndex++ ? `.${interruptionIndex - 1}` : ""}`;
-              chunks.push({
-                id, lineId, sceneId: scene.id, statementIndex, chunkIndex: interruptionIndex,
-                actor: say.subject, text: say.text, sourceText: statement.text,
-                sourceStart: open, sourceEnd: close + 1, speed, silence: isEllipsisSilence(say.text),
-                interruptOf: lineId,
-              });
-            }
+          if (name && previousChunk) {
+            previousChunk.calls = [...(previousChunk.calls ?? []), {name, sourceStart: open, at: "end"}];
           }
         }
         cursor = groupSpan.end;
@@ -642,6 +649,7 @@ export function buildYamlAudioPreparation(
       spokenIndex,
       actor: chunk.actor,
       voiceAsset,
+      ...(measured.voice ? {voice: measured.voice} : {}),
       profile: options.profile,
       compilerVersion: options.compilerVersion,
       cacheKey,

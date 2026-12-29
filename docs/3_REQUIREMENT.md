@@ -42,9 +42,12 @@
 - **Normalized geometry.** Everything crossing the plugin seam is normalized to
   `0..1`; native resource units never leak into staging, and output pixels are
   never reinterpreted as scene coordinates.
-- **Performance.** 1280×720 at 24 fps, four render workers, concurrency
-  configurable and per-frame work bounded; the 180-second benchmark is the
-  regression check.
+- **Performance.** 1280×720 at 24 fps, concurrency configurable and per-frame
+  work bounded; the 180-second benchmark is the regression check. The default is
+  **one** worker: concurrent workers can rasterize the same frame differently.
+  Two workers changed one of three [trial MP4s](../evidence/tickets/CAMERA-RASTER.md)
+  ([ticket](../evidence/tickets/BACKLOG-RENDER-NONDETERMINISM.md)). Four workers
+  is a preview/lab setting via `--threads`.
 - **Legibility over physical completeness.** Inside the viewing-size bar, the
   convenient mechanism is preferred; a limit may be shaped (a carried prop keeps
   its authored orientation instead of swinging with the forearm) as long as it
@@ -61,5 +64,5 @@
   from them means re-authoring the mechanism, not copying their code.
 - One writer per hot file; assets never conflict; a package runs its own scoped
   tests and the combining node runs the whole check
-  ([ownership](6_ARCHITECTURE.md#ownership-and-the-conflict-rule)).
+  ([ownership](6_ARCHITECTURE.md)).
 - Public behavior changes come with a test that observes the defect being closed.

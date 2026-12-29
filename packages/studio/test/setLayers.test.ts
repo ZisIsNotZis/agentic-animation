@@ -141,3 +141,19 @@ test("a layer that declares a depth paints at that plane, between two actor plan
   const named = sceneForFrame(manifest, 0);
   assert.equal(renderToStaticMarkup(React.createElement(PerformanceForegroundLayers, {scene: named})), "");
 });
+
+test("layer offset is intrinsic, seekable and measured from the rounded scene start",()=>{
+  const film=layeredManifest();
+  const shot=film.sceneTrack![0]!;
+  Object.assign(shot,{start:.36});
+  Object.assign(shot.setLayers![2]!,{offsetX:[[.1,-64],[.5,0],[.9,32]]});
+  const text=(n:number)=>sceneForFrame(film,n).setLayers![2]!.text;
+  for(const [frame,x] of [[14,32],[4,-64],[6,-54],[9,0],[7,-32]] as const)
+    if(x===0) assert.equal(text(frame),COUNTER_FRONT);
+    else {
+      const match=text(frame).match(/^<g transform="translate\(([^ ]+) 0\)">(.+)<\/g>$/);
+      assert.ok(match && Math.abs(Number(match[1])-x)<1e-8);
+      assert.equal(match[2],COUNTER_FRONT);
+    }
+  assert.equal(sceneForFrame(film,7).setLayers![0]!.text,BACKDROP);
+});

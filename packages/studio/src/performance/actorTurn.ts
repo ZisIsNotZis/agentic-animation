@@ -22,13 +22,14 @@ export interface ActorTurn {
   left: number;
   top: number;
   rotation: number;
+  projection?: {xx:number; yx:number; slope:number};
 }
 
 /** Legacy puppet figures are drawn in the 400x720 design box. */
 const FIGURE_BOX: [number, number] = [400, 720];
 
 export function actorTurn(
-  actor: Pick<EvaluatedActor, "x" | "y" | "scale" | "rotation" | "grip" | "skeleton">,
+  actor: Pick<EvaluatedActor, "x" | "y" | "scale" | "rotation" | "grip" | "skeleton" | "skeletonPose">,
   size?: readonly [number, number],
 ): ActorTurn {
   const box = size ?? (actor.skeleton?.space ? [actor.skeleton.space.width, actor.skeleton.space.height] as const : FIGURE_BOX);
@@ -40,7 +41,13 @@ export function actorTurn(
     actor.x + (originX - width / 2) * actor.scale,
     actor.y - (height - originY) * actor.scale,
   ];
+  // Orthographic view. Normalize vertical scale to the existing standing
+  // height. Movement along the rail and the swing plane have opposite depth.
+  const view=actor.grip && actor.skeletonPose?.railView;
+  const yaw=(view?.yaw??0)*Math.PI/180;
+  const pitch=Math.tan((view?.elevation??0)*Math.PI/180);
   return {
+    ...(view ? {projection:{xx:Math.cos(yaw),yx:-Math.sin(yaw)*pitch,slope:pitch/Math.tan(yaw)}} : {}),
     width,
     height,
     origin: [originX, originY],
@@ -63,5 +70,7 @@ export function rotatePoint(pivot: readonly [number, number], point: readonly [n
 
 /** A world point rotated about the turn's pivot, as the renderer draws it. */
 export function rotateAboutPivot(turn: ActorTurn, point: readonly [number, number], degrees: number): [number, number] {
-  return rotatePoint(turn.pivot, point, degrees);
+  const [x,y]=rotatePoint(turn.pivot, point, degrees);
+  const p=turn.projection, dx=x-turn.pivot[0];
+  return p ? [turn.pivot[0]+p.xx*dx, y+p.yx*dx] : [x,y];
 }

@@ -1,12 +1,19 @@
 # agentic-animation
 
-**English** | [简体中文](README.zh-CN.md)
+**English** | [简体中文](README.zh-CN.md) | [Project dashboard](dashboard.html) | [Rebuild K (中文)](evidence/tickets/SCREENING-D.md#在本机从空目录重建)
+
+**Local screening**　Open `../agentic-animation-evidence/screening-k.html` before reading on (four shorts, 54 seconds). The adjacent `screening-k-offline.zip` also contains standalone MP4s. This evidence folder is separate from the public checkout.
 
 ![agentic-animation](assets/logo.svg)
 
 An agent-operated toolkit that turns a written story into a narrated, deterministic 2D animated MP4.
 
-**Every moving image is code — a layered puppet rig, typed performance calls and keyframes rendered by Remotion — so the same inputs and seed give the same frames on every run, and no generative video is involved.** Generated stills are allowed for creating assets; motion never is. Story source, image generation, TTS, lip-sync, music and renderer are swappable adapters chosen in `anim.config.json`, and an optional Hindu-mythology corpus can be enabled with `ANIM_CORPUS_ROOT`.
+The target is AI-made **Bilibili commercial-quality 沙雕动画**: engaging stories,
+expressive performance, exaggeration and editing that make viewers want to keep
+watching. Existing demos establish parts of the technical foundation; that
+audience-quality target has not yet been demonstrated. See [project status](AGENTS.md) and [production evidence](docs/0_ROADMAP.md).
+
+**Every moving image is code — a layered puppet rig, typed performance calls and keyframes rendered by Remotion — with seeded, replayable motion and no generative video.** Exact rendered-frame identity across sessions remains an open issue. Generated stills are allowed for creating assets; motion never is. Story source, image generation, TTS, lip-sync, music and renderer are swappable adapters chosen in `anim.config.json`, and an optional Hindu-mythology corpus can be enabled with `ANIM_CORPUS_ROOT`.
 
 ## Showcase
 
@@ -33,6 +40,7 @@ optional and are reported by `anim doctor`, not required for the smoke path —
 that path uses the checked-in `_placeholder` puppet.
 
 ```sh
+git submodule update --init  # pinned third-party skills; docs:lint resolves their links
 npm install                 # one install for the whole workspace
 bash tools/setup.sh         # verify toolchain + install uv, fetch rhubarb, list optional services
 npm run typecheck           # tsc --noEmit across packages
@@ -43,18 +51,51 @@ npm run smoke               # canonical YAML check + make, in an isolated /tmp p
 
 `npm run smoke` builds a minimal canonical `episode.yml` under `/tmp`, runs
 `check` and `make`, and asserts the generated performance and audio manifests; it
-never touches the checked-in episodes. For a real episode:
+never touches the checked-in episodes. For a first local film, stage a tea scene with water sounds and no dialogue outside the repository. The preview stops at five seconds. Watch tea.mp4 for the ending. Preparation generates missing sound cues in the draft. This uses the CPU and needs no speech account. With recorded speech available, try the [voiced comedy](episodes/comedy-checkin/README.md).
 
 ```sh
-npm run anim -- check episodes/ai-work-adventure/episode.yml
-npm run anim -- make  episodes/ai-work-adventure/episode.yml
-npm run anim -- preview episodes/ai-work-adventure/episode.yml   # Remotion preview
-npm run anim -- render-yaml episodes/ai-work-adventure/episode.yml
+export ANIM_RENDER_DEVICE=cpu
+draft="$(mktemp -d)/film"
+(
+set -e
+node tools/tea-study/prepare.mjs "$draft"
+for step in check make preview render-yaml
+do
+  npm run anim -- --cwd "$draft" "$step" episodes/tea/episode.yml
+done
+printf '%s\n' "$draft/episodes/tea/dist/tea.mp4"
+)
 ```
 
-`npm run anim -- --help` prints the full command tree. `anim doctor` is green
-once the environment is sound; it keeps reporting ComfyUI and Kokoro as **not
-ready** until you install them (`tools/setup-comfyui.sh`, `tools/setup-kokoro.sh`).
+For a longer example with one recurring character, [Free Admission](tools/club-study/README.md) combines a rally, a bar turn and tea in one episode.
+
+### Record your own dialogue
+
+Start with [the teacher and disciple](tools/comedy-study/cast/README.md) for eight takes or [the shopkeeper](tools/comedy-study/resale/README.md) for four in K (three in the earlier cut). Both support fresh recordings without archived audio.
+
+Start with an episode.yml in a new episode directory. Print the recording sheet and put mono WAVs at the listed paths relative to that directory.
+
+```sh
+episode=episodes/my-story/episode.yml
+npm run anim -- check "$episode" --recording-sheet
+```
+
+For archived WAVs without voice/, build and listen before editing. Keep audio/yaml-audio.json for [stale take checks](evidence/tickets/PREPARED-REUSE.md). With a voice/ directory, dir requires every listed take. Rebuild after replacing a recording. Silent dialogue fails before audio is overwritten. Reusing an unchanged WAV for different words or a different actor warns on rebuild while the previous preparation is available. The warning follows unchanged prepared WAVs even when voice/ is offline. Restore voice/ and rebuild with the new reading. Listen to verify the performance. Copy scripts from voice-pinned demos into a new directory before recasting.
+
+```sh
+(
+set -e
+export ANIM_RENDER_DEVICE=cpu RHUBARB_PATH="$PWD/vendor/rhubarb/rhubarb"
+for step in make preview render-yaml
+do
+  npm run anim -- "$step" "$episode" --provider dir --voice-speed 1
+done
+)
+```
+
+`npm run anim -- --help` prints the full command tree. In `anim doctor`,
+**FAIL** blocks preflight. Review **WARN** for the adapters your episode uses.
+No story corpus is needed for a local script. [Preflight details](tools/README.md).
 
 ## What it can do now
 
@@ -142,23 +183,11 @@ or measured evidence. See [CONTRIBUTING.md](CONTRIBUTING.md) and
 
 ## Roadmap
 
-Implemented — the engine is closed as a milestone (`0.0.0`): the plugin-host
-engine compiles and renders the canonical `episode.yml` path end to end, three
-demo episodes (plus fourteen showcase and slice episodes) validate, compile
-and render, and the art-quality milestones M0–M7 have delivered their verdicts.
-
-- M6 film language and M7 transfer — delivered, independent review PASS.
-- M4 materials and M5 acting — delivered, awaiting the person's judgment.
-- M2 character and M3 world — judged met; `figure/lin_b_draft` is the
-  recommended production figure.
-
-Planned — the next package is **R8, the rally's own package**: place a receiver's
-hand or racket where a descending shuttle *will* be, so a return lands from a cue
-a person could author (at least six of eleven sampled cues striking a second
-time). Behind it: **M8 default production**, slice B (the high-bar swing does not
-bake yet) and slice C (the tea-room `intent pour`). The longer vision is a
-written story that becomes a watchable short without a human touching a keyframe,
-with every accepted frame reproducible from a hash.
+[AGENTS.md](AGENTS.md) sets priorities. [The roadmap](docs/0_ROADMAP.md) holds verdicts and open tickets. Earlier engine/art milestone passes establish bounded technical
+capabilities; they do not establish compelling comedy or commercial quality.
+The [original comedy probe](episodes/comedy-checkin/README.md) exercises writing,
+performance and direct edits through the existing engine, with isolated art
+studies and separately recorded review limits.
 
 Honest limits: the checked-in episodes are demonstrations, not a product or a
 finished film; the DSL, schemas and IR are expected to break; render

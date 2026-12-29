@@ -14,8 +14,8 @@
   "scripts": {
     "anim": "tsx packages/cli/src/index.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node tools/docs-lint.mjs && node --import tsx --test \"packages/core/test/*.test.ts\" \"packages/studio/test/*.test.ts\" \"tools/stage-lock/*.test.ts\"",
-    "test:all": "node tools/docs-lint.mjs && node --import tsx --test \"packages/core/test/*.test.ts\" \"packages/studio/test/*.test.ts\" \"packages/adapters/*/test/*.test.ts\" \"tools/stage-lock/*.test.ts\"",
+    "test": "node tools/docs-lint.mjs && node --import tsx --test \"packages/core/test/*.test.ts\" \"packages/cli/test/yamlPipeline.test.ts\" \"packages/cli/test/doctor.test.ts\" \"packages/adapters/renderer-remotion/test/index.test.ts\" \"packages/adapters/lipsync-rhubarb/test/index.test.ts\" \"packages/studio/test/*.test.ts\" \"tools/stage-lock/*.test.ts\" \"tools/payroll-study/*.test.mjs\" \"tools/club-study/*.test.mjs\" \"tools/comedy-study/*.test.mjs\" \"tools/offline-board.test.mjs\" \"tools/asset-qa/check.test.ts\" \"tools/asset-qa/call-coverage.test.ts\" \"tools/asset-qa/visual-sampling.test.ts\" \"tools/docs-lint.test.mjs\"",
+    "test:all": "node tools/docs-lint.mjs && node --import tsx --test \"packages/core/test/*.test.ts\" \"packages/cli/test/yamlPipeline.test.ts\" \"packages/cli/test/doctor.test.ts\" \"packages/studio/test/*.test.ts\" \"packages/adapters/*/test/*.test.ts\" \"tools/stage-lock/*.test.ts\" \"tools/payroll-study/*.test.mjs\" \"tools/club-study/*.test.mjs\" \"tools/comedy-study/*.test.mjs\" \"tools/offline-board.test.mjs\" \"tools/asset-qa/check.test.ts\" \"tools/asset-qa/call-coverage.test.ts\" \"tools/asset-qa/visual-sampling.test.ts\" \"tools/docs-lint.test.mjs\"",
     "schemas": "tsx packages/core/scripts/export-schemas.ts",
     "validate:episode-yaml": "tsx tools/validate-narrow-episode.mjs",
     "gen:fixtures": "npm run gen:placeholder -w @anim/studio && npm run gen:testrig -w @anim/studio",

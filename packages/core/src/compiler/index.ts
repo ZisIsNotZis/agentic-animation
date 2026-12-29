@@ -1,4 +1,7 @@
+import {dialogueExpressions, inlineSpeed, inlineSpeech, interruptionId} from "../invocation/dialogue";
+import {scanInlineGroups} from "../schemas/narrowEpisode";
 import {isThermosArt,stagedGrip,thermosSolid,transformSolid} from "../motor/propGeometry";
+import {projectPropAim,resolvePropPlacement} from "./propAim";
 import {
   type NarrowEpisode,
   type ProcedureCall,
@@ -7,7 +10,8 @@ import {
 import {loadNarrowEpisode} from "../narrowEpisode/load";
 import {buildScope, calleeOf, evaluateExpression, runInvocationSync, splitExpressions} from "../invocation/runner";
 import type {Invocation, LoadedPlugin, World} from "../invocation/types";
-import {stageScene, type StageRect, type StagingResult} from "../staging";
+import {facePlacedObjects, stageScene, type StageRect, type StagingResult} from "../staging";
+import {landingFrame} from "./landingFrame";
 import {bakeSceneMotor} from "../motor";
 import {assertCapabilityImplemented} from "./capabilities";
 import type {Skeleton, NormalizedSetLayer, NormalizedSetWorld, Projectile} from "../schemas/libraryMeta";
@@ -158,6 +162,7 @@ export interface EpisodeState {
 }
 
 export interface SpeechPerformanceEvent {
+  captionStart?: number;
   kind: "speech";
   subject: string;
   start: number;
@@ -183,7 +188,7 @@ export interface CallPerformanceEvent {
 }
 
 export type PerformanceEvent = SpeechPerformanceEvent | CallPerformanceEvent;
-export interface PerformanceTrack { subject: string; kind: "actor" | "world"; events: PerformanceEvent[]; }
+export interface PerformanceTrack { subject: string; captionName?: string; kind: "actor" | "world"; events: PerformanceEvent[]; }
 
 export interface BindingConstraint {
   object: string;
@@ -292,14 +297,17 @@ export async function compileEpisode(yamlPath: string, options: CompileEpisodeOp
   for (const [index, scene] of episode.scenes.entries()) {
     const locationWorld = setWorldFor(context, scene.location);
     const locationSupports = setSupportSurfacesStagePx(locationWorld, context, scene.location);
-    const staging = stageScene({
-      location: {id: scene.location, ...(locationWorld?.safeArea ? {safeActorArea: locationWorld.safeArea} : {})},
+    const floor = locationWorld?.supports.find(surface => surface.actorScale !== undefined);
+    const layout = stageScene({
+      location: {id: scene.location, ...(floor ? {standing: {...floor, actorScale: floor.actorScale!}} : {}), ...(locationWorld?.safeArea ? {safeActorArea: locationWorld.safeArea} : {})},
       actors: scene.actors,
       objects: Object.fromEntries(Object.entries(scene.objects).map(([id, placement]) => [id, relationFor(placement)])),
     }, LOGICAL_STAGE);
-    resolveSupportSurfaces(staging, scene.objects, context, scene.location);
+    resolveSupportSurfaces(layout, scene.objects, context, scene.location);
+    const staging = facePlacedObjects(layout, scene.actors);
     const initial = snapshotState(state, episode);
     const compiled = await compileScene(scene, sceneStart, context, sequence);
+    resolveGazeGeometry(compiled.calls, staging);
     sequence = compiled.nextSequence;
     applyLifecycle(compiled.calls, state);
     constraints.push(...compiled.constraints);
@@ -307,6 +315,7 @@ export async function compileEpisode(yamlPath: string, options: CompileEpisodeOp
     const end = round(sceneStart + duration);
     const final = snapshotState(state, episode);
     const sceneTracks = buildTracks(compiled.events, episode);
+    warnOrientationCollisions(scene.id, sceneTracks);
     scenes.push({
       id: scene.id,
       index,
@@ -333,7 +342,7 @@ export async function compileEpisode(yamlPath: string, options: CompileEpisodeOp
           x0: surface.x[0], x1: surface.x[1], y: surface.y, name: surface.name,
           ...("owner" in surface ? {owner: String(surface.owner)} : {}),
           ...(surface.kind ? {kind: surface.kind} : {}),
-          ...(surface.grip ? {grip: {x0: surface.grip.x[0], x1: surface.grip.x[1], y: surface.grip.y}} : {}),
+          ...(surface.grip ? {grip: {oblique:surface.grip.oblique, x0: surface.grip.x[0], x1: surface.grip.x[1], y: surface.grip.y}} : {}),
           ...(surface.rotationLimit ? {rotationLimit: surface.rotationLimit} : {}),
         })),
         actors: Object.fromEntries(Object.entries(staging.actors).map(([id, staged]) => {
@@ -353,17 +362,30 @@ export async function compileEpisode(yamlPath: string, options: CompileEpisodeOp
           return [id, {at: staged.at, facing: staged.facing === -1 ? -1 : 1, scale: staged.scale ?? 1, skeleton: resolved?.skeleton, skeletonViews}];
         })),
         objects: Object.fromEntries(Object.entries(staging.objects).map(([id, staged]) => {
-          const placement = (context.assets.objects[id]?.resolved as {placement?: {base?: number; size?: [number, number]; body?: [number, number, number, number]; grip?: {at:[number,number];radius:number;depth:"front"|"behind"}; projectile?: Projectile}} | undefined)?.placement;
+          const declared = (context.assets.objects[id]?.resolved as {placement?: {base?: number; size?: [number, number]; body?: [number, number, number, number]; aim?: [number, number]; grip?: {at:[number,number];radius:number;depth:"front"|"behind"}; projectile?: Projectile}} | undefined)?.placement;
+          // An episode may pin the anchor it was built against (`anchor`, #910).
+          // The record lives with the episode, not in the shared asset: the
+          // library keeps one declaration per prop and a rendition keeps its own.
+          const placement = resolvePropPlacement(declared, episode.objects[id]?.anchor);
           const scale = staged.scale ?? 1;
-          let touchBox: {a: [number, number]; b: [number, number]} | undefined;
-          if (placement?.body) {
-            const [bx0, by0, bx1, by1] = placement.body;
-            const base = placement.base ?? 160;
-            touchBox = {
-              a: [(bx0 - 100) * scale, -(base - by0) * scale],
-              b: [(bx1 - 100) * scale, -(base - by1) * scale],
+          // The CONTACT box: the drawn body a hand must overlap (#910 keeps it
+          // contact-only — nothing aims with it any more).
+          const projectBox = ([x0,y0,x1,y1]: [number,number,number,number]) => {
+            const base = placement?.base ?? 160;
+            return {
+              a: [(x0 - 100) * scale, (y0 - base) * scale] as [number,number],
+              b: [(x1 - 100) * scale, (y1 - base) * scale] as [number,number],
             };
-          }
+          };
+          const touchBox = placement?.body && projectBox(placement.body);
+          const zone = placement?.projectile?.strikeBody;
+          const strikeBox = zone && projectBox(zone);
+          // The AIM/ANCHOR, a separate declaration: where a hand is sent and
+          // where a drive hand aims. Declared `aim` is an art-space point
+          // projected exactly like `grip.at`; undeclared, it is the centre of
+          // the prop's own drawn frame — NOT the body box's centre, so a prop
+          // can be aimed at without declaring (or inheriting) a contact box.
+          const aim = projectPropAim(placement, scale);
           const grip=placement?.grip ? stagedGrip(placement.grip,placement.base??160,scale) : undefined;
           // The prop is drawn at its staged scale about its base anchor, so the
           // motor's solid must be scaled the same way: otherwise a placed prop
@@ -376,11 +398,12 @@ export async function compileEpisode(yamlPath: string, options: CompileEpisodeOp
           const heldBy = staged.relation === "held-by" && staged.target
             ? {actor: staged.target, ...(staged.hand === "left" ? {hand: "hand_l" as const} : {})}
             : undefined;
-          return [id, {at: staged.at, size: placement?.size, scale, touchBox, grip, solid, projectile: placement?.projectile, ...(heldBy ? {heldBy} : {})}];
+          return [id, {art:episode.objects[id]?.use, at: staged.at, size: placement?.size, scale, touchBox, strikeBox, aim, grip, solid, projectile: placement?.projectile, ...(heldBy ? {heldBy} : {})}];
         })),
         tracks: sceneTracks as never,
       }),
     });
+    resolveMotorSounds(scenes[scenes.length - 1]!);
     sceneStart = end;
   }
 
@@ -475,6 +498,7 @@ async function compileScene(
     const [speaker, source] = Object.entries(statement)[0]!;
     if (!scene.actors[speaker]) throw new Error(`compileEpisode: script actor ${speaker} is not declared in scene ${scene.id}`);
     let chunkIndex = 0;
+    let interruptionIndex = 0;
     let lastSpeech: SpeechLine | undefined;
     for (const chunk of splitDialogue(source)) {
       if ("text" in chunk) {
@@ -510,18 +534,18 @@ async function compileScene(
       let groupEnd = groupStart;
       const groupCalls: PendingCall[] = [];
       for (const expression of group.expressions) {
-        const sayMatch = expression.match(/^([a-z][a-z0-9_]*)\.say\((.*)\)$/s);
-        if (sayMatch) {
-          const speech = await compileInterruption(sayMatch, speaker, scene, statementIndex, context, groupStart, voiceSpeed);
+        const say = inlineSpeech(expression);
+        if (say) {
+          if (say.subject !== speaker) throw new Error(`compileEpisode: actor.say subject must be the statement actor in scene ${scene.id}`);
+          const lineId = interruptionId(`${scene.id}.${statementIndex}`, interruptionIndex++);
+          const speech = await compileInterruption(say.text, expression, lineId, speaker, scene, statementIndex, context, groupStart, voiceSpeed);
           events.push(speech);
           groupEnd = Math.max(groupEnd, speech.end);
           continue;
         }
-        const speedMatch = expression.match(/^voice\.speed\(\s*([0-9.]+)\s*\)$/);
-        if (speedMatch) {
-          const value = Number(speedMatch[1]);
-          if (!(value > 0)) throw new Error(`compileEpisode: voice.speed must be positive in ${expression}`);
-          voiceSpeed = value;
+        const speed = inlineSpeed(expression);
+        if (speed !== undefined) {
+          voiceSpeed = speed;
           continue;
         }
         const pending = await makeCall(evaluateCall(context, expression), scene, lastSpeech, groupStart, sequence++, context, group.expressions.length > 1);
@@ -539,57 +563,28 @@ async function compileScene(
 }
 
 function splitDialogue(source: string): Array<{text: string} | ParsedGroup> {
-  // Depth- and quote-aware scan so brace groups may contain nested object
-  // literals (e.g. {...action.slam(a, b), durationSec: 1.2}).
   const result: Array<{text: string} | ParsedGroup> = [];
   let cursor = 0;
-  let i = 0;
-  while (i < source.length) {
-    if (source[i] !== "{") {
-      i++;
-      continue;
-    }
-    let depth = 0;
-    let quote: "'" | '"' | undefined;
-    let escaped = false;
-    let j = i;
-    for (; j < source.length; j++) {
-      const ch = source[j]!;
-      if (quote) {
-        if (escaped) escaped = false;
-        else if (ch === "\\") escaped = true;
-        else if (ch === quote) quote = undefined;
-      } else if (ch === "'" || ch === '"') quote = ch;
-      else if (ch === "{") depth++;
-      else if (ch === "}") {
-        depth--;
-        if (depth === 0) break;
-      }
-    }
-    if (j >= source.length) throw new Error("compileEpisode: unbalanced or nested brace group");
-    result.push({text: source.slice(cursor, i)});
-    const raw = source.slice(i + 1, j).trim();
+  const groups = scanInlineGroups(source);
+  if (!groups) throw new Error("compileEpisode: unbalanced or nested brace group");
+  for (const {start, end, raw} of groups) {
+    result.push({text: source.slice(cursor, start)});
     let expressions: string[];
     try {
       // Override groups (...call(args), key: value) stay one expression.
-      expressions = raw.startsWith("...") ? [raw] : splitExpressions(raw);
+      expressions = dialogueExpressions(raw);
     } catch (error) {
       throw new Error(`compileEpisode: invalid procedure group: ${raw} — ${(error as Error).message}`);
     }
     result.push({expressions, raw});
-    cursor = j + 1;
-    i = j + 1;
+    cursor = end;
   }
   result.push({text: source.slice(cursor)});
   return result;
 }
 
-/**
- * Evaluate one brace expression to an invocation descriptor plus the shim
- * ProcedureCall metadata downstream staging consumes (subject, namespace,
- * terminal, simple args).
- */
-function evaluateCall(context: CompileContext, expression: string): {descriptor: Invocation; call: ProcedureCall; declaredSec?: number} {
+/** Static call metadata for the compiler and occurrence audit. Never execute a plugin here. */
+export function describeInvocation(expression: string) {
   const trimmed = expression.trim();
   // Override form: {...category.terminal(args), durationSec: 1.2, mode: "nonblock"}
   // (the braces may be omitted inside a brace group). It evaluates as a real
@@ -609,6 +604,19 @@ function evaluateCall(context: CompileContext, expression: string): {descriptor:
   const segments = callee.split(".");
   if (segments.length !== 2) throw new Error(`compileEpisode: call must be category.terminal(...): ${expression}`);
   const [namespace, terminal] = segments as [string, string];
+  const call = shimCall(calleeSource, namespace, terminal);
+  call.raw = trimmed;
+  return {call, evalSource, calleeSource};
+}
+
+/**
+ * Evaluate one brace expression to an invocation descriptor plus the shim
+ * ProcedureCall metadata downstream staging consumes (subject, namespace,
+ * terminal, simple args).
+ */
+function evaluateCall(context: CompileContext, expression: string): {descriptor: Invocation; call: ProcedureCall; declaredSec?: number} {
+  const {call, evalSource, calleeSource} = describeInvocation(expression);
+  const {namespace, terminal} = call;
   assertCapabilityImplemented("intent", terminal, calleeSource);
   const plugin = context.plugins.find((candidate) => candidate.category === namespace);
   if (!plugin) throw new Error(`compileEpisode: unknown plugin category "${namespace}" in ${expression}`);
@@ -625,8 +633,6 @@ function evaluateCall(context: CompileContext, expression: string): {descriptor:
       declaredSec = typeof base.durationSec === "number" ? base.durationSec : undefined;
     }
   }
-  const call = shimCall(calleeSource, namespace, terminal);
-  call.raw = trimmed;
   return {descriptor: evaluated as unknown as Invocation, call, declaredSec};
 }
 
@@ -638,13 +644,23 @@ function shimCall(expression: string, namespace: string, terminal: string): Proc
   const match = expression.trim().match(/^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*\(([\s\S]*)\)$/);
   const argText = match ? match[1]!.trim() : "";
   const parts = argText ? splitExpressions(argText) : [];
-  if (parts.every((part) => SIMPLE_ARG.test(part))) {
-    for (const part of parts) {
-      if (/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(part)) args.push({kind: "number", value: Number(part)});
-      else if (part === "true" || part === "false") args.push({kind: "boolean", value: part === "true"});
-      else if (/^["']/.test(part)) args.push({kind: "string", value: part.slice(1, -1)});
-      else args.push({kind: "ref", value: part});
-    }
+  // Read each argument on its own. A single options object used to fail a
+  // WHOLE-LIST test (`parts.every(SIMPLE_ARG)`) and blank EVERY positional at
+  // once, so `action.mark(apprentice, ledger, {count: 4})` compiled as
+  // subject="action", args=[] — no actor, no target. bakeSceneMotor then found
+  // zero intents and returned undefined (motor/index.ts:2761), which is why a
+  // counted call never moved anybody.
+  //
+  // An options object is not a positional scalar: the call descriptor is
+  // already evaluated from source (evaluateCall/evaluateExpression), and a
+  // procedure that declares modifiers has them validated by the asset registry.
+  // Skipping it here loses nothing and keeps the positionals around it.
+  for (const part of parts) {
+    if (!SIMPLE_ARG.test(part)) continue;
+    if (/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(part)) args.push({kind: "number", value: Number(part)});
+    else if (part === "true" || part === "false") args.push({kind: "boolean", value: part === "true"});
+    else if (/^["']/.test(part)) args.push({kind: "string", value: part.slice(1, -1)});
+    else args.push({kind: "ref", value: part});
   }
   let subject = namespace;
   if (ACTOR_NAMESPACES.has(namespace)) {
@@ -694,35 +710,55 @@ async function makeCall(
 }
 
 async function compileInterruption(
-  sayMatch: RegExpMatchArray,
-  speaker: string,
+  text: string,
+  expression: string,
+  lineId: string,
+  subject: string,
   scene: NarrowEpisode["scenes"][number],
   statementIndex: number,
   context: CompileContext,
   start: number,
   speed: number,
 ): Promise<SpeechPerformanceEvent> {
-  void scene;
-  const subject = sayMatch[1]!;
-  const rawArgs = sayMatch[2]!.trim();
-  if (subject !== speaker) throw new Error(`compileEpisode: actor.say subject must be the statement actor in scene ${scene.id}`);
-  if (!/^"(?:\\.|[^"\\])*"$/.test(rawArgs) || Object.keys(rawArgs).length === 0) {
-    throw new Error(`compileEpisode: actor.say requires one quoted string`);
-  }
-  const text = JSON.parse(rawArgs.replace(/^"/, '"').replace(/"$/, '"').replace(/\n/g, "\\n")) as string;
   const timing = await resolveSpeechTiming(context.options.speechTimingProvider, {
     sceneId: scene.id,
     statementIndex,
-    lineId: `${scene.id}.${statementIndex}.interrupt`,
+    lineId,
     actor: subject,
     voice: context.assets.actors[subject]!.voice.ref,
     language: context.episode.episode.language,
     text,
-    sourceText: `${subject}.say(${rawArgs})`,
-    inlineTokens: [`${subject}.say(${rawArgs})`],
+    sourceText: expression,
+    inlineTokens: [expression],
     speed,
   });
   return {kind: "speech", subject, start: round(start), end: round(start + timing.durationSec), text, speed, ...(timing.boundaries ? {boundaries: timing.boundaries} : {}), interruption: true};
+}
+
+// Resolve subscriptions before flattening scenes. Motor beats are local to
+// the scene while track offsets are relative to the originating call.
+function resolveMotorSounds(scene: CompiledScene): void {
+  for (const lane of scene.performanceTracks) for (const call of lane.events) {
+    if (call.kind !== "call" || !call.tracks) continue;
+    call.tracks = call.tracks.map(raw => {
+      const track = raw as ProcedureTrack;
+      if (track.kind !== "sfx" || !track.events?.some(item => typeof item.onStrike === "string" || typeof item.onDrop === "string")) return raw;
+      return {...track, events: track.events.flatMap(item => {
+        if (typeof item.onDrop === "string") {
+          const {onDrop, ...sound} = item;
+          const from = Math.ceil(round((call.start - scene.start) * 24));
+          const frame = landingFrame(scene.motor, onDrop, from);
+          return frame === undefined ? [] : [{...sound, at: round(scene.start + frame / 24 - call.start)}];
+        }
+        if (typeof item.onStrike !== "string") return [item];
+        const {onStrike, ...sound} = item;
+        return (scene.motor?.events ?? []).flatMap(beat => {
+          const at = round(scene.start + beat.at - call.start);
+          return beat.kind === "projectile.struck" && beat.prop === onStrike && at >= 0 ? [{...sound, at}] : [];
+        });
+      })};
+    });
+  }
 }
 
 /**
@@ -850,6 +886,78 @@ function applyLifecycle(calls: PendingCall[], state: MutableState): void {
   }
 }
 
+/**
+ * Turn a gaze track's TARGET ID into a signed direction, using the scene's real
+ * staged positions. Only the compiler knows where the two bodies stand: a
+ * recipe body runs before staging exists, so `gaze.at(a, b)` can name the
+ * target but cannot say which way that is. Without this pass the gaze event
+ * carried no direction at all and every eyeline resolved to [0,0] — eyes ahead,
+ * and `gaze.at(a, b)` vs `gaze.at(b, a)` rendered identical frames.
+ *
+ * * The pupil is offset along the unit vector from the subject's eyes to the
+ * target's, scaled by the engine's own gaze range (±34 x, ±24 y in
+ * motor/actorPose.ts gazeDirection). No new constant: a target at eye level to
+ * the side is a full lock, which is what an eye does to look 90 degrees off
+ * camera. Actor eye height is the staged ground line minus EYE_HEIGHT_PX of the
+ * drawn body, so two actors staged on one line look level at each other.
+ *
+ * WHOSE eyes: only the track's own owner may be aimed. A recipe that writes a
+ * gaze track onto somebody else's id (`action.point(a, b)` writes one on `b`,
+ * `prop.handover(s, o, t)` writes one on `t`) is declaring a look for a body it
+ * does not speak for, and the vector it would get is measured from the
+ * DECLARER's position — an aim that belongs to nobody. Measured on
+ * `comedy-checkin` before this rule: `action.point(apprentice, master)` left
+ * `master` carrying `targetX: +34` toward himself, and `evaluate.ts:1433` then
+ * turned that into a receiver reaction on the wrong head. Such events are left
+ * unresolved (no targetX), which is what they meant.
+ *
+ * A self-aim (`target === owner`) is not an eyeline either and is skipped for
+ * the same reason.
+ */
+function resolveGazeGeometry(calls: readonly PendingCall[], staging: StagingResult): void {
+  const STAGE_WIDTH = 1920;
+  const STAGE_HEIGHT = 1080;
+  const EYE_HEIGHT_PX = 620;
+  const anchor = (id: string): [number, number] | undefined => {
+    const actor = staging.actors[id];
+    if (actor) return [actor.at[0] * STAGE_WIDTH, actor.at[1] * STAGE_HEIGHT - EYE_HEIGHT_PX * (actor.scale ?? 1)];
+    const object = staging.objects[id];
+    if (object) return [object.at[0] * STAGE_WIDTH, object.at[1] * STAGE_HEIGHT - EYE_HEIGHT_PX * 0.5 * (object.scale ?? 1)];
+    return undefined;
+  };
+  for (const pending of calls) {
+    const subject = pending.event.subject;
+    const from = anchor(subject);
+    if (!from) continue;
+    for (const track of pending.resolution.tracks ?? []) {
+      if (!isRecord(track) || track.kind !== "gaze" || !Array.isArray(track.events)) continue;
+      for (const item of track.events) {
+        if (!isRecord(item)) continue;
+        const value = isRecord(item.value) ? item.value : item;
+        const targetId = stringValue(value.target ?? track.target);
+        // "audience" is a camera-facing look, not a body in the scene.
+        if (!targetId || targetId === "audience") continue;
+        // Only the owner of the track may be aimed (see the note above), and an
+        // owner looking at itself is not an eyeline.
+        const owner = stringValue(("subject" in track ? track.subject : undefined) ?? track.target);
+        if (owner !== subject || owner === targetId) continue;
+        const to = anchor(targetId);
+        if (!to) continue;
+        const dx = to[0] - from[0];
+        const dy = to[1] - from[1];
+        const length = Math.hypot(dx, dy);
+        if (!(length > 0)) continue;
+        const gazeX = round((dx / length) * 34);
+        const gazeY = round((dy / length) * 24);
+        item.targetX = gazeX;
+        item.targetY = gazeY;
+        value.targetX = gazeX;
+        value.targetY = gazeY;
+      }
+    }
+  }
+}
+
 function bindingConstraints(pending: PendingCall, sceneId: string): BindingConstraint[] {
   const result: BindingConstraint[] = [];
   for (const track of pending.resolution.tracks ?? []) {
@@ -870,7 +978,9 @@ function bindingConstraints(pending: PendingCall, sceneId: string): BindingConst
 
 function buildTracks(events: readonly PerformanceEvent[], episode: NarrowEpisode): PerformanceTrack[] {
   const bySubject = new Map<string, PerformanceTrack>();
-  for (const actor of Object.keys(episode.actors)) bySubject.set(actor, {subject: actor, kind: "actor", events: []});
+  for (const [actor, {captionName}] of Object.entries(episode.actors)) {
+    bySubject.set(actor, {subject: actor, kind: "actor", events: [], ...(captionName ? {captionName} : {})});
+  }
   for (const event of events) {
     let track = bySubject.get(event.subject);
     if (!track) {
@@ -881,6 +991,58 @@ function buildTracks(events: readonly PerformanceEvent[], episode: NarrowEpisode
   }
   for (const track of bySubject.values()) track.events.sort((a, b) => a.start - b.start);
   return [...bySubject.values()];
+}
+
+/**
+ * Two `pose.orient` declarations that land on the SAME frame cannot both be
+ * honoured — a body has one orientation per frame — so the later one wins and
+ * the earlier one is dropped. That is correct as body state; the defect this
+ * reports is that it used to happen in SILENCE.
+ *
+ * `pose.orient` is `nonblock` (library/pose/orient/index.js): a line with no
+ * speech starts at the group start, exactly like the line above it, so the
+ * shape a screenwriter writes for "look at A, then at B" collapses onto one
+ * frame unless something blocking sits between the two lines. Measured on the
+ * bytes before this check (speech fixed at 0.5 s): `right` then `left` with no
+ * dialogue rendered only `left` and wrote nothing to stderr, while the same
+ * pair with a line of dialogue on each rendered both (f0 and f12).
+ *
+ * The frame index is the renderer's, not a second opinion: `evaluate.ts:1921`
+ * and `:2009` stamp a nested event at
+ * `round(event.start*fps) + round(item.at*fps)`. A check with its own rounding
+ * would report collisions the picture never has (and miss ones it does).
+ *
+ * Only DIFFERENT values collide; repeating one orientation is redundant, not a
+ * lost turn.
+ */
+function warnOrientationCollisions(sceneId: string, tracks: readonly PerformanceTrack[]): void {
+  const FPS = 24;
+  const seen = new Map<string, Map<number, string[]>>();
+  for (const track of tracks) {
+    for (const event of track.events) {
+      const startFrame = Math.round(Number(event.start ?? 0) * FPS);
+      const recipes = (event as {tracks?: Array<{kind?: string; events?: Array<Record<string, unknown>>}>}).tracks ?? [];
+      for (const recipe of recipes) {
+        if (recipe.kind !== "bone") continue;
+        for (const item of recipe.events ?? []) {
+          const value = (item.value ?? item) as {orientation?: unknown};
+          if (typeof value.orientation !== "string") continue;
+          const actor = track.subject;
+          const frame = startFrame + Math.round(Number(item.at ?? 0) * FPS);
+          if (!seen.has(actor)) seen.set(actor, new Map());
+          const frames = seen.get(actor)!;
+          if (!frames.has(frame)) frames.set(frame, []);
+          frames.get(frame)!.push(value.orientation);
+        }
+      }
+    }
+  }
+  for (const [actor, frames] of seen) {
+    for (const [frame, values] of frames) {
+      if (new Set(values).size < 2) continue;
+      process.stderr.write(`compileEpisode: warning: scene ${sceneId} actor ${actor} declares ${values.length} different pose.orient values on frame ${frame} (${values.join(" then ")}); a body has one orientation per frame, so only "${values.at(-1)}" takes effect. pose.orient does not advance time, so adjacent lines without speech land on the same frame — put a blocking beat (a line of dialogue or an action) between the turns, or the earlier one is lost.\n`);
+    }
+  }
 }
 
 function initialState(episode: NarrowEpisode): MutableState {
@@ -917,7 +1079,7 @@ interface StageSupport {
   x: [number, number];
   y: number;
   kind?: "hanging";
-  grip?: {x: [number, number]; y: number};
+  grip?: import("../schemas/libraryMeta").HangingGrip;
   rotationLimit?: {forward: number; back: number};
 }
 
@@ -927,7 +1089,7 @@ function setSupportSurfacesStagePx(locationWorld: NormalizedSetWorld | undefined
     return locationWorld.supports.map((surface) => ({
       name: surface.name, x: [surface.x[0] * 1920, surface.x[1] * 1920], y: surface.y * 1080,
       ...(surface.kind ? {kind: surface.kind} : {}),
-      ...(surface.grip ? {grip: {x: [surface.grip.x[0] * 1920, surface.grip.x[1] * 1920], y: surface.grip.y * 1080}} : {}),
+      ...(surface.grip ? {grip: {...surface.grip, x: [surface.grip.x[0] * 1920, surface.grip.x[1] * 1920], y: surface.grip.y * 1080}} : {}),
       ...(surface.rotationLimit ? {rotationLimit: surface.rotationLimit} : {}),
     }));
   }
@@ -955,7 +1117,7 @@ function propHangingSupports(staging: {objects?: Readonly<Record<string, {at: re
       supports.push({
         name: surface.name, owner: id, kind: "hanging",
         x: [worldX(surface.x[0]), worldX(surface.x[1])], y: worldY(surface.y),
-        grip: {x: [worldX(surface.grip.x[0]), worldX(surface.grip.x[1])], y: worldY(surface.grip.y)},
+        grip: {...surface.grip, x: [worldX(surface.grip.x[0]), worldX(surface.grip.x[1])], y: worldY(surface.grip.y)},
         rotationLimit: surface.rotationLimit,
       });
     }
@@ -971,6 +1133,18 @@ function resolveSupportSurfaces(
 ): void {
   const setSupports = setSupportSurfacesStagePx(setWorldFor(context, sceneLocation), context, sceneLocation);
   const objects: Record<string, {at: readonly [number, number]; scale: number; z?: number}> = {...(staging.objects ?? {})};
+  // Normalize prop scales from declared stage widths (data-driven sizing) FIRST.
+  // A prop used as an `on(X)` support must be measured with its DRAWN size:
+  // staging's 0.18/0.22/0.14 object scale is a placeholder, and reading it here
+  // put objects on a surface that does not exist on the drawn artwork. The desk
+  // declares stageWidth 560 over size 200 => 2.8; `on(desk)` used 0.18 and put
+  // the scroll 87*0.18 = 15.7 world px above the floor instead of 243.6.
+  for (const [id] of Object.entries(sceneObjects)) {
+    const staged = objects[id];
+    if (!staged) continue;
+    const decl = (context.assets.objects[id]?.resolved as {placement?: {size?: [number, number]; stageWidth?: number}} | undefined)?.placement;
+    if (decl?.size && decl.size[0] > 0) staged.scale = (decl.stageWidth ?? 320) / decl.size[0];
+  }
   for (const [id, placement] of Object.entries(sceneObjects)) {
     const match = (placement ?? "").match(/^on\(([a-z][a-z0-9_]*)\)$/);
     if (!match) continue;
@@ -1008,14 +1182,6 @@ function resolveSupportSurfaces(
     }
     staged.at = [xStage / 1920, yStage / 1080];
     staged.z = (staged.z ?? 35) + 1;
-  }
-  // Normalize prop scales from declared stage widths (data-driven sizing).
-  for (const [id, placement] of Object.entries(sceneObjects)) {
-    const staged = objects[id];
-    if (!staged) continue;
-    const resolved = context.assets.objects[id]?.resolved as {placement?: {size?: [number, number]; stageWidth?: number}} | undefined;
-    const decl = resolved?.placement;
-    if (decl?.size && decl.size[0] > 0) staged.scale = (decl.stageWidth ?? 320) / decl.size[0];
   }
 }
 

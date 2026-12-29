@@ -1,0 +1,6 @@
+{
+  "source":"scene.svg", "coordinateSpace":"1920x1080",
+  "layers":["wood",{"id":"stock","foreground":true}],
+  "safeActorArea":{"x":220,"y":180,"width":1480,"height":720},
+  "provenance":{"artwork":"Original counter insert, hand-drawn vector stock based on this repository's thermos.","license":"Repository license","styleAnchor":"Canteen M3, muted teal and terracotta."}
+}

@@ -1,0 +1,56 @@
+episode:
+  id: comedy_checkin_comedy_checkin_2shot
+  title: 师父的原则（喜剧试作）— 双人景草稿
+  language: zh-CN
+actors:
+  apprentice: {use: figure/athlete_a, voice: voice/zh/awei}
+  master: {use: figure/lin_b_draft, voice: voice/zh/aqiang}
+locations:
+  courtyard: {use: set/qingyun_courtyard}
+objects:
+  # 操作对象：场地上摆着一卷“规矩卷轴”（复用已有道具 prop/scroll，无新增资产）。
+  # Pinned to the contact-box centre this rendition was baked against (#910).
+  ledger: {use: prop/scroll, anchor: [95, 63.5]}
+scenes:
+  - id: loophole
+    location: courtyard
+    actors:
+      apprentice: {facing: master}
+      master: {facing: apprentice}
+    objects:
+      ledger: center
+    script:
+      # 炫耀：全身景，右臂单向伸出指向师父（point）。
+      - apprentice: '{camera.cut(), {...action.point(apprentice, master), durationSec: 2.6, mode: "nonblock"}, {...emotion.proud(apprentice), mode: "nonblock"}}师父，我一晚上，涨了三十年修为！'
+      - master: '{camera.cut(master, 1.7), {...emotion.shocked(master), mode: "nonblock"}}你昨天才入门！'
+      # 揭秘（位置不动）：镜头直接切到卷轴本身，把「签到哪里」立住。
+      # 切到道具走的是 engine 既有通道：camera.cut(<prop>, {shot, zoom}) →
+      # evaluate.ts cutSubject/pushSubject 解析 prop id，horizontal="self" 时
+      # 不用双人包围盒（evaluate.ts:357），containCamera 只按道具自身高度封顶
+      # ⇒ 3.6 的请求值不会被压回全身景（720/(149.49+48)=3.645）。
+      # zoom 3.6 下 1280x720 里一页卷轴约 399x359 px、一道刻痕约 22 px 宽；
+      # 留在全身景（=0.667）时一道刻痕只有 6 px。
+      # 刻痕必须与这句台词同组（inline）：独立成句会把 cursor 推到句尾 7.485s，
+      # 那一刻正好切到师父特写，刻痕全在画外（我实测过 land2.mp4）。
+      # 一次调用 count:8 就地按 0.22s 错开（4.55-6.31s），只解一个 marker；
+      # 本集 inlineEvents 为 0，多条独立调用会全回落到句首第一个边界
+      # （compiler/index.ts:785）。8 道也正好铺满这个插入镜头，不留静止空档。
+      # dismiss/secretive 不放进这一句：插入镜头取景 x 782..1138 世界像素，
+      # 徒弟在 x 672 ⇒ 他的任何手势/表情在这一镜里都看不见，写了也是死代码；
+      # 「他在签」只由刻痕承担。
+      - apprentice: '{camera.cut(ledger, {shot: "close", zoom: 3.6}), {...action.mark(apprentice, ledger, {count: 8}), mode: "nonblock"}}我把每日签到，改成每秒签到了。'
+      # 反转：师父先怀疑、掐下巴琢琢（think），再报那句斥责。
+      # 这里原来还有一句 point(apprentice, ledger)：实测手臂骨长够不到卷轴
+      # （肩到 touch box 最近点 343.4 px，臂+掌 145.5 px，差 197.9 px），
+      # 而且它落在 7.485s 起的师父特写里，观众看不到 ⇒ 已删除；
+      # 「他在签」由插入镜头里的刻痕本身承担，不再用一只够不到的手冒充。
+      - master: '{camera.cut(master, {shot: "close", zoom: 2.7}), {...emotion.skeptical(master), mode: "nonblock"}, {...action.think(master), mode: "nonblock"}}……这等歪门邪道……'
+      # 反转落地：师父伸手一指徒弟（point，不是抬手）。
+      # DRAFT: was camera.cut(master, close 2.7) while pointing at the apprentice,
+      # so the gesture aimed outside the frame. Two-shot instead.
+      - master: '{camera.cut(), {...emotion.excited(master), mode: "nonblock"}, {...action.point(master, apprentice), mode: "nonblock"}}那……教为师一下。'
+      # DRAFT: the reaction used to own 0.55 s before the film ended, so a 0.5 s
+      # `shocked` was cut mid-expression. Shock first, then embarrassment (he is
+      # the loser of the exchange), then one silent ellipsis beat to read it.
+      - apprentice: '{camera.cut(apprentice, {shot: "close", zoom: 2.0}), {...emotion.shocked(apprentice), mode: "nonblock"}}…'
+      - apprentice: '{...emotion.embarrassed(apprentice), mode: "nonblock"}……'

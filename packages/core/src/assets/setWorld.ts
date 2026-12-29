@@ -95,9 +95,12 @@ export function normalizeSetWorld(input: SetWorldInput): NormalizedSetWorld {
       foreground: layer.foreground,
       ...(layer.blend === "normal" ? {} : {blend: layer.blend}),
       ...(layer.opacity === 1 ? {} : {opacity: layer.opacity}),
+      ...(layer.offsetX ? {offsetX: layer.offsetX} : {}),
       ...(layer.depth === undefined ? {} : {depth: layer.depth}),
     };
   });
+  const standing = parsed.supports.filter(surface => surface.actorScale !== undefined);
+  if (standing.length > 1 || standing[0]?.kind !== undefined) throw new Error("actorScale requires a single flat standing support");
   const supports = parsed.supports.map((surface) => {
     if (surface.x[0] > surface.x[1]) throw new Error(`support "${surface.name}" x range must be [min, max]`);
     const paintedTop = svgElementAttribute(sceneSvg, surface.paint, "data-support-top");
@@ -109,10 +112,11 @@ export function normalizeSetWorld(input: SetWorldInput): NormalizedSetWorld {
     return {
       name: surface.name,
       x: [surface.x[0] / width, surface.x[1] / width] as [number, number],
+      ...(surface.actorScale === undefined ? {} : {actorScale: surface.actorScale}),
       y: surface.y / height,
       ...(surface.kind === undefined ? {} : {
         kind: surface.kind,
-        grip: {x: [surface.grip!.x[0] / width, surface.grip!.x[1] / width] as [number, number], y: surface.grip!.y / height},
+        grip: {...surface.grip!, x: [surface.grip!.x[0] / width, surface.grip!.x[1] / width] as [number, number], y: surface.grip!.y / height},
         rotationLimit: surface.rotationLimit!,
       }),
     };

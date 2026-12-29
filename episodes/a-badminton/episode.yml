@@ -53,8 +53,11 @@ locations:
     use: set/badminton_hall
 
 objects:
+  # Pinned to the contact-box centre this rendition was baked against (#910),
+  # exactly as `a-rally` pins its own shuttle.
   shuttle:
     use: prop/shuttle
+    anchor: [100, 79]
   racket:
     use: prop/racket
 

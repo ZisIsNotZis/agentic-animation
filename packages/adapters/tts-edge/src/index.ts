@@ -157,6 +157,7 @@ export async function retryEdgeRequest(
       if (attempt > 0) process.stderr.write(`tts:edge — request succeeded after ${attempt} retry(ies)\n`);
       return;
     } catch (err) {
+      if (attempt >= 7) throw new Error(`tts:edge — failed after 8 attempts: ${(err as Error).message?.split("\n")[0] ?? "unknown"}`, {cause: err});
       const delay = Math.min(8000, 500 * 2 ** attempt);
       process.stderr.write(`tts:edge — request failed (attempt ${attempt + 1}): ${(err as Error).message?.split("\n")[0] ?? "unknown"}; retrying in ${Math.round(delay)}ms\n`);
       await wait(delay);
@@ -171,7 +172,7 @@ async function synthesizeEdge(req: SynthesisRequest, subtitlePath?: string): Pro
   const args = edgeVoiceArgs(req, mp3);
   if (subtitlePath) args.push("--write-subtitles", subtitlePath);
   // Use --rate=value: argparse otherwise treats a leading '+' as a new flag.
-  await retryEdgeRequest(() => execa("edge-tts", args));
+  await retryEdgeRequest(() => execa("edge-tts", args, {timeout: 30_000}));
   await execa("ffmpeg", ["-y", "-v", "error", "-i", mp3, "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", req.outPath]);
   const { stdout } = await execa("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", req.outPath]);
   return { path: req.outPath, durationSec: Number(stdout.trim()) };

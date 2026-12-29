@@ -17,6 +17,7 @@ export interface ReachInput {
   scale: number;
   motor?: boolean;
   reach?: [number, number];
+  chin?: boolean;
   /** Facing already resolved by the evaluator (motor bake or heuristic). */
   facing?: 1 | -1;
   flip?: boolean;
@@ -134,7 +135,7 @@ export function solveArmOntoReach(actor: ReachInput, side: ReachSide): {
       foreDir,
     },
     1,
-    bendSide,
+    actor.chin && side === "r" ? 1 : bendSide,
   );
   const arm = {upper: ik.upper, lower: ik.lower, hand: (actor.contact ? "fist" : "rest") as "rest" | "fist"};
   return {arm, torsoTiltBoost: dir * 6, target: design, flipped, waistPitch};

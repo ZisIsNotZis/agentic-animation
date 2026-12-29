@@ -1,0 +1,53 @@
+episode:
+  id: resale
+  title: 现捡现卖
+  language: zh-CN
+
+
+actors:
+  lin:
+    use: figure/finder
+    voice: voice/zh/lin
+    captionName: 红衣人
+  awei:
+    use: figure/lin_b_draft
+    voice: voice/zh/awei
+    captionName: 店员
+
+locations:
+  stock: {use: set/resale_stock}
+  canteen:
+    use: set/canteen_counter_m3
+
+objects:
+  thermos:
+    use: prop/thermos
+
+scenes:
+  - id: props
+    location: canteen
+    actors:
+      lin: {facing: awei}
+      awei: {facing: lin}
+    objects:
+      thermos: held-by(awei)
+    script:
+      - awei: "{camera.cut(lin, 0.86)}…"
+      - awei: '{...movement.to(lin, thermos), mode: "nonblock"}{sound.drop(thermos)}{...prop.release(awei, thermos), mode: "nonblock"}…'
+      - lin: "{camera.cut(lin, 0.86), prop.pickup(lin, thermos)}你的保温杯，掉地上了，捡到了。"
+      - lin: "{camera.cut(lin, 1.24), prop.handover(lin, thermos, awei)}给。"
+      - awei: "{...prop.putdown(awei, thermos), settle: 1}谢了，放柜台上。"
+  - id: truth
+    location: stock
+    actors:
+      awei: {facing: audience}
+    objects: {}
+    script:
+      - awei: '{...sound.till(), mode: "nonblock"}………'
+  - id: reaction
+    location: canteen
+    actors:
+      lin: {facing: audience}
+    objects: {}
+    script:
+      - lin: '{camera.cut(lin, {shot: "close", zoom: 2.6}), sound.double_take(), emotion.shocked(lin), {...action.blink(lin), durationSec: 0.21}}{{...emotion.embarrassed(lin), mode: "nonblock"}}………'

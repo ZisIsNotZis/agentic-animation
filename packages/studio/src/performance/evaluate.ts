@@ -138,6 +138,8 @@ const FIGURE_HEAD_SHARE = 1 - 265.44 / 720;
  * and the move reads as accidental scaling rather than camerawork.
  */
 interface PushSubject {
+  /** An explicit edit may isolate a person; their own head owns framing. */
+  isolated?: boolean;
   /** Vertical centre of the framed band, and the band itself (world y). */
   centre: [number, number];
   band: [number, number];
@@ -337,9 +339,22 @@ function framedCentreY(
   // and the pair keeps its room: the head rule is for object inserts, where a
   // partly visible head reads as a mistake. Applying it to a person shot pushed
   // the frame down past the collar and produced headless dialogue shots.
-  if (subject.horizontal === "pair") return centreY;
+  if (subject.horizontal === "pair" || subject.isolated) return centreY;
   const viewportHeight = video.height / zoom;
-  return clearOfHeads(centreY - viewportHeight / 2, actors.map(actorHeadBand), viewportHeight, 24) + viewportHeight / 2;
+  const [bandTop, bandBottom] = subject.band;
+  // The head rule may move the frame, but never off its own subject: a shift
+  // that clears a drawn head by cutting the framed object out of the shot is a
+  // worse mistake than the sliced head it avoided. `on(<prop>)` made that
+  // reachable — a scroll on a desk sits high, the nearest head-free placement is
+  // the one BELOW the standing figure's head, and the page ended up wholly above
+  // the frame while the camera looked at empty room (frame y 351.6..551.6 vs a
+  // page band of 298.1..447.6). The unshifted placement is kept instead, which
+  // is the same contract clearOfHeads already uses when no shift inside the
+  // painted stage works.
+  const keepsSubject = (candidate: number) => bandTop >= candidate - 1 && bandBottom <= candidate + viewportHeight + 1;
+  const shifted = clearOfHeads(centreY - viewportHeight / 2, actors.map(actorHeadBand), viewportHeight, 24);
+  if (!keepsSubject(shifted)) return centreY;
+  return shifted + viewportHeight / 2;
 }
 
 function fitPushCamera(
@@ -465,7 +480,9 @@ function containCamera(
   // slice a drawn head: the placement moves to the nearer side that clears every
   // head, chosen from the placements the painted stage allows.
   const stagedY = Math.min(Math.max(y, 0), Math.max(0, CANVAS.height - viewportHeight));
-  const framedY = band && !subject?.follow ? clearOfHeads(stagedY, visible.map(actorHeadBand), viewportHeight, margin) : y;
+  const framedY = band && !subject?.follow
+    ? framedCentreY(stagedY + viewportHeight / 2, zoom, visible, subject, video) - viewportHeight / 2
+    : y;
   // The viewport must stay inside the painted stage: with zoom at the stage
   // fit the whole canvas fills the frame, so any stage-boundary-crossing
   // offset would expose the episode background as black bands.
@@ -538,12 +555,13 @@ function cameraKeyFromEvent(
   const value = cameraKeyValue(event);
   const operation = value.operation;
   const zoom = typeof value.zoom === "number" ? value.zoom : typeof value.z === "number" ? value.z : undefined;
-  const subject = pushSubject(value.target, actors, props);
+  const originalSubject = pushSubject(value.target, actors, props);
+  const subject = operation === "cut" ? cutSubject(value, actors, props) : originalSubject;
   const target = cameraTargetPoint(subject, [previous.x, previous.y]);
-  const nextZoom = zoom === undefined ? previous.z : zoom;
+  const nextZoom = zoom === undefined ? operation === "cut" && !subject ? composition.z : previous.z : zoom;
   // PerformanceFrame applies `translate(-x, -y) scale(z)`, so x/y are world
   // offsets, not already-scaled pixel translations.
-  const fitted = operation === "push" || (operation === "hold" && typeof value.target === "string")
+  const fitted = operation === "push" || (operation === "cut" && subject) || (operation === "hold" && typeof value.target === "string")
     ? fitPushCamera(target, subject, actors, nextZoom, viewport)
     : undefined;
   const centeredX = (fitted?.center[0] ?? target[0]) - viewport.width / (2 * (fitted?.zoom ?? nextZoom));
@@ -553,9 +571,10 @@ function cameraKeyFromEvent(
   // Semantic camera recipes carry placeholder x/y=0. A push must center its
   // target before zooming; treating those placeholders as literal coordinates
   // scales the world around its top-left corner and can crop the other actor.
-  const targetPush = operation === "push" || (operation === "hold" && typeof value.target === "string");
-  const x = targetPush ? centeredX : typeof value.x === "number" ? value.x : operation === "pull" ? composition.x : previous.x;
-  const y = targetPush ? centeredY : typeof value.y === "number" ? value.y : operation === "pull" ? composition.y : previous.y;
+  const targetPush = operation === "push" || (operation === "cut" && subject) || (operation === "hold" && typeof value.target === "string");
+  const restore = operation === "pull" || operation === "cut";
+  const x = targetPush ? centeredX : typeof value.x === "number" ? value.x : restore ? composition.x : previous.x;
+  const y = targetPush ? centeredY : typeof value.y === "number" ? value.y : restore ? composition.y : previous.y;
   return {frame: trackEventStart(event), x, y, z: fitted?.zoom ?? nextZoom, rotation: numberOr(value.rotation as number | undefined, previous.rotation), ease: event.ease ?? value.ease as PerformanceCameraKey["ease"]};
 }
 
@@ -569,14 +588,15 @@ function shotSubjectAt(
   frame: number,
   follow?: FollowProbe,
 ): PushSubject | undefined {
-  const events = tracks.filter((track) => track.kind === "camera")
-    .flatMap((track) => track.events)
-    .sort((a, b) => trackEventStart(a) - trackEventStart(b));
+  const events = cameraEventsAt(tracks, frame);
   let found: PushSubject | undefined;
   for (const event of events) {
     if (trackEventStart(event) > frame) break;
     const value = cameraKeyValue(event);
-    if (value.operation === "pull") found = undefined;
+    if (value.operation === "cut") {
+      found = cutSubject(value, actors, props);
+    }
+    else if (value.operation === "pull") found = undefined;
     else if (value.operation === "follow") {
       found = (typeof value.target === "string" ? follow?.(value.target, frame) : undefined) ?? found;
     }    else if (value.operation === "push" || value.operation === "hold") {
@@ -586,6 +606,30 @@ function shotSubjectAt(
   return found;
 }
 
+/** A recipe track is one invocation's edit ownership boundary. A cut cancels
+ * its predecessor's pending terminal keys, not a separately authored later call. */
+function cameraEventsAt(tracks: readonly EvaluatedTrack[], frame: number): PerformanceTrackEvent[] {
+  const owned = tracks.filter(track => track.kind === "camera").flatMap((track, owner) => {
+    const begin = Math.min(...track.events.map(trackEventStart));
+    return track.events.map(event => ({event, owner, begin}));
+  });
+  const cuts = owned.filter(({event}) => cameraKeyValue(event).operation === "cut" && trackEventStart(event) <= frame);
+  return owned.filter(({event, owner, begin}) => {
+    if (cameraKeyValue(event).operation === "cut") return trackEventStart(event) <= frame;
+    return !cuts.some(cut => (begin < trackEventStart(cut.event) ||
+      (begin === trackEventStart(cut.event) && owner < cut.owner)) && trackEventStart(event) >= trackEventStart(cut.event));
+  }).map(({event}) => event).sort((a, b) => trackEventStart(a) - trackEventStart(b));
+}
+
+function cutSubject(value: UnknownRecord, actors: readonly EvaluatedActor[], props: readonly EvaluatedProp[]): PushSubject | undefined {
+  const subject = pushSubject(value.target, actors, props);
+  if (!subject) return undefined;
+  const actor = actors.find(actor => actor.id === value.target && actor.present);
+  if (actor && value.shot === "pair") return subject;
+  const band = actor && value.shot === "close" ? actorHeadBand(actor) : subject.band;
+  return {...subject, band, centre: [subject.centre[0], (band[0] + band[1]) / 2], horizontal: "self", isolated: Boolean(actor)};
+}
+
 function cameraKeysFromTracks(
   tracks: readonly EvaluatedTrack[],
   actors: readonly EvaluatedActor[],
@@ -593,10 +637,16 @@ function cameraKeysFromTracks(
   composition: EvaluatedCamera,
   video: {width: number; height: number; fps: number},
   follow?: FollowProbe,
+  sampleFrame = Number.POSITIVE_INFINITY,
+  sceneCompositions: readonly PerformanceCameraKey[] = [],
 ): PerformanceCameraKey[] {
-  const events = tracks.filter((track) => track.kind === "camera").flatMap((track) => track.events).sort((a, b) => trackEventStart(a) - trackEventStart(b));
+  const events = cameraEventsAt(tracks, sampleFrame);
   let previous = composition;
-  return events.flatMap((event) => {
+  let keys: PerformanceCameraKey[] = [];
+  for (const event of events) {
+    // An edit takes effect only when reached. Keeping future cuts out preserves
+    // the complete preceding move, including its original easing and endpoint.
+    if (cameraKeyValue(event).operation === "cut" && trackEventStart(event) > sampleFrame) continue;
     const start = previous;
     if (cameraKeyValue(event).operation === "follow") {
       const window = followWindowKeys(event, follow, video);
@@ -604,17 +654,28 @@ function cameraKeysFromTracks(
       if (last) previous = {x: last.x ?? previous.x, y: last.y ?? previous.y, z: last.z ?? previous.z, rotation: last.rotation ?? previous.rotation};
       // An unresolvable target holds the shot where it was: a follow that
       // cannot see its subject must not drag the camera to the stage origin.
-      return window;
+      keys.push(...window);
+      continue;
     }
-    const key = cameraKeyFromEvent(event, actors, props, previous, composition, video);
     const value = cameraKeyValue(event);
+    const established = value.operation === "cut"
+      ? interpolateCamera(sceneCompositions.filter(key => frameOf(key) <= trackEventStart(event)), trackEventStart(event))
+      : composition;
+    const key = cameraKeyFromEvent(event, actors, props, previous, established, video);
     const semantic = value.operation === "push" || value.operation === "pull" || typeof value.zoom === "number";
     const end = trackEventEnd(event, trackEventStart(event));
     previous = {x: key.x ?? previous.x, y: key.y ?? previous.y, z: key.z ?? previous.z, rotation: key.rotation ?? previous.rotation};
-    return semantic && end > trackEventStart(event)
+    if (value.operation === "cut") {
+      const frame = trackEventStart(event);
+      keys = keys.filter(previousKey => frameOf(previousKey) < frame);
+      keys.push(key);
+      continue;
+    }
+    keys.push(...(semantic && end > trackEventStart(event)
       ? [{frame: trackEventStart(event), x: start.x, y: start.y, z: start.z, rotation: start.rotation, ease: event.ease}, {...key, frame: end}]
-      : [key];
-  });
+      : [key]));
+  }
+  return keys;
 }
 
 function targetPoint(target: unknown, manifest: PerformanceManifest, fallback: [number, number]): [number, number] | undefined {
@@ -907,6 +968,7 @@ function actorState(
   manifest: PerformanceManifest,
   frame: number,
   extraTracks: readonly PerformanceGenericTrack[] = [],
+  sceneStart = 0,
 ): EvaluatedActor {
   const placement = placementAt(actor, manifest, frame);
   const visual = actor.visual;
@@ -915,6 +977,24 @@ function actorState(
   const present = latestAt(actor.presentTrack, frame)?.present;
   const pose = latestAt(actor.poseTrack, frame)?.value;
   const tracks = evaluateTracks([...(actor.tracks ?? []), ...extraTracks], frame);
+  // Extend the actor's aim only. The global cue still times a brief listener response.
+  const looks = tracks.filter(track => track.kind === "gaze").flatMap(track => track.events);
+  const started = looks.filter(event => {
+    const start = trackEventStart(event);
+    return start >= sceneStart && start <= frame;
+  }).sort((a, b) => trackEventStart(b) - trackEventStart(a));
+  const latest = started[0]?.frame;
+  const previous = started.find(event => event.frame !== latest);
+  const prior = previous && eventValue(previous);
+  for (const event of looks) {
+    const aim = eventValue(event);
+    if (aim.persistent !== true) continue;
+    event.active = latest !== undefined && event.frame === latest;
+    if (event.active && prior?.persistent === true && previous?.progress === 1 &&
+        aim.target === prior.target && aim.targetX === prior.targetX && aim.targetY === prior.targetY) {
+      event.progress = 1;
+    }
+  }
   const lifecycle = tracks
     .filter((track) => track.kind === "lifecycle")
     .flatMap((track) => track.events)
@@ -1049,12 +1129,26 @@ function propState(
   prop: PerformanceProp,
   actors: Map<string, EvaluatedActor>,
   frame: number,
-  context?: {actorAtFrame?: (actorId: string, at: number) => EvaluatedActor | undefined; motorPropFrame?: {x?: number; y?: number; falling?: boolean; rotation?: number}},
+  context?: {actorAtFrame?: (actorId: string, at: number) => EvaluatedActor | undefined; motorPropFrame?: {x?: number; y?: number; falling?: boolean; rotation?: number; tea?: EvaluatedProp["tea"]}},
 ): EvaluatedProp {
   // Motor authority: when the motor simulation owns this prop, its baked
   // frame IS the position — the binding interpolation below never runs.
   if (context?.motorPropFrame && typeof context.motorPropFrame.x === "number") {
-    return projectedProp(prop, {x: context.motorPropFrame.x, y: context.motorPropFrame.y ?? stagedPropPosition(prop, frame).y, rotation: context.motorPropFrame.rotation ?? 0, scale: 1}, evaluateTracks(prop.tracks, frame));
+    const projected = projectedProp(prop, {x: context.motorPropFrame.x, y: context.motorPropFrame.y ?? stagedPropPosition(prop, frame).y, rotation: context.motorPropFrame.rotation ?? 0, scale: prop.scale ?? 1}, evaluateTracks(prop.tracks, frame));
+    // The free projectile passes in front of the rear player's arm, below
+    // the separate contact-hand pass. Count actors, not duplicated tracks.
+    if (context.motorPropFrame.falling) {
+      const players = [...actors.values()].filter(actor => actor.present && actor.artwork &&
+        actor.tracks.some(track => track.kind === "motor" && track.events.some(event => {
+          const cue = eventValue(event);
+          return event.active && cue.intent === "push" && cue.target === prop.id;
+        })));
+      if (players.length >= 2 && projected.z > 0) {
+        const rear = Math.min(...players.map(actor => actor.z));
+        if (rear > projected.z) return {...projected, z: rear};
+      }
+    }
+    return context.motorPropFrame.tea ? {...projected, tea:context.motorPropFrame.tea} : projected;
   }
   const stagedNow = stagedPropPosition(prop, frame);
   const tracks = evaluateTracks(prop.tracks, frame);
@@ -1118,8 +1212,41 @@ function projectedProp(prop: PerformanceProp, pos: {x: number; y: number; rotati
     // object on its silhouette, not on the element's nominal size box.
     ...(prop.body === undefined ? {} : {body: prop.body}),
     ...(prop.src === undefined ? {} : {src: prop.src}),
+    ...marksOf(tracks),
     tracks,
   };
+}
+
+/**
+ * How many marks this prop carries at the evaluated frame.
+ *
+ * An `action.mark` call emits one `object` track event on the prop's own id, so
+ * a prop shows every mark whose event has STARTED by this frame — active now,
+ * or already finished (progress 1). A mark never rubs itself out.
+ *
+ * Counted rather than tracked: each procedure invocation runs against a fresh
+ * `world`, so a running counter inside the procedure would reset on mark two.
+ * Reading the compiled events is also what makes the stream seek-safe — any
+ * frame can be evaluated on its own, with no dependence on render order.
+ */
+function marksOf(tracks: EvaluatedTrack[]): Pick<EvaluatedProp, "marks" | "checkIn"> {
+  let count = 0;
+  let latest = -Infinity;
+  let kind: unknown;
+  for (const track of tracks) {
+    if (track.kind !== "object") continue;
+    for (const item of track.events) {
+      const event = eventValue(item);
+      if (event.operation !== "mark" || !(item.active || item.progress >= 1)) continue;
+      count++;
+      if ((item.frame ?? 0) >= latest) {
+        latest = item.frame ?? 0;
+        kind = event.mark;
+      }
+    }
+  }
+  if (kind === "daily" || kind === "perSecond") return {marks: count, checkIn: kind};
+  return count ? {marks: count} : {};
 }
 
 /** Hand world position for a holder evaluated at an arbitrary frame. */
@@ -1291,6 +1418,115 @@ function tracksForSubject(tracks: readonly PerformanceGenericTrack[], subject: s
   return tracks.filter((track) => track.subject === subject || track.target === subject);
 }
 
+/** How far the RECEIVER of an eyeline turns its own head back (degrees). The
+ *  looker's share is 6.0 deg at a full +-34 lock (GAZE_HEAD_TILT_PER_UNIT), and
+ *  #1180 measured 6.57 deg as the point where a turn stops reading as an aim and
+ *  starts reading as a head pose. A reaction is the smaller claim of the two: it
+ *  is an answer, not a bid, so it gets 60% of that budget -- 3.6 deg, the 3.28
+ *  deg floor from that same measurement plus room for the staged difference
+ *  between two bodies. It must stay under the looker's own share, otherwise the
+ *  person being looked at reads as the one doing the looking. */
+const RECEIVER_TURN_DEG = 3.6;
+/** Exported for the guard: the budget is a design claim, and a test that cannot
+ *  see the constant cannot defend it. */
+export const RECEIVER_REACTION_BUDGET_DEG = RECEIVER_TURN_DEG;
+
+/**
+ * The person being looked at turns back -- and only because somebody named
+ * them.
+ *
+ * The rule, in one sentence: **whoever a live eyeline is aimed at, and only
+ * them, answers by turning a small share of their own attention toward the
+ * one looking; an actor who already has an eyeline of their own keeps it, and
+ * an actor nobody is looking at does not move at all.**
+ *
+ * Why a second pass here and not a motor term: "being looked at" is a fact
+ * about two bodies. The motor is handed one actor's tracks and cannot see the
+ * pair; the compiler knows the pair but runs before staging exists, which is
+ * why it resolves `targetX` at all. This pass runs after placement, so the
+ * direction is measured between the two drawn bodies instead of copied from a
+ * sign.
+ *
+ * What it deliberately does NOT do: no expression, no arms, no torso, no new
+ * bone. One gaze track on the receiver, whose head share is the existing
+ * GAZE_HEAD_TILT_PER_UNIT path with the existing #1207 ownership rule and the
+ * existing pupil clamp. Bounded by RECEIVER_TURN_DEG, which is below every
+ * other head claim in the engine.
+ */
+function applyReceiverReactions(
+  actors: readonly EvaluatedActor[],
+  tracks: readonly EvaluatedTrack[],
+  frame: number,
+): EvaluatedActor[] {
+  if (actors.length < 2) return [...actors];
+  const byId = new Map(actors.map((actor) => [actor.id, actor]));
+  // Who is named by whose live eyeline, on THIS frame, and over what window.
+  const addressed = new Map<string, {looker: string; start: number; end: number}>();
+  for (const track of tracks) {
+    if (track.kind !== "gaze") continue;
+    for (const event of track.events) {
+      if (!event.active) continue;
+      const value = eventValue(event);
+      const targetId = typeof value.target === "string" ? value.target : undefined;
+      if (!targetId || targetId === "audience") continue;
+      const looker = track.subject ?? track.target;
+      if (typeof looker !== "string" || looker === targetId) continue;
+      if (!byId.has(looker) || !byId.has(targetId)) continue;
+      // An eyeline with no resolved direction is not an aim at anybody; the
+      // compiler writes targetX only where it could stand the two bodies.
+      if (!Number.isFinite(Number(value.targetX ?? event.targetX))) continue;
+      // The reaction shares the looker's OWN eyeline window, so the answer
+      // eases in on the same curve the look is drawn on instead of popping.
+      const start = trackEventStart(event);
+      const end = trackEventEnd(event, start);
+      if (end <= start) continue;
+      // First looker to name this actor owns the reaction for this frame.
+      if (!addressed.has(targetId)) addressed.set(targetId, {looker, start, end});
+    }
+  }
+  if (!addressed.size) return [...actors];
+  return actors.map((actor) => {
+    const claim = addressed.get(actor.id);
+    if (!claim) return actor;
+    const lookerId = claim.looker;
+    // Someone who is already looking at something answers with their own
+    // eyeline; a reaction is the absence of a claim, never a claim that wins.
+    if (actor.tracks.some((track) => track.kind === "gaze" &&
+      track.events.some((event) => event.active &&
+        Number.isFinite(Number((eventValue(event)).targetX))))) return actor;
+    const looker = byId.get(lookerId)!;
+    const dx = looker.x - actor.x;
+    if (Math.abs(dx) < 1) return actor;
+    // The receiver answers along the line between the drawn bodies, scaled to
+    // the engine's own gaze range (compiler/index.ts resolveGazeGeometry uses
+    // the same +-34 / +-24), so "left of me" means the same thing to both.
+    const unit = Math.sign(dx) * (RECEIVER_TURN_DEG / 6) * 34;
+    return {
+      ...actor,
+      tracks: [...actor.tracks, {
+        kind: "gaze" as const,
+        target: actor.id,
+        events: [{
+          frame: claim.start,
+          endFrame: claim.end,
+          progress: clamp01((frame - claim.start) / Math.max(1, claim.end - claim.start)),
+          active: true,
+          phase: "answer",
+          // A marker no authored recipe uses, so audits can tell this track
+          // apart from a script that happens to say "answer" (bailan-system
+          // has an authored `phase: "answer"` bone beat -- my first audit
+          // counted it as a reaction and reported 900/900 frames).
+          receiverReaction: true,
+          target: lookerId,
+          targetX: unit,
+          targetY: 0,
+          value: {phase: "answer", receiverReaction: true, target: lookerId, targetX: unit, targetY: 0},
+        }],
+      }],
+    };
+  });
+}
+
 function applyManifestConstraints(
   props: EvaluatedProp[],
   constraints: PerformanceConstraint[] | undefined,
@@ -1444,40 +1680,35 @@ export function evaluatePerformance(manifest: PerformanceManifest, frame: number
   const normalized = normalizePerformanceManifest({ ...manifest, timebase: manifest.timebase ?? "seconds" });
   const safeFrame = Number.isFinite(frame) ? Math.max(0, Math.floor(frame)) : 0;
   const tracks = (normalized.tracks ?? []).flatMap((track) => evaluateTracks([track], safeFrame));
-  const rawActors = (normalized.actors ?? []).map((actor) => actorState(actor, normalized, safeFrame, tracksForSubject(tracks, actor.id)));
-  // Motor-driven actors follow baked trajectories exactly (docs/8_MOTOR.md):
-  // their positions are physical and must not be repelled or eased.
-  const motorScenes = (manifest as {sceneTrack?: Array<{start?: number; motor?: {actors?: Record<string, Array<Record<string, unknown>>>; props?: Record<string, Array<{x?: number; y?: number; falling?: boolean; rotation?: number}>>}}>}).sceneTrack ?? [];
   const motorFps = normalized.video?.fps ?? 24;
-  const activeMotorScene = motorScenes.find((scene) => {
+  const sceneAt = (at: number) => manifest.sceneTrack?.find((scene, index, scenes) => {
     const start = Math.round((scene.start ?? 0) * motorFps);
-    const end = Math.round(((scene.start ?? 0) + 1) * motorFps);
-    return safeFrame >= start && safeFrame < Math.max(end, (scene.motor?.actors ? Object.values(scene.motor.actors)[0]?.length ?? 0 : 0) + start);
+    const next = scenes[index + 1];
+    // Match the set cut. At the tail hold the final sample, including the
+    // endpoint requested by contact QA when duration rounds down.
+    const end = next ? Math.round((scene.end ?? next.start) * motorFps) : Infinity;
+    return at >= start && at < end;
   });
+  const staging = sceneAt(safeFrame)?.staging;
+  const rawActors = (normalized.actors ?? [])
+    .filter(actor => !staging?.actors || Object.hasOwn(staging.actors, actor.id))
+    .map(actor => actorState(actor, normalized, safeFrame, tracksForSubject(tracks, actor.id), Math.round((sceneAt(safeFrame)?.start ?? 0) * motorFps)));
   /** The baked motor channels an evaluated actor reads (slice B adds the hang
    *  placement and the whole-body rotation). */
-  type MotorActorChannel = {x?: number; y?: number; rotation?: number; grip?: [number, number]; facing?: number; lean?: number; walk?: number; reach?: [number, number]; reachInfluence?: number; gripDepth?: "front"|"behind"; contact?: boolean; waist?: number;crouch?:number; skeletonPose?:import("@anim/core/skeleton").SkeletonPose; worldFootTargets?:{l:[number,number];r:[number,number]}; footSupport?:{l:boolean;r:boolean}; orientation?:EvaluatedActor["orientation"]; holds?: string; holdsL?: string; reachL?: [number, number]};
-  const motorFrameAt = (id: string, at: number): Record<string, unknown> | undefined => {
-    const scene = motorScenes.find((candidate) => {
-      const start = Math.round((candidate.start ?? 0) * motorFps);
-      const end = Math.round(((candidate.start ?? 0) + 1) * motorFps);
-      return at >= start && at < Math.max(end, (candidate.motor?.actors ? Object.values(candidate.motor.actors)[0]?.length ?? 0 : 0) + start);
-    });
+  type MotorActorChannel = {x?: number; y?: number; rotation?: number; grip?: [number, number]; facing?: number; lean?: number; walk?: number; reach?: [number, number]; reachInfluence?: number; chin?: boolean; gripDepth?: "front"|"behind"; gripDepthL?: "front"|"behind"; contact?: boolean; waist?: number;crouch?:number; skeletonPose?:import("@anim/core/skeleton").SkeletonPose; worldFootTargets?:{l:[number,number];r:[number,number]}; footSupport?:{l:boolean;r:boolean}; orientation?:EvaluatedActor["orientation"]; holds?: string; holdsL?: string; reachL?: [number, number]};
+  const motorFrameAt = (id: string, at: number) => {
+    const scene = sceneAt(at);
     const frames = scene?.motor?.actors?.[id];
     if (!frames?.length) return undefined;
     const local = Math.max(0, Math.min(at - Math.round((scene!.start ?? 0) * motorFps), frames.length - 1));
     return frames[local];
   };
-  const motorFrameFor = (id: string): Record<string, unknown> | undefined => motorFrameAt(id, safeFrame);
+  const motorFrameFor = (id: string) => motorFrameAt(id, safeFrame);
   // Motor prop frames are the SINGLE position authority for motor-driven
   // props: carried props ride the hand FK, pushed props slide by force, and
   // released props fall to the declared support — nothing interpolates.
-  const motorPropFrameAt = (id: string, at: number): {x?: number; y?: number; falling?: boolean; rotation?: number} | undefined => {
-    const scene = motorScenes.find((candidate) => {
-      const start = Math.round((candidate.start ?? 0) * motorFps);
-      const end = Math.round(((candidate.start ?? 0) + 1) * motorFps);
-      return at >= start && at < Math.max(end, (candidate.motor?.props ? Object.values(candidate.motor.props)[0]?.length ?? 0 : 0) + start);
-    });
+  const motorPropFrameAt = (id: string, at: number): {x?: number; y?: number; falling?: boolean; rotation?: number; tea?: EvaluatedProp["tea"]} | undefined => {
+    const scene = sceneAt(at);
     const frames = scene?.motor?.props?.[id];
     if (!frames?.length) return undefined;
     const local = Math.max(0, Math.min(at - Math.round((scene!.start ?? 0) * motorFps), frames.length - 1));
@@ -1486,7 +1717,7 @@ export function evaluatePerformance(manifest: PerformanceManifest, frame: number
   const actorAtFrame = (actorId: string, at: number): EvaluatedActor | undefined => {
     const def = (normalized.actors ?? []).find((candidate) => candidate.id === actorId);
     if (!def) return undefined;
-    const base = actorState(def, normalized, at, tracksForSubject(tracks, actorId));
+    const base = actorState(def, normalized, at, tracksForSubject(tracks, actorId), Math.round((sceneAt(at)?.start ?? 0) * motorFps));
     const motor = motorFrameAt(actorId, at) as MotorActorChannel | undefined;
     if (!motor || typeof motor.x !== "number") return base;
     return {
@@ -1496,7 +1727,7 @@ export function evaluatePerformance(manifest: PerformanceManifest, frame: number
       ...(motor.lean === undefined ? {} : {lean: motor.lean}),
       ...(motor.walk === undefined ? {} : {walk: motor.walk}),
       ...(motor.reach === undefined ? {} : {reach: motor.reach}),
-      reachInfluence: motor.reachInfluence, gripDepth: motor.gripDepth,
+      reachInfluence: motor.reachInfluence, chin: motor.chin, gripDepth: motor.holdsL && !motor.holds ? undefined : motor.gripDepth, gripDepthL: motor.gripDepthL ?? (!motor.holds ? motor.gripDepth : undefined),
       ...(motor.contact === undefined ? {} : {contact: motor.contact}),
       ...(motor.waist === undefined ? {} : {waist: motor.waist}),
       crouch: motor.crouch ?? 0, worldFootTargets:motor.worldFootTargets, footSupport:motor.footSupport, skeletonPose:motor.skeletonPose, ...(motor.orientation?{orientation:motor.orientation, skeleton:base.artwork?.views[figureViewForOrientation(motor.orientation)].skeleton??base.skeleton}:{}),
@@ -1507,17 +1738,118 @@ export function evaluatePerformance(manifest: PerformanceManifest, frame: number
       ...hangChannels(motor),
     };
   };
-  const actors = repelActors(
+  const staged = repelActors(
     rawActors.map((actor) => {
       const motor = motorFrameFor(actor.id) as MotorActorChannel | undefined;
       if (!motor || typeof motor.x !== "number") return actor;
-      return {...actor, x: motor.x, lean: motor.lean ?? 0, walk: motor.walk ?? 0, facing: (motor.facing ?? (actor.flip ? -1 : 1)) as 1 | -1, flip: (motor.facing ?? (actor.flip ? -1 : 1)) === -1, reach: motor.reach as [number, number] | undefined, reachInfluence: motor.reachInfluence, gripDepth: motor.gripDepth, contact: motor.contact === true, waist: motor.waist ?? 0, motor: true as const, crouch: motor.crouch ?? 0, worldFootTargets:motor.worldFootTargets, footSupport:motor.footSupport, skeletonPose:motor.skeletonPose, ...(motor.orientation?{orientation:motor.orientation, skeleton:actor.artwork?.views[figureViewForOrientation(motor.orientation)].skeleton??actor.skeleton}:{}), ...(motor.holds === undefined ? {} : {holds: motor.holds}), ...(motor.holdsL === undefined ? {} : {holdsL: motor.holdsL}), ...(motor.reachL === undefined ? {} : {reachLeft: motor.reachL}), ...hangChannels(motor)};
+      return {...actor, x: motor.x, lean: motor.lean ?? 0, walk: motor.walk ?? 0, facing: (motor.facing ?? (actor.flip ? -1 : 1)) as 1 | -1, flip: (motor.facing ?? (actor.flip ? -1 : 1)) === -1, reach: motor.reach as [number, number] | undefined, reachInfluence: motor.reachInfluence, chin: motor.chin, gripDepth: motor.holdsL && !motor.holds ? undefined : motor.gripDepth, gripDepthL: motor.gripDepthL ?? (!motor.holds ? motor.gripDepth : undefined), contact: motor.contact === true, waist: motor.waist ?? 0, motor: true as const, crouch: motor.crouch ?? 0, worldFootTargets:motor.worldFootTargets, footSupport:motor.footSupport, skeletonPose:motor.skeletonPose, ...(motor.orientation?{orientation:motor.orientation, skeleton:actor.artwork?.views[figureViewForOrientation(motor.orientation)].skeleton??actor.skeleton}:{}), ...(motor.holds === undefined ? {} : {holds: motor.holds}), ...(motor.holdsL === undefined ? {} : {holdsL: motor.holdsL}), ...(motor.reachL === undefined ? {} : {reachLeft: motor.reachL}), ...hangChannels(motor)};
     }),
   );
+  // The RECEIVER of an eyeline looks back -- minimally. This is the only place
+  // in the engine that sees two bodies at once, so it is the only place that can
+  // answer "who is being looked at" for the person being looked at.
+  const actors = applyReceiverReactions(staged, tracks, safeFrame);
   const actorById = new Map(actors.map((actor) => [actor.id, actor]));
-  const props = (normalized.props ?? normalized.objects ?? []).map((prop) => {
-    const projected = {...prop, tracks: [...(prop.tracks ?? []), ...tracksForSubject(tracks, prop.id)]};
-    return propState(projected, actorById, safeFrame, {actorAtFrame, motorPropFrame: motorPropFrameAt(projected.id, safeFrame)});
+  // A placement can finish after its authored cue. Walk back through the
+  // uninterrupted withdrawal to the last attached sample, even when seeking.
+  const placementPlane = (id: string): number | undefined => {
+    const scene = sceneAt(safeFrame);
+    if (!scene?.motor) return;
+    const start = Math.round(scene.start * motorFps);
+    for (const actor of actors) {
+      if (!actor.present || !actor.artwork || actor.reachInfluence === undefined) continue;
+      const frames = scene.motor.actors[actor.id];
+      if (!frames) continue;
+      let n = Math.min(safeFrame - start, frames.length - 1);
+      while (n >= 0 && frames[n]?.reachInfluence !== undefined) n--;
+      const held = frames[n];
+      if (held?.holds !== id || !held.gripDepth) continue;
+      let first = n;
+      while (first > 0 && frames[first-1]?.holds === id) first--;
+      const release = actor.tracks.filter(track => track.kind === "motor")
+        .flatMap(track => track.events)
+        .filter(event => {
+          const cue = eventValue(event);
+          const at = trackEventStart(event);
+          return at >= start + first && at <= start + n + 1 && cue.target === id && cue.intent === "release";
+        }).sort((a,b) => trackEventStart(b) - trackEventStart(a))[0];
+      if (release && eventValue(release).releaseMode === "place") return actor.z;
+    }
+  };
+  const props = (normalized.props ?? normalized.objects ?? [])
+    .filter(prop => !staging?.objects || Object.hasOwn(staging.objects, prop.id))
+    .map((prop) => {
+      const projected = {...prop, tracks: [...(prop.tracks ?? []), ...tracksForSubject(tracks, prop.id)]};
+      const motorPropFrame = motorPropFrameAt(prop.id, safeFrame);
+      const object = staging?.objects?.[prop.id];
+      // Bring the center pickup forward before the leading shin crosses it.
+      // Explicit placements (including between and behind) keep their depth.
+      if (object && !object.relation && motorPropFrame) {
+        const picker = !motorPropFrame.falling && actors.find(actor => actor.present && actor.artwork &&
+          actor.tracks.some(track => track.kind === "motor" &&
+            track.events.some(event => {
+              const cue = eventValue(event);
+              return event.active && cue.grab === prop.id && cue.target === prop.id;
+            })));
+        const plane = picker ? picker.z : placementPlane(prop.id);
+        if (plane !== undefined && plane > object.z) projected.z = plane;
+      }
+      const result = propState(projected, actorById, safeFrame, {actorAtFrame, motorPropFrame});
+      // Keep the accent where the return happened, even as the projectile leaves.
+      const scene = sceneAt(safeFrame);
+      const strikes = scene?.motor?.events?.filter(e => e.kind === "projectile.struck" && e.prop === prop.id);
+      // The art points down. Use the incoming segment at a hit, never a
+      // centred difference across the reversal. Do not sample another scene.
+      if (strikes?.length && scene && motorPropFrame) {
+        const local = safeFrame - Math.round((scene.start ?? 0) * motorFps);
+        const frames = scene.motor?.props?.[prop.id];
+        const current = frames?.[local], previous = frames?.[local - 1];
+        if (current && previous && local > Math.round(strikes[0]!.at * motorFps)) {
+          const dx = current.x - previous.x, dy = current.y - previous.y;
+          if (current.falling && (dx || dy)) {
+            result.flightAngle = Math.atan2(-dx, dy) * 180 / Math.PI;
+          } else if (!current.falling && !actors.some(a=>a.holds===prop.id || a.holdsL===prop.id)) {
+            const last = strikes.filter(e=>Math.round(e.at * motorFps) < local).at(-1);
+            if (last?.velocity?.[0]) result.flightAngle = -72 * Math.sign(last.velocity[0]);
+          }
+        }
+      }
+      // Change the compositing plane only after the glove contact frame.
+      // The serving cue may have ended before the shuttle crosses the server.
+      if (motorPropFrame?.falling && strikes?.[1]) {
+        const shotFrame = (at: number) => Math.round((scene?.start ?? 0) * motorFps) + Math.round(at * motorFps);
+        const serve = shotFrame(strikes[0]!.at);
+        if (safeFrame > shotFrame(strikes[1].at) && (!strikes[2] || safeFrame < shotFrame(strikes[2].at))) {
+          const server = actors.find(actor => actor.present && actor.artwork &&
+            actor.tracks.some(track => track.kind === "motor" && track.events.some(event => {
+              const cue = eventValue(event);
+              const start = trackEventStart(event);
+              return cue.intent === "push" && cue.returnInFront === true && cue.target === prop.id &&
+                start <= serve && serve < trackEventEnd(event, start);
+            })));
+          if (server) result.z = Math.max(result.z, server.z + 1);
+        }
+      }
+      for (const strike of strikes ?? []) {
+        const local = Math.round(strike.at * motorFps);
+        const age = (safeFrame - Math.round((scene!.start ?? 0) * motorFps) - local) / motorFps;
+        const contact = scene?.motor?.props?.[prop.id]?.[local];
+        if (contact && age >= 0 && age < 0.125) {
+          if (strike === strikes?.[0]) {
+            const hit = Math.round((scene!.start ?? 0) * motorFps) + local;
+            const accented = actors.some(actor => actor.tracks.some(track =>
+              track.kind === "motor" && track.events.some(event => {
+                const cue = eventValue(event);
+                const start = trackEventStart(event);
+                return cue.intent === "push" && cue.serveAccent === true && cue.racket &&
+                  cue.target === prop.id && start <= hit && hit < trackEventEnd(event, start);
+              })));
+            if (!accented) continue;
+          }
+          result.returnMark = {x:contact.x, y:contact.y, age};
+        }
+      }
+      return result;
   });
   const propAtFrame = (id: string, at: number): EvaluatedProp | undefined => {
     const def = (normalized.props ?? normalized.objects ?? []).find((candidate) => candidate.id === id);
@@ -1548,17 +1880,26 @@ export function evaluatePerformance(manifest: PerformanceManifest, frame: number
     const band = actorFrameBand(actor);
     return {centre: [actor.x, (band[0] + band[1]) / 2], band, horizontal: "pair", follow: true};
   };
-  const explicitCameraKeys = cameraKeys(normalized.camera ?? normalized.cameraTrack);
+  const scene = sceneAt(safeFrame);
+  const inShot = (frame: number) => !scene || (frame >= Math.round((scene.start ?? 0) * motorFps) &&
+    (scene.end === undefined || frame < Math.round(scene.end * motorFps)));
+  const shotTracks = tracks.filter(track => track.kind === "camera")
+    .map(track => ({...track, events: track.events.filter(event => inShot(trackEventStart(event)))}));
+  const explicitCameraKeys = cameraKeys(normalized.camera ?? normalized.cameraTrack).filter(key => inShot(frameOf(key)));
   const composition = interpolateCamera(explicitCameraKeys, 0);
-  const projectedCameraKeys = cameraKeysFromTracks(tracks, actors, evaluatedProps, composition, normalized.video ?? {width: 1920, height: 1080, fps: 24}, followProbe);
-  const interpolatedCamera = interpolateCamera([...explicitCameraKeys, ...projectedCameraKeys], safeFrame);
+  const projectedCameraKeys = cameraKeysFromTracks(shotTracks, actors, evaluatedProps, composition, normalized.video ?? {width: 1920, height: 1080, fps: 24}, followProbe, safeFrame, explicitCameraKeys);
+  // Frame-zero cuts override an establishment key at the same frame. Limit
+  // this precedence to explicit edits so old camera recipes stay unchanged.
+  const cutFrames = new Set(shotTracks.flatMap(track => track.events)
+    .filter(event => cameraKeyValue(event).operation === "cut" && trackEventStart(event) <= safeFrame).map(trackEventStart));
+  const interpolatedCamera = interpolateCamera([...explicitCameraKeys.filter(key => !cutFrames.has(frameOf(key))), ...projectedCameraKeys], safeFrame);
   return {
     frame: safeFrame,
     // The camera never leaves the painted stage: clamp every frame, whatever
     // path produced the key (containCamera, explicit camera tracks, defaults).
     camera: clampCameraToStage(
       manifest.locationScenes
-        ? containCamera(interpolatedCamera, actors, normalized.video ?? {width: 1920, height: 1080}, shotSubjectAt(tracks, actors, evaluatedProps, safeFrame, followProbe))
+        ? containCamera(interpolatedCamera, actors, normalized.video ?? {width: 1920, height: 1080}, shotSubjectAt(shotTracks, actors, evaluatedProps, safeFrame, followProbe))
         : interpolatedCamera,
       normalized.video ?? {width: 1280, height: 720},
     ),
@@ -1795,7 +2136,8 @@ function projectCompiledPerformance(compiled: PerformanceManifest, fps: number):
       const startFrame = Math.round(event.start * fps);
       const endFrame = Math.round(event.end * fps);
       if (event.kind === "speech") {
-        subtitles.push({id: `speech-${speechId++}`, startFrame, endFrame, text: event.text});
+        subtitles.push({id: `speech-${speechId++}`, startFrame: Math.round((event.captionStart ?? event.start) * fps), endFrame, text: event.text,
+          ...(track.captionName ? {captionName: track.captionName} : {})});
         genericTracks.push({kind: "speech", subject: track.subject, events: [{frame: startFrame, endFrame, text: event.text, speed: event.speed, ...(event.boundaries ? {boundaries: event.boundaries} : {})}]});
         continue;
       }

@@ -1,22 +1,16 @@
 import { existsSync } from "node:fs";
-import { isAbsolute, join, resolve } from "node:path";
-import { loadConfig } from "@anim/core";
+import { join } from "node:path";
+import { configuredCorpusRoot, loadConfig } from "@anim/core";
 
-/**
- * Resolve the read-only corpus root (the sibling `the-Hindu-timeline` repo).
- *
- * The `CorpusAdapter` interface injects no config, so resolution is lazy and
- * order-sensitive:
- *   1. `ANIM_CORPUS_ROOT` env var (absolute, or relative to `cwd`) — lets a
- *      caller/test point at a corpus without an `anim.config.json`.
- *   2. `anim.config.json`'s `paths.corpus`, resolved against the repo root
- *      (default `../the-Hindu-timeline`). This is the production path.
- */
+export function optionalCorpusRoot(cwd: string = process.cwd()): string | undefined {
+  const {config, rootDir} = loadConfig(cwd);
+  return configuredCorpusRoot(rootDir, config);
+}
+
 export function resolveCorpusRoot(cwd: string = process.cwd()): string {
-  const env = process.env.ANIM_CORPUS_ROOT;
-  if (env) return isAbsolute(env) ? env : resolve(cwd, env);
-  const { config, rootDir } = loadConfig(cwd);
-  return resolve(rootDir, config.paths.corpus);
+  const root = optionalCorpusRoot(cwd);
+  if (!root) throw new Error("Corpus not configured. Set ANIM_CORPUS_ROOT or paths.corpus.");
+  return root;
 }
 
 export interface CorpusPaths {

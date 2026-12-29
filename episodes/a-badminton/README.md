@@ -117,6 +117,29 @@ to the last frame, and the striking hand never holds it. The off hand's channel 
    (its accepted 2.4×-real size is the scale-1 drawing); changing it would move the accepted
    shot, so it is recorded, not fixed here.
 
+## Not pinned, and why (#910)
+
+The engine now separates a prop's aim from its contact box, and this episode's
+shuttle declares neither, so its aim becomes the prop's own frame centre instead
+of the old box centre — 1.43 art px (20 stage px) away, inside the 1–2 art px
+band the rally can afford but enough to move a camera-followed frame.
+
+Measured, not inferred: served, the beats are **identical in both engines**
+(struck 2.207 s, settled 3.717 s), while the shuttle's track differs on 71 of 132
+frames by at most 1.430 px. Because the shot runs `camera.follow(shuttle)`, that
+moves the whole frame: on f68/f69, 9.16%/9.78% of pixels change by >8 levels and a
+single +1 px translation collapses that to 0.48%/0.67%. So the visible effect is a
+rigid ~1 px whole-frame shift during the follow, on a shot whose beats do not
+move.
+
+It is deliberately **not** pinned. Pinning restores the old framing exactly, but it
+would also erase the distinction this note exists to record: `a-rally` genuinely
+depended on the old anchor (it freezes without one) and pins it in its own
+`episode.yml`, while this episode merely reads a pixel differently. A pin here
+would buy a shift nobody can see at normal size and cost the record of which
+episodes really depend on the old box. If the accepted serve is ever re-rendered,
+expect ~1 px of framing difference and nothing else.
+
 ## The force and the drive length
 
 The pinned band is `force 1.0–1.2`; the episode writes `force 1.0` over

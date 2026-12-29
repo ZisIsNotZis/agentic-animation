@@ -60,3 +60,11 @@ test("every prop kind in the art batch resolves from its DECLARED asset identity
   assert.equal(kindOf(render("dressing/coffee_cup")), "thermos", "the one-person cup family keeps the thermos art");
   assert.equal(kindOf(render("dressing/unknown_thing")), "generic");
 });
+
+test("only the shuttle pivots about its cork in flight",()=>{
+  const render=(src:string)=>renderToStaticMarkup(React.createElement(PerformanceProp,{
+    prop:{...prop(src),flightAngle:117},
+  }));
+  assert.match(render("prop/shuttle"),/rotate\(117 100 128\)/);
+  assert.doesNotMatch(render("prop/racket"),/rotate\(117 100 128\)/);
+});

@@ -632,7 +632,7 @@ def tears(a):
 
 # --------------------------------------------------------------------------- build
 
-def build_view(view):
+def build_view(view, projected_side=False):
     parts = {}
     for side in ("l", "r"):
         fr = Frame(view, side)
@@ -668,15 +668,25 @@ def build_view(view):
         emotion = {k: emotion_mouth(a, k) for k in FACES}
         mouths = {k: viseme_mouth(a, k) for k in MOUTHS}
         tear = tears(a)
-    return dict(skeleton=skeleton(view), parts=art, rearArms=list(REAR_ARMS[view]),
+    return dict(skeleton=skeleton(view, projected_side), parts=art, rearArms=list(REAR_ARMS[view]),
                 eyes=eyes, expressions=expressions, emotionMouths=emotion, mouths=mouths, tears=tear,
                 hands=hand_art)
 
 
-def skeleton(view):
+def skeleton(view, projected_side=False):
     joints = {name: [r(x), r(y)] for name, (x, y) in JOINTS.items()}
-    upper = math.hypot(JOINTS["elbow_r"][0] - JOINTS["shoulder_r"][0], JOINTS["elbow_r"][1] - JOINTS["shoulder_r"][1])
-    fore = math.hypot(JOINTS["hand_r"][0] - JOINTS["elbow_r"][0], JOINTS["hand_r"][1] - JOINTS["elbow_r"][1])
+    # Experimental candidate only: each limb is drawn through its own Frame.
+    # Accepted resources keep their bytes; --draft writes elsewhere.
+    if projected_side and view == "side":
+        for side in ("l", "r"):
+            for name in ("shoulder", "elbow", "hand"):
+                key = f"{name}_{side}"
+                joints[key] = [r(v) for v in Frame(view, side).j(key)]
+            for name in ("hip", "knee", "foot"):
+                key = f"{name}_{side}"
+                joints[key] = [r(v) for v in Frame(view, side, LEG_PROJECTION).j(key)]
+    upper = math.dist(joints["elbow_r"], joints["shoulder_r"])
+    fore = math.dist(joints["hand_r"], joints["elbow_r"])
     return {
         "version": 1,
         "space": {"width": SPACE[0], "height": SPACE[1]},
@@ -704,13 +714,13 @@ def skeleton(view):
     }
 
 
-def build():
-    artwork = {"format": "svg-bone-parts", "views": {view: build_view(view) for view in VIEWS}}
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "artwork.json").write_text(json.dumps(artwork, indent=1) + "\n")
+def build(out=OUT, projected_side=False):
+    artwork = {"format": "svg-bone-parts", "views": {view: build_view(view, projected_side) for view in VIEWS}}
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "artwork.json").write_text(json.dumps(artwork, indent=1) + "\n")
     skeleton_doc = dict(skeleton("front"))
-    (OUT / "skeleton.json").write_text(json.dumps(skeleton_doc, indent=2) + "\n")
-    (OUT / "manifest.json").write_text(json.dumps({
+    (out / "skeleton.json").write_text(json.dumps(skeleton_doc, indent=2) + "\n")
+    (out / "manifest.json").write_text(json.dumps({
         "model": {"name": "athlete_parts.py (hand-authored native vector artwork)", "license": "AGPL-3.0-only"},
         "date": "2026-10-18",
         "approver": "pending art review",
@@ -766,11 +776,18 @@ def _inner(doc):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--draft", type=Path, help="Write an isolated side-pivot candidate, never the accepted asset")
     parser.add_argument("--stills", default=None)
     parser.add_argument("--view", default=None)
     args = parser.parse_args()
     if args.stills:
         print("\n".join(stills(args.stills, args.view)))
+        return
+    if args.draft:
+        if args.draft.resolve() == OUT.resolve():
+            parser.error("--draft must not name the immutable athlete_a directory")
+        build(args.draft, projected_side=True)
+        print(f"athlete_parts: isolated projected-side candidate at {args.draft}")
         return
     build()
     print(f"athlete_parts: wrote {OUT/'artwork.json'} and {OUT/'skeleton.json'}")

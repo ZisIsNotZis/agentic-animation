@@ -1,0 +1,51 @@
+episode:
+  id: tea
+  title: 客来茶半盏
+  language: zh-CN
+actors:
+  host: {use: figure/tea_host, voice: voice/zh/lin}
+  visitor: {use: figure/tea_visitor, voice: voice/zh/student_a}
+locations:
+  surcharge: {use: set/tea_extra}
+  receipt: {use: set/tea_bill}
+  room: {use: set/tea_room}
+objects:
+  pot: {use: prop/teapot}
+  cup: {use: prop/teacup}
+scenes:
+  - id: welcome
+    location: room
+    actors:
+      host: {facing: visitor}
+      visitor: {facing: host}
+    objects:
+      pot: held-by(host)
+      cup: on(tray)
+    script:
+      - host: '…'
+      - host: '{camera.cut(cup, {shot: "close", zoom: 1.32}), sound.water(), {...action.pour(host, pot, cup), mode: "nonblock"}}……'
+      - host: '{camera.cut(cup, {shot: "close", zoom: 5.2})}………'
+      - visitor: '{camera.cut(visitor, {shot: "close", zoom: 2.3}), sound.sniff(), {...emotion.relief(visitor), mode: "nonblock"}, {...action.nod(visitor), mode: "nonblock"}}…'
+      - visitor: '{...emotion.calm(visitor), mode: "nonblock"}…'
+  - id: bill
+    location: receipt
+    actors:
+      visitor: {facing: audience}
+    objects: {}
+    script:
+      - visitor: '{sound.till()}…………'
+  - id: reaction
+    location: room
+    actors:
+      host: {facing: visitor}
+      visitor: {facing: host}
+    objects: {pot: held-by(host)}
+    script:
+      - visitor: '{camera.cut(visitor, {shot: "close", zoom: 3.4}), sound.gasp(), {...emotion.shocked(visitor), mode: "nonblock"}}…'
+  - id: extra
+    location: surcharge
+    actors:
+      visitor: {facing: audience}
+    objects: {}
+    script:
+      - visitor: '{sound.till()}………'

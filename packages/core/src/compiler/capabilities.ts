@@ -54,6 +54,7 @@ export const DECLARED_CAPABILITIES = {
   },
   pour: {
     intent: "pour",
+    implemented: true,
     events: ["pour.tilt", "pour.stream_start", "pour.stream_end"],
     owner: "Wave 2 (slice C, pouring tea)",
   },

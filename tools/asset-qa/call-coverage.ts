@@ -1,7 +1,10 @@
+import { fileURLToPath } from "node:url";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { parse } from "yaml";
-import { parseProcedureCalls, type ProcedureCall } from "@anim/core";
+import {describeInvocation} from "@anim/core";
+import {scanInlineGroups, type ProcedureCall} from "../../packages/core/src/schemas/narrowEpisode";
+import {dialogueExpressions, inlineSpeech} from "../../packages/core/src/invocation/dialogue";
 
 type RecordValue = Record<string, unknown>;
 
@@ -94,24 +97,26 @@ export function enumerateInlineCalls(episode: unknown): InlineCallOccurrence[] {
       if (!statement) continue;
       const actor = Object.keys(statement)[0] ?? "";
       const source = string(statement[actor]) ?? "";
-      const groups = /\{([^{}]*)\}/g;
-      let groupMatch: RegExpExecArray | null;
-      let groupIndex = 0;
-      while ((groupMatch = groups.exec(source))) {
-        const rawGroup = groupMatch[1]?.trim() ?? "";
-        const calls = parseProcedureCalls(rawGroup);
-        if (!calls) throw new Error(`call coverage: invalid inline call group at ${sceneId}.${statementIndex}: ${rawGroup}`);
-        calls.forEach((parsed, callIndex) => result.push({
-          scene: sceneId,
-          statement: statementIndex,
-          actor,
-          group: groupIndex,
-          call: callIndex,
-          sourceStart: groupMatch!.index,
-          raw: parsed.raw,
-          parsed,
-        }));
-        groupIndex++;
+      const groups = scanInlineGroups(source);
+      if (!groups) throw new Error(`Unbalanced group at ${sceneId}.${statementIndex}`);
+      for (const [groupIndex, group] of groups.entries()) {
+        for (const [callIndex, raw] of dialogueExpressions(group.raw).entries()) {
+          const say = inlineSpeech(raw);
+          const parsed: ProcedureCall = say ? {
+            raw, subject:say.subject, namespace:"say", terminal:"say", path:say.subject+".say",
+            args:[{kind:"string",value:say.text}], kwargs:{},
+          } : describeInvocation(raw).call;
+          result.push({
+            scene: sceneId,
+            statement: statementIndex,
+            actor,
+            group: groupIndex,
+            call: callIndex,
+            sourceStart: group.start,
+            raw: parsed.raw,
+            parsed,
+          });
+        }
       }
     }
   }
@@ -124,10 +129,6 @@ function eventCall(event: RecordValue): RecordValue | undefined {
 
 function eventRaw(event: RecordValue): string | undefined {
   return string(eventCall(event)?.raw);
-}
-
-function eventPath(event: RecordValue): string | undefined {
-  return string(eventCall(event)?.path);
 }
 
 function sceneEvents(performance: unknown, sceneId: string): RecordValue[] {
@@ -147,13 +148,12 @@ function matchEvent(occurrence: InlineCallOccurrence, events: RecordValue[], use
   const candidates = events.filter((event) => !used.has(event) && event.kind === "call" && event.subject === occurrence.parsed.subject);
   const exact = candidates.find((event) => eventRaw(event) === occurrence.raw);
   if (exact) return exact;
-  const path = occurrence.parsed.path;
-  return candidates.find((event) => eventPath(event) === path) ?? null;
+  return null;
 }
 
 function speechEvent(occurrence: InlineCallOccurrence, events: RecordValue[], used: Set<RecordValue>): RecordValue | null {
   const text = occurrence.parsed.args[0]?.kind === "string" ? occurrence.parsed.args[0].value : undefined;
-  return events.find((event) => !used.has(event) && event.kind === "speech" && event.subject === occurrence.parsed.subject && (text === undefined || event.text === text)) ?? null;
+  return events.find((event) => !used.has(event) && event.kind === "speech" && event.interruption === true && event.subject === occurrence.parsed.subject && (text === undefined || event.text === text)) ?? null;
 }
 
 function trackRows(event: RecordValue | null): RecordValue[] {
@@ -176,14 +176,14 @@ function hasParts(track: RecordValue): boolean {
 function hasExpression(track: RecordValue): boolean {
   return trackEvents(track).some((item) => {
     const value = eventValue(item);
-    return Boolean(string(value.name) ?? string(value.emotion));
+    return Boolean(string(value.name) ?? string(value.emotion)) || number(value.eyeOpen) !== undefined;
   });
 }
 
 function hasCameraKey(track: RecordValue): boolean {
   return trackEvents(track).some((item) => {
     const value = eventValue(item);
-    return ["x", "y", "z", "rotation"].some((key) => number(value[key]) !== undefined);
+    return value.operation === "cut" || value.operation === "follow" || ["x", "y", "z", "rotation"].some((key) => number(value[key]) !== undefined);
   });
 }
 
@@ -251,6 +251,8 @@ function evaluateRow(occurrence: InlineCallOccurrence, event: RecordValue | null
   const classes = classesFor(occurrence, event);
   const cues = audibleCues(tracks, event);
   const hasBone = tracks.some((track) => (track.kind === "bone" || track.kind === "movement") && hasParts(track));
+  const hasMotor = tracks.some(track => track.kind === "motor" && trackEvents(track).some(item => string(eventValue(item).intent)));
+  const hasMark = tracks.some(track => track.kind === "object" && trackEvents(track).some(item => eventValue(item).operation === "mark"));
   const hasFace = tracks.some((track) => track.kind === "expression" && hasExpression(track));
   const hasGaze = tracks.some((track) => track.kind === "gaze");
   const hasCamera = tracks.some((track) => track.kind === "camera" && hasCameraKey(track));
@@ -258,6 +260,8 @@ function evaluateRow(occurrence: InlineCallOccurrence, event: RecordValue | null
   const hasLifecycle = tracks.some((track) => track.kind === "lifecycle" && hasState(track));
   const hasBindingTrack = tracks.some((track) => track.kind === "binding" && hasBinding(track));
 
+  if (hasMotor) rendererTrackKinds.push("motor");
+  if (hasMark) rendererTrackKinds.push("object");
   if (hasBone) rendererTrackKinds.push("bone/movement");
   if (hasFace) rendererTrackKinds.push("expression");
   // The renderer currently carries gaze tracks through evaluation but does not
@@ -272,7 +276,7 @@ function evaluateRow(occurrence: InlineCallOccurrence, event: RecordValue | null
   else if (namespace === "say") covered = cues.some((cue) => cue.kind === "speech");
   else if (subject === "camera") {
     covered = hasCamera;
-    if (!covered) reasons.push("camera track has no renderer-consumed x/y/z/rotation key; zoom/operation alone is a no-op");
+    if (!covered) reasons.push("camera track has no cut, follow or camera key");
   } else if (subject === "effect") {
     covered = hasVfxTrack;
     if (!covered) reasons.push("vfx track has no renderer-consumed type or style payload");
@@ -287,7 +291,7 @@ function evaluateRow(occurrence: InlineCallOccurrence, event: RecordValue | null
     if (!hasGaze) reasons.push("gaze call has no compiled gaze track");
     else if (!covered) reasons.push("compiled gaze track is not projected into renderer face/gaze state");
   } else {
-    covered = hasBone || hasBindingTrack || hasLifecycle;
+    covered = hasMotor || hasMark || hasFace || hasBone || hasBindingTrack || hasLifecycle;
     if (!covered) reasons.push("visual call has no renderer-consumed bone/movement, binding, or lifecycle event with payload");
   }
   if (covered) reasons.push(`renderer consumes ${rendererTrackKinds.join(", ") || cues.map((cue) => `${cue.kind} cue`).join(", ")}`);
@@ -339,7 +343,7 @@ function displayPath(path: string, root: string): string {
 }
 
 export function runCallCoverage(episodePath: string, performancePath: string, outputPath: string): CallCoverageReceipt {
-  const root = resolve(dirname(new URL(import.meta.url).pathname), "../..");
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
   const episode = parse(readFileSync(episodePath, "utf8"));
   const performance = JSON.parse(readFileSync(performancePath, "utf8"));
   const receipt = auditCallCoverage({episode, performance, episodePath: displayPath(episodePath, root), performancePath: displayPath(performancePath, root)});
@@ -349,7 +353,7 @@ export function runCallCoverage(episodePath: string, performancePath: string, ou
 }
 
 function main(): void {
-  const root = resolve(dirname(new URL(import.meta.url).pathname), "../..");
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
   const episodeDir = resolve(root, process.argv[2] ?? "episodes/ai-work-adventure");
   const episodePath = episodeDir.endsWith("episode.yml") ? episodeDir : join(episodeDir, "episode.yml");
   const performancePath = process.argv[3] ? resolve(root, process.argv[3]) : join(dirname(episodePath), "performance.json");

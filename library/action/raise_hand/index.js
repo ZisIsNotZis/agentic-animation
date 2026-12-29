@@ -5,12 +5,12 @@ import { track } from "@anim/core/stdlib";
 
 const D = 0.75;
 
-export function raise_hand(subject) {
+export function raise_hand(subject, options = {}) {
   return {
     durationSec: D,
     mode: "block",
     *run(world) {
-      track(world, "motor", subject.id, [{ at: 0, duration: D, intent: "raise" }]);
+      track(world, "motor", subject.id, [{ at: 0, duration: D, intent: "raise", ...(options.sweep === true ? {sweep: true} : {}) }]);
       yield D;
     },
   };

@@ -17,7 +17,16 @@ export interface TtsAdapter extends Doctorable {
     voice: string;
     lang: Lang;
     outPath: string;
-  }): Promise<{ path: string; durationSec: number }>;
+  }): Promise<{
+    path: string;
+    durationSec: number;
+    /**
+     * The voice the engine actually used, when the engine can name it. Omit it
+     * when it cannot — never return "": an empty report is indistinguishable
+     * from an unattributed take, which is the defect this field exists to prevent.
+     */
+    voice?: string;
+  }>;
   listVoices(lang: string): Promise<VoiceInfo[]>;
 }
 
@@ -51,6 +60,12 @@ export interface RendererAdapter extends Doctorable {
     force?: boolean;
     /** Final-delivery encode override (defaults: best of AV1 > H.265 > H.264, crf 33/28/20, AAC 128k). */
     encode?: {codec?: "auto" | "av1" | "h265" | "h264"; crf?: number; preset?: number | string; audioBitrate?: string};
+    /**
+     * Mux a toggleable soft subtitle track. Off by default: the burned-in canvas
+     * layer is the one guaranteed-visible subtitle, and a player cannot be relied
+     * on to hide its own soft track, so the default deliverable carries none.
+     */
+    softSubs?: boolean;
   }): Promise<RenderReport>;
 }
 

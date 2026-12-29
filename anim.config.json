@@ -10,8 +10,7 @@
   "paths": {
     "library": "library",
     "episodes": "episodes",
-    "vendor": "vendor",
-    "corpus": "ANIM_CORPUS_ROOT_REQUIRED"
+    "vendor": "vendor"
   },
   "video": {
     "width": 1280,
@@ -20,7 +19,7 @@
     "crf": 20
   },
   "render": {
-    "concurrency": 4,
+    "concurrency": 1,
     "offthreadVideoCacheSizeInBytes": 2147483648,
     "encode": {
       "codec": "auto"

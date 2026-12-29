@@ -62,6 +62,7 @@ export type SupportKind = typeof SUPPORT_KINDS[number];
 
 /** The grip line a hanging body attaches to: the bar segment in art space. */
 export const HangingGripSchema = z.object({
+  oblique: z.object({yaw:z.number().min(10).max(55), elevation:z.number().min(0).max(25)}).strict().optional(),
   /** Art-space x range of the line the hands attach along. */
   x: z.tuple([z.number(), z.number()]),
   /** Art-space y of the line. */
@@ -127,6 +128,7 @@ export const ProjectileSchema = z.object({
   /** Contact rule when struck: `instant` is a single-substep hit (a shuttle),
    * `sustained` is the contact window every pre-Wave-0 contact uses. */
   struck: z.enum(["instant", "sustained"]),
+  strikeBody: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
 }).strict();
 export type Projectile = z.infer<typeof ProjectileSchema>;
 
@@ -140,8 +142,16 @@ export const PropPlacementSchema = z.object({
   /** Declared art size (stage px before staging scale). */
   size: z.tuple([z.number(), z.number()]).default([200, 160]),
   /** The drawn body's bounds in art space [x0, y0, x1, y1] — the physical
-   * object the hand must touch (the art frame includes shadows/margins). */
+   * object a hand must overlap to TOUCH it (grab, strike, shove). Contact
+   * only: no hand is aimed at this box's centre any more (#910). The art frame
+   * includes shadows/margins, which is why a box is not an anchor. */
   body: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+  /** Where a hand belongs on this prop, art-space units like `grip.at`: the
+   * point a reach or drive hand is sent to, the height a push chases, the goal
+   * of a gesture at it. Absent, the motor uses the prop's own frame centre.
+   * Independent of `body` — a prop whose drawn body sits off its anchor
+   * declares both, and each means only itself (#910). */
+  aim: z.tuple([z.number(), z.number()]).optional(),
   /** Intrinsic handle socket; renderer uses the same base-relative geometry. */
   grip: z.object({at: z.tuple([z.number().finite(),z.number().finite()]), radius: z.number().positive().default(2), depth: z.enum(['front','behind']).default('front')}).strict().optional(),
   /** Desired rendered width on the 1920 stage; scale derives from this. */
@@ -149,6 +159,16 @@ export const PropPlacementSchema = z.object({
   /** Declared support surfaces (furniture). */
   supports: z.array(SupportSurfaceSchema).default([]),
 }).strict().superRefine((placement, ctx) => {
+  const zone = placement.projectile?.strikeBody;
+  if (zone) {
+    const body = placement.body;
+    if (!body || placement.projectile?.struck !== "instant" ||
+        zone[0] >= zone[2] || zone[1] >= zone[3] ||
+        zone[0] < body[0] || zone[1] < body[1] || zone[2] > body[2] || zone[3] > body[3]) {
+      ctx.addIssue({code: z.ZodIssueCode.custom, path: ["projectile","strikeBody"],
+        message: "strikeBody requires an instant projectile and a positive rectangle within body"});
+    }
+  }
   if (placement.kind !== "projectile") {
     if (placement.projectile !== undefined) {
       ctx.addIssue({code: z.ZodIssueCode.custom, path: ["projectile"], message: "prop declares projectile physics without kind \"projectile\""});
@@ -161,6 +181,7 @@ export const PropPlacementSchema = z.object({
 });
 export const SetSupportSurfaceSchema = z.object({
   ...SupportSurfaceFields,
+  actorScale: z.number().finite().positive().optional(),
   /** Id of the SVG element that paints this surface; it carries data-support-top. */
   paint: z.string().min(1),
 }).strict().superRefine(checkHangingSurface);
@@ -192,6 +213,8 @@ export const SetLayerEntrySchema = z.union([
      * that names one composites there instead of under every actor or over every
      * actor; an undeclared layer keeps the pre-declared rendering. */
     depth: z.number().finite().optional(),
+    offsetX: z.array(z.tuple([z.number().finite().nonnegative(), z.number().finite()])).min(2)
+      .refine(keys => keys.every(([t],i) => !i || t > keys[i-1]![0]), "offsetX times must increase").optional(),
   }).strict(),
 ]);
 export type SetLayerEntry = z.infer<typeof SetLayerEntrySchema>;
@@ -219,6 +242,7 @@ export interface NormalizedSetLayer {
   readonly blend?: SetLayerBlend;
   readonly opacity?: number;
   readonly depth?: number;
+  readonly offsetX?: ReadonlyArray<readonly [number,number]>;
 }
 
 /** Registry-normalized set world: every value is 0..1 of the canvas. */
@@ -233,6 +257,7 @@ export interface NormalizedSetWorld {
     readonly name: string;
     readonly x: readonly [number, number];
     readonly y: number;
+    readonly actorScale?: number;
     readonly kind?: SupportKind;
     readonly grip?: HangingGrip;
     readonly rotationLimit?: RotationLimit;

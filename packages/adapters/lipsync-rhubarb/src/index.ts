@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,16 +38,19 @@ const adapter: LipsyncAdapter = {
     }
 
     const args = ["-f", "json", "-r", "phonetic"];
-    let dialogFile: string | undefined;
-    if (req.dialogText && req.dialogText.trim()) {
-      const dir = mkdtempSync(join(tmpdir(), "rhubarb-"));
-      dialogFile = join(dir, "dialog.txt");
-      writeFileSync(dialogFile, req.dialogText.trim() + "\n");
-      args.push("-d", dialogFile);
+    const text = req.dialogText?.trim();
+    const dir = text ? mkdtempSync(join(tmpdir(), "rhubarb-")) : undefined;
+    let res;
+    try {
+      if (dir) {
+        const dialogFile = join(dir, "dialog.txt");
+        writeFileSync(dialogFile, text + "\n");
+        args.push("-d", dialogFile);
+      }
+      res = await execa(bin, [...args, req.audioPath], { reject: false });
+    } finally {
+      if (dir) rmSync(dir, {recursive: true, force: true});
     }
-    args.push(req.audioPath);
-
-    const res = await execa(bin, args, { reject: false });
     if (res.exitCode !== 0) {
       throw new Error(`lipsync:rhubarb — exited ${res.exitCode}: ${res.stderr || res.stdout}`);
     }

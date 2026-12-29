@@ -1,4 +1,4 @@
-import type { Check } from "@anim/core";
+import type { Check, Doctorable } from "@anim/core";
 import type { StageContext } from "../runtime/context";
 import { problemChecks } from "../registry";
 import { systemChecks } from "../runtime/systemChecks";
@@ -6,14 +6,15 @@ import { systemChecks } from "../runtime/systemChecks";
 interface Group {
   title: string;
   checks: Check[];
+  advisory?: boolean;
 }
 
 function printChecks(group: Group): { failed: number } {
   process.stdout.write(`\n${group.title}\n`);
   let failed = 0;
   for (const c of group.checks) {
-    const mark = c.ok ? "  ok  " : " FAIL ";
-    process.stdout.write(`  [${mark}] ${c.name} — ${c.detail}\n`);
+    const mark = !c.ok ? (group.advisory ? " WARN " : " FAIL ") : c.detail.startsWith("warn —") ? " WARN " : "  ok  ";
+    process.stdout.write(`  [${mark}] ${c.name} — ${c.detail.replace(/^warn — /, "")}\n`);
     if (!c.ok) {
       failed++;
       if (c.fix) process.stdout.write(`           fix: ${c.fix}\n`);
@@ -43,26 +44,11 @@ export async function doctor(ctx: StageContext): Promise<void> {
   // Adapter load failures are hard breakage.
   const loadProblems = problemChecks(ctx.registry.problems);
 
-  // Each loaded adapter's own executable checks.
-  const adapterChecks: Check[] = [];
-  for (const d of ctx.registry.doctorables()) {
-    try {
-      const results = await d.doctor();
-      for (const r of results) adapterChecks.push({ ...r, name: `${d.id}: ${r.name}` });
-    } catch (err) {
-      adapterChecks.push({
-        name: `${d.id}: doctor() threw`,
-        ok: false,
-        detail: (err as Error).message,
-        fix: `Adapter "${d.id}" has a broken doctor(); this is an adapter bug.`,
-      });
-    }
-  }
+  const {checks: adapterChecks, notReady} = await adapterReadiness(ctx.registry.doctorables(), ctx.rootDir);
 
   printChecks({ title: "adapters (load)", checks: loadProblems.length ? loadProblems : [okNote("all adapter packages loaded")] });
-  printChecks({ title: "adapters (readiness)", checks: adapterChecks.length ? adapterChecks : [okNote("no adapters reported checks")] });
+  printChecks({ title: "adapters (readiness)", advisory: true, checks: adapterChecks.length ? adapterChecks : [okNote("no adapters reported checks")] });
 
-  const notReady = adapterChecks.filter((c) => !c.ok).length;
   const hardFailures = sysResult.failed + loadProblems.length;
 
   process.stdout.write(
@@ -72,8 +58,30 @@ export async function doctor(ctx: StageContext): Promise<void> {
     process.stdout.write("doctor: environment is not ready — fix the FAIL rows above.\n");
     process.exitCode = 1;
   } else {
-    process.stdout.write("doctor: environment OK.\n");
+    process.stdout.write("doctor: system checks passed. Check adapter warnings for your workflow.\n");
   }
+}
+
+export async function adapterReadiness(adapters: Doctorable[], rootDir: string) {
+  let notReady = 0;
+  const adapterChecks: Check[] = [];
+  for (const d of adapters) {
+    try {
+      const results = await d.doctor(rootDir);
+      if (results.some(r => !r.ok)) notReady++;
+      for (const r of results) adapterChecks.push({ ...r, name: `${d.id}: ${r.name}` });
+    } catch (err) {
+      notReady++;
+      adapterChecks.push({
+        name: `${d.id}: doctor() threw`,
+        ok: false,
+        detail: err instanceof Error ? err.message : String(err),
+        fix: `Adapter "${d.id}" has a broken doctor(); this is an adapter bug.`,
+      });
+    }
+  }
+
+  return {checks: adapterChecks, notReady};
 }
 
 function okNote(detail: string): Check {

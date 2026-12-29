@@ -168,3 +168,17 @@ test("R7: an off-hand carry does not move a right-hand pickup's contact frame", 
   assert.equal(contact(withRacket), contact(withoutRacket),
     "the off-hand carry moved the right hand's contact frame");
 });
+
+// A prop is a valid walk destination, not an implicit pickup request.
+test("a native move to a prop approaches without binding; an explicit move+grab binds", () => {
+  const move = {at: 0, duration: 1.6, intent: "move", target: "cup"} as const;
+  const cup = {...CUP, x: 1033};
+  const walk = simulateScene(scene([athlete([move], 1280)], [cup]));
+  const frames = walk.actors.athlete!;
+  assert.ok(frames[0]!.x - frames.at(-1)!.x > 100, "the walk may not become a no-op");
+  assert.ok(Math.abs(frames.at(-1)!.x - cup.x) < 200, "the walk must approach the prop");
+  assert.ok(frames.every(f => !f.holds && !f.holdsL), "locomotion must not bind a prop");
+  assert.ok(walk.props.cup!.every(f => f.x === cup.x && f.y === cup.y), "the prop must not move");
+  const grab = simulateScene(scene([athlete([{...move, grab: "cup"}], 1280)], [cup]));
+  assert.ok(grab.actors.athlete!.some(f => f.holds === "cup"), "explicit pickup must still bind");
+});

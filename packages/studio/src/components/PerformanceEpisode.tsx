@@ -78,11 +78,11 @@ export const PerformanceFrame: React.FC<{
     const nativeObjects = nativeInteractionObjectIds(manifest,actors);
     const foregroundProps = props.filter((prop)=>nativeObjects.has(prop.id));
     // A native object composites on the plane its holder stands on while it is
-    // in that hand, and on its own staged plane once it is free (D1's depth
+    // in that hand, and on its evaluated plane once it is free (D1's depth
     // order, second defect of S-A1 review 3). A flat `zIndex: 50` painted every
     // palm-bound prop above the net's declared plane 45, so a served shuttle
     // drew over the net in every frame and could never cross it. `prop.z` is
-    // the staged plane (35 for a `center` object, below the net's 45); 0 means
+    // the evaluated plane (normally staged, adjusted for pickup, withdrawal or play); 0 means
     // the manifest declared none, and the historical plane 50 is kept there.
     const heldPlane = new Map<string,number>();
     for (const actor of actors) {
@@ -91,7 +91,7 @@ export const PerformanceFrame: React.FC<{
     }
     const propPlane = (prop: {id: string; z: number}): number =>
         heldPlane.get(prop.id) ?? (prop.z > 0 ? prop.z : 50);
-    const subtitle = state.subtitles.at(-1)?.text;
+    const subtitle = state.subtitles.at(-1);
     const sceneVfx = state.vfx.filter((effect) =>
         Array.isArray(effect.targetPosition),
     );
@@ -128,7 +128,6 @@ export const PerformanceFrame: React.FC<{
                     // screen-space offset and leaks the background on zoomed-out pans.
                     transformOrigin: "0 0",
                     transform: `scale(${camera.z}) translate(${-camera.x}px, ${-camera.y}px) rotate(${camera.rotation}deg)`,
-                    willChange: "transform",
                 }}
             >
                 <PerformanceStage scene={scene} />
@@ -140,7 +139,7 @@ export const PerformanceFrame: React.FC<{
                     style={{ position: "absolute", inset: 0, zIndex: 20 }}
                 >
                     {props.filter((prop)=>!nativeObjects.has(prop.id)).map((prop) => (
-                        <PerformanceProp key={prop.id} prop={prop} />
+                        <PerformanceProp key={prop.id} prop={prop} seconds={state.frame / (manifest.video?.fps ?? 24)} />
                     ))}
                 </div>
                 {/* One plane per actor (D1): each actor composites at its own
@@ -164,16 +163,16 @@ export const PerformanceFrame: React.FC<{
                 ))}
                 {/* One plane per native object, and one per gripping hand: an
                     object in a hand paints on the holder's plane, a free one on
-                    its staged plane, and the hand that closes on it one plane
+                    its evaluated plane, and the hand that closes on it one plane
                     above it — never a flat plane above a declared set depth. */}
                 {foregroundProps.length ? <>
                     {foregroundProps.map((prop)=>{const plane=propPlane(prop);return <div key={prop.id} data-layer="native-interaction-props" data-prop-plane={plane} style={{position:'absolute',inset:0,zIndex:plane}}>
-                        <PerformanceProp prop={prop}/>
+                        <PerformanceProp prop={prop} seconds={state.frame / (manifest.video?.fps ?? 24)}/>
                     </div>;})}
                     {/* No `z-index` on this wrapper: it would open a stacking
                         context and push every hand plane under the actors. */}
                     <div data-layer="native-contact-hands" style={{position:'absolute',inset:0}}>
-                        {actors.filter((actor)=>actor.artwork&&actor.gripDepth!=="behind"&&(actor.holds||actor.contact)).map((actor)=><div key={actor.id} data-layer="native-contact-hand" data-actor-plane={actor.z+1} style={{position:'absolute',inset:0,zIndex:actor.z+1}}><PerformanceActor actor={actor} props={props} handsOnly/></div>)}
+                        {actors.filter((actor)=>actor.artwork&&((actor.gripDepth!=="behind"&&(actor.holds||actor.contact))||(actor.holdsL&&actor.gripDepthL!=="behind"))).map((actor)=><div key={actor.id} data-layer="native-contact-hand" data-actor-plane={actor.z+1} style={{position:'absolute',inset:0,zIndex:actor.z+1}}><PerformanceActor actor={actor} props={props} handsOnly/></div>)}
                     </div>
                 </> : null}
                 {/* Declared foreground set layers occlude actors and props (M3). */}
@@ -184,7 +183,7 @@ export const PerformanceFrame: React.FC<{
                 <PhysicsDebugOverlay state={state} enabled={debugPhysics} />
             </div>
             <DebugFrameCounter frame={state.frame} enabled={debugPhysics} />
-            {subtitle ? <PerformanceSubtitle text={subtitle} /> : null}
+            {subtitle?.text ? <PerformanceSubtitle width={manifest.video?.width ?? 1920} text={subtitle.text} captionName={subtitle.captionName} /> : null}
             {stageVfx.map((effect) => (
                 <PerformanceVfx key={effect.id} effect={effect} />
             ))}
@@ -192,26 +191,37 @@ export const PerformanceFrame: React.FC<{
     );
 };
 
-const PerformanceSubtitle: React.FC<{ text: string }> = ({ text }) => (
-    <div
-        data-subtitle="voice"
-        style={{
-            position: "absolute",
-            left: 96,
-            right: 96,
-            bottom: 24,
-            zIndex: 300,
-            color: "#fff5dc",
-            fontFamily: "Arial, 'Noto Sans CJK SC', sans-serif",
-            fontSize: text.length > 60 ? 34 : text.length > 38 ? 40 : 48,
-            fontWeight: 900,
-            lineHeight: 1.18,
-            textAlign: "center",
-            textShadow:
-                "4px 4px 0 #272331, -3px -3px 0 #272331, 3px -3px 0 #272331, -3px 3px 0 #272331",
-            whiteSpace: "pre-line",
-        }}
-    >
-        {text}
-    </div>
-);
+const PerformanceSubtitle: React.FC<{ width: number; text: string; captionName?: string }> = ({
+    width, text, captionName,
+}) => {
+    // Budget one em per CJK glyph. Keep the same scale when output resolution changes.
+    const label = captionName ? Array.from(captionName).length * 0.86 + 0.7 : 0;
+    const longest = Math.max(...text.split("\n").map((line, i) =>
+        Array.from(line).length + (i === 0 ? label : 0)));
+    const minimum = longest > 60 ? 34 : longest > 38 ? 40 : 48;
+    const size = Math.max(minimum, Math.min(56, Math.floor(1088 / (longest + 1))));
+    return (
+        <div
+            data-subtitle="voice"
+            style={{
+                position: "absolute", left: "7.5%", right: "7.5%", bottom: "3.33%",
+                zIndex: 300, color: "#fff5dc", fontFamily: "Arial, 'Noto Sans CJK SC', sans-serif",
+                fontSize: size * width / 1280, fontWeight: 900, lineHeight: 1.2,
+                textAlign: "center", whiteSpace: "pre-line", overflowWrap: "anywhere",
+            }}
+        >
+            <span style={{
+                display: "inline-block", boxSizing: "border-box", maxWidth: "100%",
+                padding: "0.06em 0.42em 0.12em", borderRadius: "0.18em",
+                background: "rgba(27, 23, 33, 0.9)",
+            }}>
+                {captionName && <span style={{
+                    display: "inline-block", verticalAlign: "0.06em", marginRight: "0.38em",
+                    paddingRight: "0.32em", borderRight: "0.045em solid #bc9a68",
+                    color: "#ffda8e", fontSize: "0.86em", whiteSpace: "nowrap",
+                }}>{captionName}</span>}
+                {text}
+            </span>
+        </div>
+    );
+};

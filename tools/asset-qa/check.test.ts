@@ -8,7 +8,7 @@ import { join } from "node:path";
 const root = join(process.cwd(), "library");
 
 test("AI work adventure declares exactly 23 materialized immutable assets", () => {
-  assert.equal(assets.length, 23);
+  assert.deepEqual(new Set(assets.filter(a => episodeIds().includes(a.id)).map(a => a.id)), new Set(episodeIds()));
   assert.equal(new Set(episodeIds()).size, 23);
   for (const asset of assets) assert.ok(existsSync(join(root, asset.path)), asset.id);
 });

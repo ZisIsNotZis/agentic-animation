@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初看放映室</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(16px,4vw,36px);max-width:900px;color:#fcf1dc;background:#102e2a;font:17px/1.6 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #61817b;padding-bottom:12px}
+h1{font:700 clamp(24px,4vw,34px)/1.3 serif;margin:.8em 0 .4em}
+small,p{color:#c4dbd3}p{margin:8px 0 16px}
+strong{color:#ffc57c}video{display:block;width:100%;aspect-ratio:16/9;background:#071c18}
+select,textarea{width:100%;padding:12px;margin:12px 0;background:#fff9ed;font:inherit;border:0;border-radius:6px;resize:vertical}
+button{color:#132d28;background:#ffc57c;padding:10px 24px;font:inherit;font-weight:bold;border:0;border-radius:6px;cursor:pointer}
+button:hover{background:#ffdfaa}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid white;outline-offset:3px}
+.cinema{container-type:inline-size}
+.cinema video:not(:fullscreen){display:block;width:100%;height:calc(56.25cqw + 64px);object-fit:contain;object-position:center top;background:#071c18}
+</style>
+<header><b>初看放映室</b><strong id="step" aria-live="polite"></strong></header>
+<main>
+<h1 id="heading" tabindex="-1">请开声音，看完再说</h1>
+<p id="intro">{{number}}支短片，共约 {{seconds}} 秒。请按第一印象回答，没看懂也可以直说。</p>
+<div class="cinema"><video controls playsinline preload="metadata" aria-label="本场短片"></video></div>
+<form hidden>
+<h1><label for="notes">刚才发生了什么？</label></h1>
+<p>用自己的话讲一遍。有什么印象深的细节？哪里看不清或听不懂？</p>
+<textarea rows="3" id="notes" maxlength="4000" placeholder="写下感受，也可留空"></textarea>
+<button></button>
+</form>
+<section hidden>
+<h1 tabindex="-1">谢谢你看完{{number}}支短片</h1>
+<p>回想第一次看的感受。所有问题都可跳过。</p>
+<!-- QUESTIONS --><label for="reaction{{index}}"><strong>第{{ordinal}}支 · 当时有什么反应？</strong></label>
+<select id="reaction{{index}}"><option value="">跳过</option><option>没笑</option><option>微笑</option><option>笑出声</option><option>记不清</option></select>
+<label for="moment{{index}}">哪一刻？可以写动作、台词或大致秒数。</label>
+<textarea rows="2" id="moment{{index}}" maxlength="1000"></textarea>
+<label for="continue{{index}}">第{{ordinal}}支 · 如果有下一集，你愿意接着看吗？</label>
+<select id="continue{{index}}"><option value="">跳过</option><option>愿意</option><option>不确定</option><option>不愿意</option></select>
+<!-- END QUESTIONS --><p><strong>回想第二支短片 · 可跳过</strong></p>
+<label for="pickup">杯子是谁捡起来的？后来到了谁手里？</label>
+<textarea rows="2" id="pickup" maxlength="1000" placeholder="记不清也可以直说"></textarea>
+<label for="motive">你觉得红衣人最后在想什么？哪个细节让你这么想？</label>
+<textarea rows="2" id="motive" maxlength="1000"></textarea>
+<p>{{privacy}}记录含播放次数估计和首次播放时观察到的静音、变速或跳转，浏览器提供的丢帧数和总帧数，以及播完后到提交复述前的跳转和播放操作。记录只保留在当前页面，关闭或刷新就会丢失。你可以下载一份文本，自己决定是否分享。</p>
+<button type="button">保存看片记录</button>
+</section>
+</main>
+<script>
+const films=/*FILMS*/[];
+const video=document.querySelector('video'),form=document.querySelector('form');
+const notes=document.querySelector('#notes'),heading=document.querySelector('#heading');
+const end=document.querySelector('section'),step=document.querySelector('#step');
+const records=[];
+let plays=0,firstPass;
+const revisits=new Set();
+function observePlayback(event){
+  /*EXTRA_EVENTS*/if(!firstPass){
+    if(event.type==='seeking')revisits.add('跳转');
+    if(event.type==='playing')revisits.add('播放');
+    return;
+  }
+  if(event.type==='seeking')firstPass.add('跳转');
+  if(video.muted||video.volume===0)firstPass.add('播放器静音');
+  if(video.playbackRate!==1)firstPass.add('变速');
+}
+for(const type of ['playing','seeking','volumechange','ratechange']){
+  video.addEventListener(type,observePlayback);
+}
+/*EXTRA_OBSERVERS*/function showFilm(){
+  plays=0;
+  firstPass=new Set();
+  revisits.clear();
+  step.textContent='0'+(records.length+1)+' / 0{{count}}';
+  video.src=films[records.length].src;
+  form.hidden=true;
+  notes.value='';
+  form.querySelector('button').textContent=records.length+1<films.length?'下一支':'进入选答题';
+}
+video.onplaying=()=>{if(video.currentTime<.2)plays++};
+video.onended=()=>{
+  if(firstPass){
+    const quality=video.getVideoPlaybackQuality?.();
+    const frames=quality?.totalVideoFrames>0 && Number.isInteger(quality.droppedVideoFrames)
+      ? `浏览器报告丢帧 ${quality.droppedVideoFrames} / ${quality.totalVideoFrames}`
+      : '丢帧统计不可用';
+    video.dataset.caveats=([...firstPass].join('、')||'未观察到静音、变速或跳转')+' · '+frames/*CONDITIONS*/;
+    firstPass=null;
+  }
+  form.hidden=false;
+  form.scrollIntoView({block:'nearest'});
+};
+form.onsubmit=event=>{
+  event.preventDefault();
+  if(form.hidden)return;
+  video.pause();
+  records.push({film:films[records.length].hash,starts:plays,caveats:video.dataset.caveats,revisit:[...revisits].join('、')||'未观察到回看操作',notes:notes.value.trim()});
+  if(records.length<films.length){
+    showFilm();
+    heading.focus();
+    window.scrollTo(0,0);
+  }else{
+    form.hidden=video.hidden=heading.hidden=document.querySelector('#intro').hidden=true;
+    video.style.display='none';
+    step.textContent='已看完';
+    end.hidden=false;
+    end.querySelector('h1').focus();
+  }
+};
+end.querySelector('button').onclick=()=>{
+  const text=records.map((r,i)=>'短片 '+(i+1)+' · '+r.film+'\n从头播放次数（估计） '+r.starts+'\n首次播放 · '+r.caveats+'\n播完至提交复述 · '+r.revisit+'\n'+(r.notes||'（未填写）')).join('\n\n');
+  const followup=Array.from(end.querySelectorAll('select,textarea'),field=>
+    field.labels[0].textContent+'\n'+(field.value.trim()||'（未填写）')).join('\n\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text,'\n\n{{number}}支短片 · 提示后追问\n',followup],{type:'text/plain;charset=utf-8'}));
+  a.download='看片记录{{edition}}.txt';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+showFilm();
+</script>
+</html>

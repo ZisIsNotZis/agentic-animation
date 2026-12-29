@@ -1,3 +1,5 @@
+import {racketTouches} from "./racket";
+import {bakeTea, tilt, type Tea} from "./pour";
 import {solidSupport,type PropSolid} from "./propGeometry";
 /**
  * World Puppet Motor (docs/8_MOTOR.md) — planar physical motion
@@ -23,7 +25,11 @@ export interface MotorIntent {
   at: number;
   duration: number;
   intent: "move" | "push" | "grab" | "release"
-    | "bow" | "nod" | "shiver" | "point" | "wave" | "raise" | "think" | "fall" | "swing";
+    | "bow" | "nod" | "shiver" | "point" | "wave" | "raise" | "think" | "fall" | "swing" | "pour";
+  cup?: string;
+  tuck?: boolean;
+  sweep?: boolean;
+  chin?: boolean;
   target?: string;
   /** Stylized force 0..1 for push. */
   force?: number;
@@ -39,6 +45,8 @@ export interface MotorIntent {
   releaseMode?: "free" | "place";
   /** Seconds of force application after contact (push). */
   forceSec?: number;
+  racket?: string;
+  recover?: boolean;
   /** The former holder of a released object (from binding tracks). */
   holder?: string;
   /** Acting shape (M5, docs/8_MOTOR.md): seconds the beat holds
@@ -62,10 +70,13 @@ export interface MotorIntent {
  */
 export type MotorHand = "hand_r" | "hand_l";
 
+type PickupRefusal = {held: string; target: string; at: number};
+
 /** The off-hand hold channel (R7). Mirrors the right hand's carry fields; the
  *  off hand never places, offers or strikes in this package, and has no
  *  influence on the strike's arc, force, elevation or staging. */
 export interface OffHandState {
+  refusal?: PickupRefusal;
   /** The prop bound to the left hand, if any. */
   holding: string | null;
   /** World point the left hand is at (a hold or a reach in progress). */
@@ -116,6 +127,8 @@ export interface MotorGrip {
 }
 
 export interface MotorPropInput {
+  art?: string;
+  scale?: number;
   solid?: PropSolid;
   grip?: MotorGrip;
   rotation?: number;
@@ -126,8 +139,13 @@ export interface MotorPropInput {
   /** Stage-space footprint [w, h]; the box anchors at (x, y) as base-center. */
   size: [number, number];
   /** Declared touch box (stage-space offsets from the base point) — the
-   * drawn body the hand must actually touch. */
+   * drawn body the hand must actually touch. CONTACT only (#910). */
   touchBox?: {a: [number, number]; b: [number, number]};
+  strikeBox?: MotorPropInput["touchBox"];
+  /** Declared aim/anchor (stage-space offset from the base point): where a hand
+   * is sent, where a drive hand aims, where a gesture points. Independent of
+   * `touchBox`; undeclared, the motor uses the prop's own frame centre. */
+  aim?: [number, number];
   x: number;
   y: number;
   intents: MotorIntent[];
@@ -163,7 +181,8 @@ export interface MotorActorFrame {
   contact?: boolean;
   /** Outgoing unloaded reach weight; absent means authoritative contact. */
   reachInfluence?: number;
-  gripDepth?: "front" | "behind";
+  chin?: boolean;
+  gripDepth?: "front" | "behind"; gripDepthL?: "front" | "behind";
   /** Waist pitch in degrees (physics-driven bend for reaches). */
   waist?: number;
   /** Crouch amount 0..1 (knees bend, hip drops by CROUCH_DROP). */
@@ -177,6 +196,7 @@ export interface MotorActorFrame {
 }
 
 export interface MotorPropFrame {
+  tea?: Tea;
   rotation?: number;
   x: number;
   y: number;
@@ -188,7 +208,7 @@ export interface MotorPropFrame {
  *  the capability declared (compiler/capabilities.ts). Scene-relative seconds:
  *  the compiler's scene `start` offsets it onto the film clock. */
 export interface MotorEvent {
-  kind: "projectile.struck" | "projectile.settled";
+  kind: "projectile.struck" | "projectile.settled" | "pour.tilt" | "pour.stream_start" | "pour.stream_end";
   /** Id of the prop the beat is about. */
   prop: string;
   /** Scene-relative seconds at which the beat happened. */
@@ -200,6 +220,9 @@ export interface MotorEvent {
 }
 
 export interface MotorTrajectory {
+  /** Authored handovers with no sampled ownership transition, excluding late successes. */
+  missingTransfers?: string[];
+  failedActions?: string[];
   diagnostics?: string[];
   /** Capability beats in time order (`projectile.struck`, ...). */
   events?: MotorEvent[];
@@ -270,6 +293,11 @@ const PROJECTILE_SETTLE_SPEED = 220;
 /** Hand drive acceleration/top speed per unit force (stage px/s², px/s). */
 const HAND_ACC = 1500;
 const HAND_MAX = 560;
+/** Conservative flight planning, not a motion/contact allowance. The reach
+ * stays bent (same fraction as a point) and the speed leaves room for onset
+ * acceleration and native FK rate checks. Actual travel still caps at 480. */
+const INTERCEPT_LOOKAHEAD_SEC = 0.65;
+const INTERCEPT_PLAN_SPEED = 480 * 2 / 3;
 /** M5 putdown visibility: outward share of the arm's reach a shaped placing
  *  release adds before opening the hand (settle 1). 0 stays the old drop. */
 const PLACE_OUT_FRACTION = 0.5;
@@ -414,6 +442,38 @@ function shoulderAt(x: number, groundY: number, scale: number, facing: 1 | -1, b
   return [wx + d[0] * c - d[1] * s, wy + d[0] * s + d[1] * c];
 }
 
+/**
+ * Keep a COMMANDED hand point on the annulus the two-bone arm can actually
+ * reach: solveArmIK clamps the aim into [|upper-fore|+1e-3, upper+fore-1e-3]
+ * design px. The outer end was always mirrored here; the inner end was not.
+ * A straight line between two reachable points dips inside that fold circle
+ * whenever it passes near the shoulder -- a low rest hand travelling to a
+ * chin-high aim, for instance. The drawn palm then sits on the fold circle
+ * while the motor's reach point sits inside it, and the proposal refuses the
+ * substep on `palm-contact`. A refusal rolls the WHOLE substep back, so the
+ * hand never advances past the first forbidden point: the beat freezes for the
+ * rest of the shot, and every declaration on those substeps -- an orientation
+ * turn among them -- is discarded with it. Only the first refusal per actor is
+ * reported, so the later ones never reach the log either.
+ *
+ * Clamping the commanded point back OUT onto the annulus states the invariant
+ * once: every commanded point is reachable by construction, so the hand detours
+ * around the shoulder instead of through it. Nothing here loosens a gate: the
+ * .02 tolerances and every limit stay exactly as they were.
+ *
+ * Measured on the signed comedy-checkin film: the reach held one position for
+ * f191..f206 while the intent asked for a chin aim 66 px away, and the film's
+ * third `pose.orient` vanished. With this clamp that beat moves (11 distinct
+ * positions over those frames) and no substep is refused.
+ */
+function reachableHand(state: ActorState, shoulder: [number, number], point: [number, number]): [number, number] {
+  if (!state.skeleton) return point;
+  const fold = (Math.abs(state.skeleton.arm.upper - state.skeleton.arm.fore) + 1e-3) * state.scale;
+  const dx = point[0] - shoulder[0], dy = point[1] - shoulder[1], r = Math.hypot(dx, dy);
+  if (!(fold > 0) || !(r > 0) || r >= fold) return point;
+  return [shoulder[0] + (dx / r) * fold, shoulder[1] + (dy / r) * fold];
+}
+
 /** World-space rest hand (design rest hand mapped through facing + crouch drop). */
 function restHandAt(state: ActorState): [number, number] {
   const k = state.scale;
@@ -455,6 +515,62 @@ function travelHand(from: [number, number], to: [number, number], settleSec = 0,
   const distance = Math.hypot(to[0] - from[0], to[1] - from[1]);
   const fraction = distance === 0 ? 1 : Math.min(1, speed * dt / distance, settleSec ? dt / settleSec : 1);
   return [from[0] + (to[0] - from[0]) * fraction, from[1] + (to[1] - from[1]) * fraction];
+}
+
+/** Distance from `shoulder` to the segment a->b (0 when the segment passes through it). */
+function segmentClearance(shoulder: [number, number], a: [number, number], b: [number, number]): number {
+  const abx = b[0] - a[0], aby = b[1] - a[1];
+  const len2 = abx * abx + aby * aby;
+  const t = len2 === 0 ? 0 : Math.max(0, Math.min(1,
+    ((shoulder[0] - a[0]) * abx + (shoulder[1] - a[1]) * aby) / len2));
+  return Math.hypot(shoulder[0] - (a[0] + abx * t), shoulder[1] - (a[1] + aby * t));
+}
+
+function sweepGoal(previous: [number, number], goal: [number, number], bone: number, facing: number): [number, number] {
+  // Steer outward early, then let the offset vanish smoothly at the endpoint.
+  return [goal[0] + facing * .55 * (goal[1] - previous[1]) ** 2 / bone, goal[1]];
+}
+
+/** Withdrawal of a reach hand that must not pass through the arm's fold circle.
+ *
+ * A straight line from the key pose back to the rest hand can pass INSIDE
+ * |upper-fore| of the shoulder, where `solveArmIK` has no solution: it clamps the
+ * distance onto the fold circle, and once the hand crosses the shoulder's normal
+ * the elbow snaps to the other branch. The drawn forearm then turns 180 deg in a
+ * single substep, `segment-angle-rate` refuses that substep, and the whole
+ * substep -- its orientation declarations included -- is rolled back. Measured on
+ * a `think` beat followed by two view changes: the chord from the chin pose to
+ * the rest hand (64.6 px and 156.8 px from the shoulder) passes within 9.99 px of
+ * the shoulder while the fold radius is 17.31 px.
+ *
+ * Straight travel is kept verbatim whenever the chord clears the fold circle, so
+ * every withdrawal that already worked is byte-identical. Only a chord that would
+ * cut inside it is rerouted in polar coordinates about the shoulder: both ends lie
+ * outside the fold circle, and a polar interpolation keeps the radius between the
+ * two end radii, so the hand arcs around the shoulder instead of through it. The
+ * speed cap keeps its px/s meaning by being applied to the arc length.
+ */
+function retractHand(state: ActorState, previous: [number, number], rest: [number, number],
+  delta: number, shoulder = geometryShoulder(state)): [number, number] {
+  const speed = state.skeletonViews ? 240 : 480;
+  const settle = state.skeletonViews ? .05 : .1;
+  const straight = travelHand(previous, rest, settle, speed, delta);
+  if (!state.skeleton) return straight;
+  const fold = (Math.abs(state.skeleton.arm.upper - state.skeleton.arm.fore) + 1e-3) * state.scale;
+  if (!(fold > 0) || segmentClearance(shoulder, previous, rest) >= fold) return straight;
+  const pr = Math.hypot(previous[0] - shoulder[0], previous[1] - shoulder[1]);
+  const tr = Math.hypot(rest[0] - shoulder[0], rest[1] - shoulder[1]);
+  const pa = Math.atan2(previous[1] - shoulder[1], previous[0] - shoulder[0]);
+  let dth = Math.atan2(rest[1] - shoulder[1], rest[0] - shoulder[0]) - pa;
+  while (dth > Math.PI) dth -= 2 * Math.PI;
+  while (dth < -Math.PI) dth += 2 * Math.PI;
+  const arc = Math.hypot(tr - pr, ((pr + tr) / 2) * dth) || 1;
+  const fraction = Math.min(1, (speed * delta) / arc, settle ? delta / settle : 1);
+  // Never closer to the shoulder than the nearer END of the withdrawal: both
+  // ends are outside the fold circle, so the path cannot cut inside it.
+  const r = Math.max(pr + (tr - pr) * fraction, Math.min(pr, tr));
+  const a = pa + dth * fraction;
+  return [shoulder[0] + r * Math.cos(a), shoulder[1] + r * Math.sin(a)];
 }
 
 /** Bow envelope: bend in over the first 45%, hold to 62%, return upright. */
@@ -584,6 +700,16 @@ interface ActorState {
   skeleton: Skeleton | undefined;
   skeletonViews?: Record<FigureView,Skeleton>;
   orientation?: string;
+  /** Set on the ONE substep whose art view changed: the world offset its stance
+   *  anchors were rewritten by. A view change swaps the whole drawing, so the
+   *  feet must be placed by the new drawing's rest geometry; the offset is kept
+   *  for that substep only, so the proposal can tell a swapped drawing (not a
+   *  limb motion) from a snap. Cleared at the end of every substep. */
+  viewShift?: {l:[number,number];r:[number,number]};
+  /** Running sum of every `viewShift` this scene has applied. Never cleared: it
+   *  lets a comparison between two captures say whether the drawing changed in
+   *  between, which is what the frame-to-frame presentation check needs. */
+  viewShiftCum?: {l:[number,number];r:[number,number]};
   /** Current waist pitch in deg (0 = upright). */
   waist: number;
   /** Crouch 0..1. */
@@ -629,6 +755,7 @@ interface ActorState {
   /** The off hand's own hold (R7): a second, narrower channel — the left hand
    *  carries and releases, and never places, offers or strikes. */
   off: OffHandState;
+  refusal?: PickupRefusal;
   carryShoulder?:[number,number];
   reachShoulder?:[number,number];
   /** Shoulder-relative hand offset blend after binding (arm relaxes to carry). */
@@ -636,7 +763,8 @@ interface ActorState {
   /** Push hand drive: the force accelerates the HAND; a taut arm drags the body.
    *  Phase "approach" walks the pusher into arm's range first (his own legs —
    *  legitimate locomotion); "drive" extends the hand and conducts force. */
-  handDrive: {target: string; force: number; t: number; sec: number; speed: number; hand: [number, number]; contact: boolean; phase: "approach" | "drive"; contactT: number | null} | null;
+  stroke?: {recover:boolean; racket:string; target:string; serve:boolean; start:number; force:number; sec:number; hit?:number};
+  handDrive: {target: string; force: number; t: number; sec: number; speed: number; hand: [number, number]; contact: boolean; phase: "approach" | "drive"; contactT: number | null; recover: boolean; returnT?: number} | null;
   /** Where the hand grips the held prop relative to the hand point (the prop
    *  never teleports to the hand — it stays exactly where the grip landed).
    *  A declared socket supersedes it: the wrist block re-solves the socket
@@ -657,7 +785,7 @@ interface ActorState {
    *  shaped release rests the prop clear of the holder's body. */
   placeOut: number;
   /** Reaching/exerting/holding state: the world-space point the hand is at. */
-  reach: { tx: number; ty: number; target: string; contact: boolean } | null;
+  reach: { tx: number; ty: number; target: string; contact: boolean; chin?: boolean; sweepSpan?: number } | null;
   /** Preserve the outgoing contact hand until it has returned to rest. */
   retract: boolean;
   retractInfluence: number;
@@ -682,6 +810,8 @@ interface ActorState {
   /** Reach gesture in flight (point/wave/raise/think): the hand travels to a
    *  fixed aim at real hand speed, holds, then returns via the shared retract. */
   handGesture: {
+    sweep: boolean;
+    chin: boolean;
     kind: "point" | "wave" | "raise" | "think"; target: string; t: number; dur: number;
     /** Hand position when the beat started: the accent/settle span origin. */
     from: [number, number];
@@ -697,6 +827,9 @@ interface ActorState {
    *  drawn body about the grip design point, so the baked channels keep
    *  meaning what they always meant. */
   hang: {
+    armTime?: number;
+    tuckStart?: number;
+    tuck: boolean;
     support: MotorSupport;
     /** World pivot: the grip line point the hands hold. */
     pivot: [number, number];
@@ -738,6 +871,47 @@ interface PropState {
   falling: boolean;
   size: [number, number];
   touchBox?: {a: [number, number]; b: [number, number]};
+  strikeBox?: MotorPropInput["touchBox"];
+  /** Stage-space aim/anchor offset from the base point (#910); absent means the
+   *  prop's own frame centre. Never derived from `touchBox`. */
+  aim?: [number, number];
+}
+
+/** The CONTACT primitive (#910): the box a hand's circle must overlap for the
+ *  prop to be touched, shoved or struck. The box decides touch and nothing
+ *  else — no hand is aimed at its centre as a staging choice. */
+function propBoxWorld(prop: PropState, box = prop.touchBox): {a: [number, number]; b: [number, number]} {
+  return box
+    ? {a: [prop.x + box.a[0], prop.y + box.a[1]], b: [prop.x + box.b[0], prop.y + box.b[1]]}
+    : {a: [prop.x - prop.size[0] / 2, prop.y - prop.size[1]], b: [prop.x + prop.size[0] / 2, prop.y]};
+}
+
+/** The STAGING AIM/ANCHOR (#910): where a hand is sent, the height a drive hand
+ *  chases, the goal of a gesture at a prop. It is the prop's own declared
+ *  anchor (`placement.aim`, staged), NOT the contact box's centre.
+ *
+ *  Before #910 these were one point, and that is what made the shuttle's
+ *  declared box load-bearing: correcting the box re-aimed the serve. The box
+ *  says where the drawn body physically is (contact); the aim says where a hand
+ *  belongs (staging). A prop whose drawn body sits off its anchor can state
+ *  both, and each means only itself. Undeclared, the aim is the centre of the
+ *  prop's own drawn frame, so no prop needs a contact box in order to be aimed
+ *  at.
+ *
+ *  Exception, and it is a contact need rather than a conflation: a GRAB reaches
+ *  the drawn body (`propBodyAim`), because a hand cannot take hold of something
+ *  it does not touch. The box decides touch on that path too. */
+function propAim(prop: PropState, grip = false): [number, number] {
+  if (grip && prop.grip) { const offset=rotateVector(prop.grip.at,prop.rotation);return [prop.x+offset[0],prop.y+offset[1]]; }
+  if (prop.aim) return [prop.x + prop.aim[0], prop.y + prop.aim[1]];
+  return [prop.x, prop.y - prop.size[1] / 2];
+}
+
+/** The DRAWN BODY's centre: what a grabbing hand must reach. Used only by the
+ *  grab paths, where reaching the body IS the contact requirement (#910). */
+function propBodyAim(prop: PropState): [number, number] {
+  const box = propBoxWorld(prop);
+  return [(box.a[0] + box.b[0]) / 2, (box.a[1] + box.b[1]) / 2];
 }
 
 /** A declared support surface in stage space. A released prop falls to the
@@ -753,7 +927,7 @@ export interface MotorSupport {
   owner?: string;
   kind?: "hanging";
   /** Grip line the hands attach along (stage space). */
-  grip?: {x0: number; x1: number; y: number};
+  grip?: {x0: number; x1: number; y: number; oblique?: SkeletonPose["railView"]};
   /** Degrees the body may turn about the grip from its hanging rest pose. */
   rotationLimit?: {forward: number; back: number};
 }
@@ -804,6 +978,7 @@ function strikeProjectile(prop: PropState, dir: 1 | -1, force: number, sec: numb
  *  path's velocity write would overwrite the launch with a zero carry. */
 function clearHandHold(state: ActorState): void {
   state.holding = null;
+  delete state.refusal;
   state.holdRel = null;
   state.holdShape = 0;
   state.holdT = 0;
@@ -830,6 +1005,7 @@ function propOpenHand(state: ActorState, props: Map<string, PropState>, free = f
  *  offer and no strike: opening it is the whole release. */
 function clearOffHand(state: ActorState): void {
   state.off.holding = null;
+  delete state.off.refusal;
   state.off.grip = null;
   state.off.gripGoal = null;
   state.off.rel = null;
@@ -884,6 +1060,11 @@ function startFall(state: ActorState, dir: 1 | -1, dur = FALL_DUR): void {
   state.retract = state.retract || state.reach !== null;
 }
 
+function pairedProfile(state: ActorState, sk: Skeleton): boolean {
+  return state.skeletonViews?.side===sk &&
+    ["shoulder","elbow","hand"].every(j=>sk.joints[j+"_l"]!.every((v,i)=>v===sk.joints[j+"_r"]![i]));
+}
+
 /**
  * Slice B giant swing, attach (docs/8_MOTOR.md): a `swing` intent
  * binds the body to a hanging support's grip line. The hang placement is solved
@@ -893,14 +1074,14 @@ function startFall(state: ActorState, dir: 1 | -1, dur = FALL_DUR): void {
  * Returns false when the scene declares no hanging support (a diagnostic is
  * pushed instead of a silently ignored beat).
  */
-function startSwing(state: ActorState, intent: MotorIntent, supports: MotorSupport[], diagnostics: string[]): boolean {
+function startSwing(state: ActorState, intent: MotorIntent, supports: MotorSupport[], rejectAction: (message:string)=>void): boolean {
   if (state.hang || state.fallen || state.fall) return false;
   const hanging = supports.filter((support) => support.kind === "hanging" && support.grip && support.rotationLimit);
   const support = intent.target === undefined
     ? hanging[0]
     : hanging.find((candidate) => candidate.name === intent.target || candidate.owner === intent.target);
   if (!support) {
-    diagnostics.push(`swing: ${state.id} at ${intent.at.toFixed(3)}s has no hanging support${intent.target ? ` "${intent.target}"` : ""} to attach to; declare placement.kind "hanging" with a grip line and a rotationLimit`);
+    rejectAction(`swing: ${state.id} at ${intent.at.toFixed(3)}s has no hanging support${intent.target ? ` "${intent.target}"` : ""} to attach to; declare placement.kind "hanging" with a grip line and a rotationLimit`);
         return false;
   }
   if (!state.skeleton) return false;
@@ -908,6 +1089,10 @@ function startSwing(state: ActorState, intent: MotorIntent, supports: MotorSuppo
   const facing = geometryFacing(state);
   const space = state.skeleton.space;
   const grip = support.grip!;
+  if (grip.oblique && (!intent.tuck || !pairedProfile(state,state.skeleton) || grip.x1<=grip.x0)) {
+    rejectAction(`swing: ${state.id} oblique rail requires a tucked side pose with paired arm anchors and a positive grip span`);
+    return false;
+  }
   const pivot: [number, number] = [(grip.x0 + grip.x1) / 2, grip.y];
   // The shoulder hangs one bone-length below the grip, so the drawn hand lands
   // on it at full extension (the hand radius is not part of the bone reach).
@@ -923,7 +1108,7 @@ function startSwing(state: ActorState, intent: MotorIntent, supports: MotorSuppo
     Math.hypot(pivot[0] - hand[0], pivot[1] - hand[1]) / MOUNT_HAND_RATE,
   );
   state.hang = {
-    support, pivot,
+    support, pivot, tuck: intent.tuck === true,
     grip: [space.width / 2 + (pivot[0] - x) / k, space.height - (groundY - pivot[1]) / k],
     x, groundY,
     limit: support.rotationLimit!,
@@ -951,12 +1136,14 @@ function startSwing(state: ActorState, intent: MotorIntent, supports: MotorSuppo
 function swingAngle(hang: NonNullable<ActorState["hang"]>): number {
   const t = hang.t - hang.mountDur;
   const span = hang.limit.forward;
-  const angle = span * swingEnvelope(t, hang.turnDur);
+  const phase = swingEnvelope(t, hang.turnDur);
+  // Modulate speed by 30% without moving the mount, inversion or stop.
+  const arc = hang.tuck && span === 360 ? phase + .3 * Math.sin(2 * Math.PI * phase) / (2 * Math.PI) : phase;
+  const angle = span * arc;
   return Math.max(-hang.limit.back, Math.min(hang.limit.forward, angle));
 }
 
-/** The dangling legs: the feet hang straight down from the hips, so their
- *  targets are the declared rest soles placed from the current rig placement.
+/** Start with dangling legs and, when requested, fold toward the lower arc.
  *  The soles GLIDE there instead of being snapped on: at the takeover one foot
  *  is still mid-stride, and moving it the whole way in one substep extends the
  *  leg IK past its chain, which the whole-body proposal rejects. */
@@ -964,10 +1151,14 @@ function hangFeet(state: ActorState, dt: number): void {
   const sk = state.skeleton;
   if (!sk || !state.feet) return;
   const k = state.scale, dir = geometryFacing(state);
+  const hang = state.hang!;
+  const ramp = hang.tuckStart === undefined ? 0 : Math.min(1, (hang.t-hang.tuckStart)/.36);
+  const fold = ramp*ramp*(3-2*ramp) * (1+Math.cos(swingAngle(hang)*Math.PI/180))/2;
   for (const side of ['l', 'r'] as const) {
     const f = sk.joints[`foot_${side}`]!;
-    const target: [number, number] = [state.x + dir * (f[0] - sk.space.width / 2) * k,
-      state.groundY + (f[1] - sk.space.height) * k];
+    const leg = f[1]-sk.joints[`hip_${side}`]![1];
+    const target: [number, number] = [state.x + dir * (f[0] - sk.space.width / 2 - leg*.37*fold) * k,
+      state.groundY + (f[1] - sk.space.height - leg*.62*fold) * k];
     const foot = state.feet[side];
     foot.target = [approach(foot.target[0], target[0], HANG_FOOT_RATE * dt),
       approach(foot.target[1], target[1], HANG_FOOT_RATE * dt)];
@@ -982,15 +1173,15 @@ function hangFeet(state: ActorState, dt: number): void {
  * mounts a bar: the hands travel to the grip line while the body is still
  * standing on its feet, then the grip carries it and the placement settles onto
  * the hang at bounded rates (the whole-body proposal accepts every substep).
- * Through the turn the pose never changes: the renderer turns the whole drawn
- * body about the grip, so the joint/travel continuity checks see a rigid body.
+ * The renderer rotates the solved body about the grip. A tuck varies leg IK
+ * inside that frame while the grip stays fixed.
  *
  * The takeover is a rate-bounded handover, not a switch: the crouch, the waist
  * and the last half-step of the walk settle into the hang over a few substeps,
  * and the dangling soles glide onto the grip placement, so no part of the pose
  * snaps when the weight leaves the feet.
  */
-function advanceHang(state: ActorState, dt: number, diagnostics: string[]): void {
+function advanceHang(state: ActorState, dt: number, rejectAction: (message:string)=>void): void {
   const hang = state.hang;
   if (!hang) return;
   hang.t += dt;
@@ -1011,7 +1202,7 @@ function advanceHang(state: ActorState, dt: number, diagnostics: string[]): void
   // shoulder sits exactly one bone below the pivot by construction.
   const gripSpan = Math.hypot(hang.pivot[0] - shoulder[0], hang.pivot[1] - shoulder[1]);
   if (!hang.engaged && (gripSpan > bone || gripSpan < inner)) {
-    diagnostics.push(`swing: ${state.id} cannot hold its grip at ${hang.support.name ?? "the hanging support"} (${hang.pivot[0].toFixed(0)},${hang.pivot[1].toFixed(0)}); the grip sits ${gripSpan.toFixed(1)}px from the shoulder and this figure holds between ${inner.toFixed(1)}px and ${bone.toFixed(1)}px — stage the bar so its grip line is one extended arm above the staged shoulder`);
+    rejectAction(`swing: ${state.id} cannot hold its grip at ${hang.support.name ?? "the hanging support"} (${hang.pivot[0].toFixed(0)},${hang.pivot[1].toFixed(0)}); the grip sits ${gripSpan.toFixed(1)}px from the shoulder and this figure holds between ${inner.toFixed(1)}px and ${bone.toFixed(1)}px — stage the bar so its grip line is one extended arm above the staged shoulder`);
     state.hang = null;
     state.retract = false;
     return;
@@ -1030,6 +1221,7 @@ function advanceHang(state: ActorState, dt: number, diagnostics: string[]): void
     state.reach = {tx: next[0], ty: next[1], target: hang.support.name ?? "swing", contact: true};
     if (Math.hypot(next[0] - hang.pivot[0], next[1] - hang.pivot[1]) <= 0.5) {
       hang.engaged = true;
+      if (hang.tuck) hang.tuckStart = hang.t;
       // The mount ended earlier than planned: give the turn the rest of the
       // beat instead of the shorter window the estimate allowed.
       hang.mountDur = Math.min(hang.mountDur, hang.t);
@@ -1057,15 +1249,37 @@ function advanceHang(state: ActorState, dt: number, diagnostics: string[]): void
   state.reach = {tx: hang.pivot[0], ty: hang.pivot[1], target: hang.support.name ?? "swing", contact: true};
 }
 
-/** Walk arrival hooks: a pending grab starts, and a push drive takes over
- *  from the walk. Shared by the normal arrival and the clamp-pinned arrival. */
 function geometryFacing(state: ActorState): 1|-1 {
-  if (!state.skeletonViews || !state.orientation || state.orientation==='front' || state.orientation==='back') return state.facing;
-  return state.orientation==='left' || state.orientation.endsWith('-left') ? -1 : 1;
+  if (!state.skeletonViews) return state.facing;
+  return facingOfOrientation(state.orientation, state.facing);
+}
+/** Which way the drawn rest geometry faces for a declared orientation. Front and
+ *  back drawings keep the staged facing; every left-hand view mirrors it. */
+function facingOfOrientation(orientation: string|undefined, fallback: 1|-1): 1|-1 {
+  if (!orientation || orientation==='front' || orientation==='back') return fallback;
+  return orientation==='left' || orientation.endsWith('-left') ? -1 : 1;
 }
 function geometryShoulder(state: ActorState, pitch=state.waist, crouch=state.crouch): [number,number] {
   return shoulderAt(state.x,state.groundY,state.scale,geometryFacing(state),state.body,pitch+(state.skeletonViews?state.lean:0),crouch);
 }
+/** Aim just to the reaching side of the chin. In a front drawing a vertical
+ * lift from the shoulder puts the palm alongside the ear instead. */
+function thinkingAim(state: ActorState, shoulder: [number,number], bone: number, chin: boolean): [number,number] {
+  const neck = state.skeleton?.joints.neck;
+  const joint = state.skeleton?.joints.shoulder_r;
+  if (!chin || state.orientation !== "front" || !neck || !joint) {
+    return [shoulder[0] + state.facing * bone * 0.06, shoulder[1] - bone * 0.42];
+  }
+  const facing = geometryFacing(state);
+  const angle = facing * (state.waist + state.lean) * Math.PI / 180;
+  const dx = facing * (neck[0] - joint[0]) * .7 * state.scale;
+  const dy = (neck[1] - joint[1]) * state.scale;
+  return [
+    shoulder[0] + dx * Math.cos(angle) - dy * Math.sin(angle),
+    shoulder[1] + dx * Math.sin(angle) + dy * Math.cos(angle),
+  ];
+}
+
 function geometryShoulderL(state: ActorState, pitch=state.waist, crouch=state.crouch): [number,number] {
   return shoulderAt(state.x,state.groundY,state.scale,geometryFacing(state),state.body,pitch+(state.skeletonViews?state.lean:0),crouch,"l");
 }
@@ -1076,23 +1290,57 @@ function clampHandToReach(state: ActorState, hand: [number,number], side: "r" | 
   return d>reach ? [sh[0]+dx/d*reach,sh[1]+dy/d*reach] : hand;
 }
 
+/** Refusing a pickup must never arm the contact/bind controller. The carry
+ * channel can acknowledge the request without opening the occupied hand. */
+function refuseOccupiedPickup(state: ActorState, side: "r" | "l", target: string, now: number, diagnostics: string[]): boolean {
+  const hand = side === "l" ? state.off : state;
+  if (!hand.holding) return false;
+  const held = hand.holding;
+  if (held !== target && !(hand.refusal?.target === target && hand.refusal.at === now)) {
+    hand.refusal = {held, target, at: now};
+    diagnostics.push(`pickup refused: ${state.id} cannot pick up ${target} with the ${side === "l" ? "left" : "right"} hand at ${now.toFixed(3)}s; that hand is holding ${held}`);
+  }
+  return true; // Picking up what this hand already holds is an idempotent no-op.
+}
+
+const PICKUP_REFUSAL_RETURN = .42;
+const PICKUP_REFUSAL_END = .44 + PICKUP_REFUSAL_RETURN;
+
+/** A short reach with the occupied hand, not a contact attempt: leave
+ * posture, grip, and ownership to the carry block. */
+function pickupRefusalGoal(state: ActorState, refusal: PickupRefusal, prop: PropState,
+  shoulder: [number, number], carry: [number, number], now: number): [number, number] {
+  const aim = prop.grip ? propAim(prop, true) : propBodyAim(prop);
+  const dx = aim[0] - shoulder[0], dy = aim[1] - shoulder[1];
+  const bone = (state.skeleton ? state.skeleton.arm.upper + state.skeleton.arm.fore : state.body.armReach) * state.scale;
+  const fraction = Math.min(1, bone * POINT_BONE_EXTENSION / (Math.hypot(dx, dy) || 1));
+  const elapsed = now - refusal.at;
+  const weight = smoothstep01(elapsed / .32) * (1 - smoothstep01((elapsed - .44) / PICKUP_REFUSAL_RETURN));
+  return reachableHand(state, shoulder, [
+    carry[0] + (shoulder[0] + dx * fraction - carry[0]) * weight,
+    carry[1] + (shoulder[1] + dy * fraction - carry[1]) * weight,
+  ]);
+}
+
+/** Walk arrival hooks shared by normal and clamp-pinned arrival. */
 function arriveMotorWalk(
   state: ActorState,
-  actors: Map<string, ActorState>,
   props: Map<string, PropState>,
+  now: number,
+  diagnostics: string[],
 ): void {
   state.vx = 0;
   const propId = state.grabTarget;
   if (propId) {
     const prop = props.get(propId);
-    if (prop && !state.holding && !state.grab) state.grab = {propId, t: 0, notBefore:state.grabContactAt, accent: state.grabAccent ?? 0};
+    if (prop && !refuseOccupiedPickup(state, "r", propId, now, diagnostics) && !state.grab) state.grab = {propId, t: 0, notBefore:state.grabContactAt, accent: state.grabAccent ?? 0};
     state.grabTarget = null;
   }
   // The off hand's own arrival hook (R7): a left-hand pickup starts here.
   const offPropId = state.off.grabTarget;
   if (offPropId) {
     const prop = props.get(offPropId);
-    if (prop && !state.off.holding && !state.off.grab) state.off.grab = {propId: offPropId, t: 0, notBefore: state.grabContactAt, accent: state.off.grabAccent ?? 0};
+    if (prop && !refuseOccupiedPickup(state, "l", offPropId, now, diagnostics) && !state.off.grab) state.off.grab = {propId: offPropId, t: 0, notBefore: state.grabContactAt, accent: state.off.grabAccent ?? 0};
     state.off.grabTarget = null;
   }
   if (state.handDrive?.phase === "approach") {
@@ -1119,6 +1367,11 @@ function arriveMotorWalk(
 export function simulateScene(scene: MotorScene): MotorTrajectory {
   const frameCount = Math.max(1, Math.ceil(scene.durationSec * FPS));
   let diagnostics: string[] = [];
+  let failedActions: string[] = [];
+  const rejectAction = (message:string) => {
+    diagnostics.push(message);
+    failedActions.push(message);
+  };
   let exhaustedActors = new Set<string>();
   let actors = new Map<string, ActorState>(
     scene.actors.map((actor) => [actor.id, {
@@ -1130,10 +1383,23 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
     }]),
   );
   let props = new Map<string, PropState>(
-    scene.props.map((prop) => [prop.id, { id: prop.id, x: prop.x, y: prop.y, vx: 0, vy: 0, falling: false, size: prop.size, solid: prop.solid, touchBox: prop.touchBox, grip: prop.grip, rotation: prop.rotation ?? 0, carryVelocity: [0,0], projectile: prop.projectile }]),
+    scene.props.map((prop) => [prop.id, { id: prop.id, x: prop.x, y: prop.y, vx: 0, vy: 0, falling: false, size: prop.size, solid: prop.solid, touchBox: prop.touchBox, strikeBox: prop.strikeBox, aim: prop.aim, grip: prop.grip, rotation: prop.rotation ?? 0, carryVelocity: [0,0], projectile: prop.projectile }]),
   );
   /** Capability beats, in the order they happened. */
   const events: MotorEvent[] = [];
+  const pours=scene.actors.flatMap(actor=>actor.intents.filter(i=>i.intent==="pour").map(i=>{
+    const pot=scene.props.find(p=>p.id===i.target), cup=scene.props.find(p=>p.id===i.cup);
+    if(pot?.art!=="prop/teapot" || !pot.grip || cup?.art!=="prop/teacup" || cup.heldBy)
+      throw new Error("pour requires a teapot with a grip and a stationary teacup");
+    return {actor:actor.id,pot,cup,start:i.at,duration:i.duration};
+  }));
+  pours.sort((a,b)=>a.start-b.start);
+  for(const [index,pour] of pours.entries()){
+    if(pours.slice(0,index).some(previous=>
+      previous.pot.id===pour.pot.id && previous.start+previous.duration>pour.start))
+      throw new Error("pour cannot overlap another tilt of the same pot");
+  }
+  if(new Set(pours.map(p=>p.cup.id)).size!==pours.length)throw new Error("pour supports one fill per cup per scene");
 
   for(const input of scene.actors){
     if(!input.skeletonViews)continue;
@@ -1213,15 +1479,6 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
     }
   };
 
-  const propBoxWorld = (prop: PropState): {a: [number, number]; b: [number, number]} =>
-    prop.touchBox
-      ? {a: [prop.x + prop.touchBox.a[0], prop.y + prop.touchBox.a[1]], b: [prop.x + prop.touchBox.b[0], prop.y + prop.touchBox.b[1]]}
-      : {a: [prop.x - prop.size[0] / 2, prop.y - prop.size[1]], b: [prop.x + prop.size[0] / 2, prop.y]};
-  const propAim = (prop: PropState, grip = false): [number, number] => {
-    if (grip && prop.grip) { const offset=rotateVector(prop.grip.at,prop.rotation);return [prop.x+offset[0],prop.y+offset[1]]; }
-    const box = propBoxWorld(prop);
-    return [(box.a[0] + box.b[0]) / 2, (box.a[1] + box.b[1]) / 2];
-  };
   /** The hand point for an actor reaching toward an aim at a given posture. */
   const handTargetAt = (state: ActorState, aim: [number, number], pitch: number, crouch: number, x=state.x): [number, number] => {
     const k = state.scale;
@@ -1279,7 +1536,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
    * bowed torso and head overlapping the other actor. Arms are excluded — a
    * handover is a hand meeting a hand across the gap on purpose.
    */
-  const drawnBodyReach = (state: ActorState, dir: 1 | -1): number => {
+  const drawnBodyReach = (state: ActorState, dir: 1 | -1, head?: {headTilt: number; headY: number}): number => {
     const sk = state.skeleton;
     if (!sk) return state.body.halfWidth * state.scale;
     const pose = state.skeletonPose;
@@ -1293,7 +1550,14 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
       if (!box) continue;
       const [a, b] = box;
       for (const p of [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]]] as [number, number][]) {
-        const dx = waist[0] + (p[0] - waist[0]) * c - (p[1] - waist[1]) * s;
+        let [x,y] = p;
+        if (key === "head" && head) {
+          const neck = sk.joints.neck ?? waist;
+          const angle = head.headTilt * Math.PI / 180;
+          x = neck[0] + (p[0]-neck[0])*Math.cos(angle) - (p[1]-neck[1])*Math.sin(angle);
+          y = neck[1] + (p[0]-neck[0])*Math.sin(angle) + (p[1]-neck[1])*Math.cos(angle) + head.headY;
+        }
+        const dx = waist[0] + (x - waist[0]) * c - (y - waist[1]) * s * (head ? pose?.torsoScaleY ?? 1 : 1);
         reach = Math.max(reach, (dx - center) * state.facing * dir * state.scale);
       }
     }
@@ -1404,9 +1668,9 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
   };
   interface LiveState extends WholeBodyState {
     controllers:{actors:Map<string,ActorState>;props:Map<string,PropState>;queues:Map<string,MotorIntent[]>;
-      diagnostics:string[];exhaustedActors:Set<string>};
+      diagnostics:string[];failedActions:string[];exhaustedActors:Set<string>};
   }
-  const capture=(time:number):LiveState=>{
+  const capture=(time:number, heads?: Map<string,{headTilt:number;headY:number}>):LiveState=>{
     const nativeActors:WholeBodyState['actors']={};
     for(const state of actors.values()){
       if(!state.skeletonViews||!state.skeleton)continue;
@@ -1416,6 +1680,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         orientation:state.orientation,skeleton:sk,artwork:true,motor:true,lean:state.lean,
         walk:state.walkPhase,waist:state.waist,crouch:state.crouch,contact:state.reach?.contact,
         ...(state.reach?{reach:[state.reach.tx,state.reach.ty] as [number,number],
+          ...(state.reach.chin?{chin:true}:{}),
           ...(state.retract?{reachInfluence:state.retractInfluence}:{})}:{}),
         ...(state.off.reach?{reachLeft:[state.off.reach.tx,state.off.reach.ty] as [number,number],
           contactLeft:state.off.reach.contact}:{}),
@@ -1426,24 +1691,30 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
           return {...event,progress:Math.max(0,Math.min(1,(frame-start)/(end-start))),active:frame>=start&&frame<end};
         })})),
       };
-      const figure=solveActorFigure(actor);state.skeletonPose=figure.skeletonPose;state.reachShoulder=geometryShoulder(state);
-      // A hang is a two-hand grip, and the reach model is single-hand: the left
-      // arm mirrors the right one's angles onto the same grip point (the side
-      // view's two arm chains share one set of joints). It is a bounded blend,
-      // not a copy — an instant mirror is a 173deg limb swing the joint-rate
-      // gate rightly rejects.
+      const priorLeft = state.skeletonPose?.armL;
+      const priorRight = state.skeletonPose?.armR;
+      const figure=solveActorFigure(actor);heads?.set(state.id,figure.pose);state.skeletonPose=figure.skeletonPose;state.reachShoulder=geometryShoulder(state);
+      // Coincident side arms can follow one trajectory from the same pose.
+      // Otherwise advance only by elapsed hang time. Baseline capture and
+      // proposal retries must not advance the free arm twice.
       if (state.hang && figure.skeletonPose.armR) {
         const goal=figure.skeletonPose.armR;
-        const from=state.skeletonPose.armL??goal;
-        state.skeletonPose={...state.skeletonPose,armL:{
-          upper:approach(from.upper,goal.upper,HANG_ARM_RATE*DT),
-          lower:approach(from.lower,goal.lower,HANG_ARM_RATE*DT)}} as SkeletonPose;
+        const from=priorLeft??state.skeletonPose.armL??goal;
+        const together = priorLeft && priorRight && priorLeft.upper === priorRight.upper && priorLeft.lower === priorRight.lower &&
+          ["shoulder","elbow","hand"].every(j => sk.joints[j+"_l"]!.every((v,i) => v === sk.joints[j+"_r"]![i]));
+        const step = HANG_ARM_RATE * Math.max(0, state.hang.t - (state.hang.armTime ?? 0));
+        state.hang.armTime = state.hang.t;
+        state.skeletonPose={...state.skeletonPose,armL:together ? {...goal} : {...goal,
+          upper:approach(from.upper,goal.upper,step),
+          lower:approach(from.lower,goal.lower,step)}} as SkeletonPose;
       }
       nativeActors[state.id]={skeleton:sk,x:state.x,y:state.groundY,scale:state.scale,
         flipped:figure.flipped,pose:state.skeletonPose!,footTargets:actor.worldFootTargets!,
         support:{l:state.feet!.l.swing?null:state.feet!.l.target,r:state.feet!.r.swing?null:state.feet!.r.target},
         ...(state.hang?.engaged?{grip:[state.hang.pivot[0],state.hang.pivot[1]] as [number,number],support:{l:null,r:null}}:{}),
         soleOffset:{l:(sk.space.height-sk.joints.foot_l![1])*state.scale,r:(sk.space.height-sk.joints.foot_r![1])*state.scale},
+        ...(state.viewShift?{viewShift:state.viewShift}:{}),
+        ...(state.viewShiftCum?{viewShiftCum:state.viewShiftCum}:{}),
         ...(state.reach&&!state.retract?{palmTarget:[state.reach.tx,state.reach.ty] as [number,number]}:{}),
         ...(state.off.reach?{palmTargetL:[state.off.reach.tx,state.off.reach.ty] as [number,number]}:{}),
       };
@@ -1456,32 +1727,94 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
       return [id,{x:p.x,y:p.y,rotation:p.rotation,...(p.projectile?{projectile:true}:{}),
         ...(owner?{owner:owner.id,hand:"r" as const,socket:p.grip?.at??offset,radius:p.grip?.radius??1.6}:{}),
         ...(!owner&&offOwner?{owner:offOwner.id,hand:"l" as const,socket:p.grip?.at??offOffset,radius:p.grip?.radius??1.6}:{})}];
-    })),controllers:{actors,props,queues,diagnostics,exhaustedActors}};
+    })),controllers:{actors,props,queues,diagnostics,failedActions,exhaustedActors}};
   };
   let lastPresentation:LiveState|undefined,lastPresentationTime:number|undefined;
   const totalSubsteps = frameCount * SUBSTEPS;
   for (let step = 0; step < totalSubsteps; step++) {
     const now = step * DT;
+    // Frame index of this substep; orientation declarations are quantized to it
+    // with the same Math.round the camera uses, so a cut and the drawing swap it
+    // hides land on one frame.
+    const nowFrame = Math.floor(step / SUBSTEPS);
     const previousProps=new Map([...props].map(([id,p])=>[id,[p.x,p.y] as [number,number]]));
 
     const advanceSubstep=(delta:number)=>{
+    // A view-change marker lives for exactly one substep. Clearing it here, at
+    // the top, means the substep that swaps the drawing is the only one the
+    // proposal treats as a re-registration.
+    for(const state of actors.values()) if(state.viewShift) delete state.viewShift;
     // Asset projections are body state, just like their renderer orientation.
     // Updating the collider/reach model before control keeps palms and physics
     // on the same native drawing without changing legacy figure trajectories.
     for (const input of scene.actors) {
       if (!input.skeletonViews) continue;
       const state=actors.get(input.id)!;
-      const orientation=[...(input.orientations??[])].sort((a,b)=>a.at-b.at).filter((o)=>o.at<=now).at(-1)?.orientation??'front';
+      // A view declaration is usually authored on the same line as a `camera.cut`,
+      // and the camera quantizes that line's start with Math.round(start*fps)
+      // (studio/performance/evaluate.ts, cameraKeysFromTracks). Comparing raw
+      // seconds here instead (at<=now, i.e. ceil at frame starts) made every cut
+      // whose start has a fractional frame in (0,0.5] keep the OLD body for the
+      // first frame of the NEW shot: the cut landed on frame N, the drawing
+      // swapped on N+1. Measured on the signed comedy-checkin film: starts
+      // 80.250 and 206.141 each leaked one frame, 179.644 (fraction >=0.5) did
+      // not. Quantizing with the camera's rounding makes "hide the turn behind
+      // the cut" actually hidden, and is a no-op for whole-frame starts -- no
+      // accepted episode declares an orientation inside a scene (all are at: 0).
+      const orientation=[...(input.orientations??[])].sort((a,b)=>a.at-b.at).filter((o)=>Math.round(o.at*FPS)<=nowFrame).at(-1)?.orientation??'front';
       if (orientation===state.orientation) continue;
+      const previousSkeleton=state.skeleton,previousOrientation=state.orientation;
       state.orientation=orientation;
       state.skeleton=input.skeletonViews[figureViewForOrientation(orientation)];
       state.body=bodyOf(state.skeleton,true);
+      // A view change swaps the whole drawing, so a stance foot's world anchor
+      // belongs to the NEW drawing's rest geometry. Carrying the old anchor over
+      // is what refused every view change that reaches the side view: the foot
+      // stayed at the front view's sole height while `soleOffset` had already
+      // switched drawing, and `sole-height` read the difference (1.056 px) as a
+      // slide. Re-registering the anchor here is a change of drawing, not a
+      // step, so the offset is recorded for the proposal to tell them apart.
+      if(state.feet&&previousSkeleton){
+        const k=state.scale;
+        const restAt=(sk:Skeleton,d:number,side:'l'|'r'):[number,number]=>{
+          const f=sk.joints[`foot_${side}`]!;
+          return [state.x+d*(f[0]-sk.space.width/2)*k,state.groundY+(f[1]-sk.space.height)*k];
+        };
+        const dirBefore=facingOfOrientation(previousOrientation,state.facing);
+        const dirAfter=geometryFacing(state);
+        const shift={l:[0,0] as [number,number],r:[0,0] as [number,number]};
+        for(const side of ['l','r'] as const){
+          const before=restAt(previousSkeleton,dirBefore,side);
+          const after=restAt(state.skeleton,dirAfter,side);
+          shift[side]=[after[0]-before[0],after[1]-before[1]];
+          const foot=state.feet[side];
+          for(const pt of ['target','from','landing'] as const)
+            foot[pt]=[foot[pt][0]+shift[side][0],foot[pt][1]+shift[side][1]] as [number,number];
+        }
+        state.viewShift=shift;
+        const cum=state.viewShiftCum??{l:[0,0] as [number,number],r:[0,0] as [number,number]};
+        state.viewShiftCum={l:[cum.l[0]+shift.l[0],cum.l[1]+shift.l[1]],
+          r:[cum.r[0]+shift.r[0],cum.r[1]+shift.r[1]]};
+      }
     }
     // Start intents whose time has come.
     for (const [id, queue] of queues) {
       const state = actors.get(id)!;
       while (queue.length && queue[0]!.at <= now) {
         const intent = queue.shift()!;
+        // A receiver pursuing the holder can displace the serve before
+        // launch. Wait only for a scheduled or active strike by that holder.
+        if (intent.intent === "push" && intent.target && state.skeletonViews &&
+            props.get(intent.target)?.projectile?.struck === "instant") {
+          const holder = [...actors.values()].find(other => other !== state && other.holding === intent.target);
+          if (holder && (holder.handDrive?.target === intent.target ||
+              queues.get(holder.id)?.some(next => next.intent === "push" &&
+                next.target === intent.target && next.at <= now + INTERCEPT_LOOKAHEAD_SEC))) {
+            queue.push({...intent, at: now + delta});
+            queue.sort((a, b) => a.at - b.at);
+            continue;
+          }
+        }
         // M5 anticipation: the beat waits out its pre-roll and is re-queued.
         if (startAnticipation(state, intent, now, queue)) continue;
         if (intent.intent === "move") {
@@ -1498,7 +1831,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
             // overstretched stance leg (the earlier move's landing belonged to
             // the outgoing direction).
             state.walkEase = state.walkBackward && state.walkPhase > 0 ? WALK_EASE_SEC : 0;
-            // Moves at props halt at the prop's edge: pick up, do not walk through.
+            // Props are valid approach marks, but a walk does not imply a pickup.
             const isProp = !actors.has(intent.target!) && scene.props.some((prop) => prop.id === intent.target);
             const dir = Math.sign(tx - state.x) || state.facing;
             if (isProp || intent.grab) {
@@ -1513,7 +1846,9 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
                 : tx - dir * shoulderFromCenter * state.scale * 0.92;
               if (state.skeletonViews && isProp) {
                 const prop = props.get(intent.target!)!;
-                const aim = propAim(prop,true), box = propBoxWorld(prop);
+                // A grab reaches the drawn body (contact), or the socket if it
+                // has one; never the staging anchor.
+                const aim = prop.grip ? propAim(prop,true) : propBodyAim(prop), box = propBoxWorld(prop);
                 if (prop.grip) state.moveTarget=aim[0]-geometryFacing(state)*state.body.shoulderFromWaist[0]*state.scale;
                 const candidate = state.moveTarget;
                 let reachable = false;
@@ -1528,10 +1863,9 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
                   state.moveTarget = aim[0] - (bent[0]-state.x);
                 }
               }
-              // The grabbed object: the move target for prop pickups, or the
-              // declared `grab` for receiver moves (handover). A move that names
-              // the off hand arms THAT hand's controller instead (R7).
-              const grabId = intent.grab ?? (isProp ? intent.target! : null);
+              // Pickup and handover explicitly name what to grab. Targeting a
+              // prop only chooses the approach; it does not arm a hand.
+              const grabId = intent.grab ?? null;
               state.grabTarget = intent.hand === "hand_l" ? null : grabId;
               if (intent.hand === "hand_l") state.off.grabTarget = grabId;
               state.grabContactAt = intent.contactAt;
@@ -1551,6 +1885,14 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
           } else {
             state.moveTarget = state.x;
           }
+        } else if (intent.intent === "push" && intent.racket) {
+          const gear=props.get(intent.racket);
+          if (state.off.holding!==intent.racket || !gear?.grip || !gear.aim || !gear.touchBox ||
+              !intent.target || props.get(intent.target)?.projectile?.struck!=="instant")
+            throw new Error("racket strike requires a left-held racket with grip, aim, body and an instant projectile");
+          if(state.stroke && state.stroke.hit===undefined)
+            rejectAction(`racket missed: ${state.id} started another stroke before hitting ${state.stroke.target} with ${state.stroke.racket} at ${now.toFixed(3)}s`);
+          state.stroke={recover:intent.recover===true,racket:intent.racket,target:intent.target,serve:state.holding===intent.target,start:now,force:intent.force??1,sec:intent.forceSec??.16};
         } else if (intent.intent === "push") {
           const tx = intent.target !== undefined ? scene.resolveX(intent.target) : undefined;
           if (tx !== undefined && state.handDrive === null) {
@@ -1576,11 +1918,16 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
             const stopGap = target
               ? (state.body.halfWidth + target.body.halfWidth) * state.scale + state.body.armReach * state.scale
               : 140 * state.scale;
-            state.moveTarget = held ? null : aimX - dir * stopGap;
+            // Native flight reception prepares the hand now, rather than waiting
+            // for a walk to finish at a mark the projectile has already left.
+            // Legacy figures retain their historical push/return geometry.
+            const airborne = !!(state.skeletonViews && props.get(intent.target!)?.falling && props.get(intent.target!)?.projectile);
+            state.moveTarget = held || airborne ? null : aimX - dir * stopGap;
             state.handDrive = {
               target: intent.target!, force: clamp(intent.force ?? 0.7, 0.1, 2),
+              recover: intent.recover === true && !!held && props.get(intent.target!)?.projectile?.struck === "instant",
               t: 0, sec: intent.forceSec ?? 0.25, speed: 0, hand: held ?? [rest[0], rest[1]], contact: false,
-              phase: held ? "drive" : "approach", contactT: null,
+              phase: held || airborne ? "drive" : "approach", contactT: null,
             };
           }
         } else if (intent.intent === "grab") {
@@ -1590,7 +1937,9 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
             if (state.off.holding !== targetId && state.off.grab?.propId !== targetId) {
               const prop = props.get(targetId);
               const accent = Math.min(1, Math.max(0, Number(intent.accent ?? 0)));
-              if (prop && state.moveTarget === null) state.off.grab = {propId: targetId, t: 0, notBefore: intent.contactAt, accent};
+              if (prop && state.moveTarget === null) {
+                if (!refuseOccupiedPickup(state, "l", targetId, now, diagnostics)) state.off.grab = {propId: targetId, t: 0, notBefore: intent.contactAt, accent};
+              }
               else if (prop) { state.off.grabTarget = targetId; state.off.grabAccent = accent; }
             }
             continue;
@@ -1606,7 +1955,9 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
           if (state.holding !== targetId && state.grab?.propId !== targetId) {
             const prop = props.get(targetId);
             const accent = Math.min(1, Math.max(0, Number(intent.accent ?? 0)));
-            if (prop && state.moveTarget === null) state.grab = {propId: targetId, t: 0, notBefore:intent.contactAt, accent};
+            if (prop && state.moveTarget === null) {
+              if (!refuseOccupiedPickup(state, "r", targetId, now, diagnostics)) state.grab = {propId: targetId, t: 0, notBefore:intent.contactAt, accent};
+            }
             else if (prop) { state.grabTarget = targetId; state.grabAccent = accent; } // grab on arrival
           }
         } else if (intent.intent === "release") {
@@ -1655,6 +2006,8 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
             if (tx !== undefined) state.facing = (Math.sign(tx - state.x) || state.facing) as 1 | -1;
           }
           state.handGesture = {kind: intent.intent, target: intent.target ?? "", t: 0, dur: Math.max(0.3, intent.duration),
+            chin: intent.intent === "think" && intent.chin === true && !!state.skeletonViews && state.orientation === "front",
+            sweep: intent.intent === "raise" && intent.sweep === true,
             from: state.reach ? [state.reach.tx, state.reach.ty] : restHandAt(state),
             accent: Math.min(1, Math.max(0, Number(intent.accent ?? 0))),
             settle: Math.min(1, Math.max(0, Number(intent.settle ?? 0))),
@@ -1665,7 +2018,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
           state.retract = false;
           state.retractInfluence = 1;
         } else if (intent.intent === "swing") {
-          startSwing(state, intent, scene.supports ?? [], diagnostics);
+          startSwing(state, intent, scene.supports ?? [], rejectAction);
         } else if (intent.intent === "fall") {
           // Fall-classified event (slice 4): balance cuts directly; the
           // authored duration scales the collapse span (face the target first,
@@ -1690,6 +2043,22 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
       const targetProp = props.get(drive.target);
       const targetX = targetActor?.x ?? targetProp?.x;
       if (targetX === undefined) { state.handDrive = null; continue; }
+      // After a served projectile leaves the hand, continued pursuit can
+      // drag the server into the return. Let the shared withdrawal take over.
+      if (drive.recover && drive.contactT !== null && drive.t - drive.contactT > drive.sec &&
+          targetProp && targetProp.vx * state.facing < 0) drive.returnT ??= drive.t;
+      if (drive.returnT !== undefined && drive.t - drive.returnT >= 1 / FPS) {
+        const sh = geometryShoulder(state);
+        const span = state.body.armReach * state.scale;
+        const guard: [number,number] = [sh[0] - state.facing * .2 * span, sh[1] + .45 * span];
+        drive.hand = travelHand(drive.hand, guard, 0, 480, delta);
+        state.reach = {tx: drive.hand[0], ty: drive.hand[1], target: drive.target, contact: false};
+        if (drive.t - drive.returnT > .35 || Math.hypot(drive.hand[0]-guard[0],drive.hand[1]-guard[1]) < 1) {
+          state.handDrive = null;
+          state.retract = true;
+        }
+        continue;
+      }
       if (drive.t > (drive.contactT ?? 0) + drive.sec + (drive.contactT === null ? 1.2 : 0.45)) {
         // Force window over: the arm relaxes back to rest and the brace lean
         // releases, both at honest rates (not an unbounded ease).
@@ -1725,7 +2094,8 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
             b: [targetActor.x + targetBody.halfWidth * targetActor.scale, targetActor.groundY - (targetBody.groundToWaist - targetBody.crouchDrop * targetActor.crouch) * targetActor.scale] as [number, number],
           }
         : targetProp
-          ? propBoxWorld(targetProp)
+          ? propBoxWorld(targetProp, targetProp.falling && drive.contactT === null
+              ? targetProp.strikeBox : targetProp.touchBox)
           : undefined;
       const inContact = targetBox !== undefined && circleOverlapsBox({center: drive.hand, radius: state.body.handRadius * state.scale}, targetBox);
       drive.contact = inContact;
@@ -1767,6 +2137,22 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         // yanked the taut hand and froze the whole-body proposal).
         state.lean = approach(state.lean, -dir * REACTION_LEAN * drive.force, WAIST_RATE * delta);
       }
+      // An airborne projectile is intercepted, not chased at its stale height.
+      // Search the live ballistic path for an aim inside the bent arm envelope;
+      // locomotion and the ordinary contact test remain the only authorities.
+      let intercept: [number, number] | undefined;
+      if (state.skeletonViews && targetProp?.projectile && targetProp.falling && drive.contactT === null) {
+        const shoulder = geometryShoulder(state);
+        const reach = state.body.armReach * state.scale * POINT_BONE_EXTENSION;
+        for (let ahead = delta; ahead <= INTERCEPT_LOOKAHEAD_SEC; ahead += DT) {
+          const aim: [number, number] = [targetProp.x + targetProp.vx * ahead,
+            targetProp.y + targetProp.vy * ahead + 0.5 * GRAVITY * ahead * ahead];
+          if (Math.hypot(aim[0] - shoulder[0], aim[1] - shoulder[1]) > reach) continue;
+          if (Math.hypot(aim[0] - drive.hand[0], aim[1] - drive.hand[1]) > INTERCEPT_PLAN_SPEED * ahead) continue;
+          intercept = aim;
+          break;
+        }
+      }
       // Hand motion: accelerate toward the target; brace on contact. The
       // drive hand obeys the same 480 px/s honest-travel cap as every other
       // hand motion (grab/withdraw) — including the vertical aim chase, so
@@ -1781,8 +2167,8 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
             ? propAim(targetProp)[1]
             : state.groundY - 300 * state.scale;
         const step = drive.speed * delta;
-        const goalX = drive.hand[0] + dir * step;
-        const goalY = drive.hand[1] + clamp(targetAimY - drive.hand[1], -step, step);
+        const goalX = intercept ? drive.hand[0] + clamp(intercept[0] - drive.hand[0], -step, step) : drive.hand[0] + dir * step;
+        const goalY = drive.hand[1] + clamp((intercept?.[1] ?? targetAimY) - drive.hand[1], -step, step);
         const span = Math.hypot(goalX - drive.hand[0], goalY - drive.hand[1]);
         const share = span > step ? step / span : 1;
         drive.hand = [drive.hand[0] + (goalX - drive.hand[0]) * share, drive.hand[1] + (goalY - drive.hand[1]) * share];
@@ -1833,8 +2219,13 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
 
     const integrateRoot=(state:ActorState)=>{
       const giver=state.pursue?actors.get(state.pursue):undefined;
-      const waitingForPickup=!!(state.skeletonViews&&state.grabTarget&&giver&&
-        giver.holding!==state.grabTarget&&(giver.grab?.propId===state.grabTarget||giver.grabTarget===state.grabTarget));
+      // Chasing the grip while it is still rising can drive the receiver
+      // into a full floor bend. Start walking halfway through the grip blend.
+      const waitingForPickup = state.skeletonViews && state.grabTarget && giver && (
+        giver.holding === state.grabTarget
+          ? giver.holdRel && giver.holdRel.t < giver.holdRel.dur / 2
+          : giver.grab?.propId === state.grabTarget || giver.grabTarget === state.grabTarget
+      );
       // Pursuit: walk toward an active move target (planted-feet walk), but
       // never step into another body — halt at adjacency (I1).
       if (state.moveTarget !== null && !waitingForPickup) {
@@ -1853,7 +2244,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
             const clear=giver?Math.abs(state.x-giver.x)>=separationGap(state,giver):true;
             if (reachable&&clear) {
               state.moveTarget=null;
-              arriveMotorWalk(state,actors,props);
+              arriveMotorWalk(state, props, now, diagnostics);
             }
           }
         }
@@ -1884,7 +2275,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
           }
           state.x = arrival;
           state.moveTarget = null;
-          arriveMotorWalk(state, actors, props);
+          arriveMotorWalk(state, props, now, diagnostics);
         } else {
           const direction = Math.sign(distance) as 1 | -1;
           if (!state.walkBackward) state.facing = direction;
@@ -1918,7 +2309,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
           if (clampedBy && ((state.moveTarget - state.x) * direction <= 0 || clampedBy.id === state.pursue)) {
             state.moveTarget = null;
             state.pursue = null;
-            arriveMotorWalk(state, actors, props);
+            arriveMotorWalk(state, props, now, diagnostics);
           }
           }
         }
@@ -1975,7 +2366,11 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         state.staggerSlide = 0;
         state.stepsTaken = 0;
         // A pre-roll holds its own weight shift; the idle decay would fight it.
-        if (!state.prep) state.lean *= 0.9;
+        if (state.stroke?.hit !== undefined) {
+          const elapsed = now - state.stroke.hit;
+          const recoil = -7 * Math.sin(Math.PI * clamp(elapsed / .42, 0, 1));
+          state.lean = approach(state.lean, recoil, WAIST_RATE * delta);
+        } else if (!state.prep) state.lean *= 0.9;
         if (state.skeletonViews) {
           // Finish the stride at its rest endpoint rather than deleting a
           // nonzero leg target when root travel stops.
@@ -2049,7 +2444,9 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         const k = state.scale;
         const liveProp = props.get(g.propId)!;
         const box = propBoxWorld(liveProp);
-        const aim = propAim(liveProp,true);
+        // A socket prop is taken by its handle; a socketless one by its drawn
+        // body. Neither can use the staging anchor: grabbing is contact.
+        const aim = liveProp.grip ? propAim(liveProp, true) : propBodyAim(liveProp);
         // Face the object: a hand cannot honestly grab what is behind the back.
         if (!state.skeletonViews || !state.reach) state.facing = (Math.sign(aim[0] - state.x) || state.facing) as 1 | -1;
         const contact = (hand: [number,number]) => liveProp.grip
@@ -2083,6 +2480,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
           for (const other of actors.values()) {
             if (other.id !== state.id && other.holding === g.propId) {
               other.holding = null;
+              delete other.refusal;
               other.holdRel = null;
               other.holdShape = 0;
               other.holdT = 0;
@@ -2222,7 +2620,12 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
             const previous: [number,number]=state.reach
               ? [state.reach.tx+(state.skeletonViews?sh[0]-oldSh[0]:0)-state.holdBreath[0],
                 state.reach.ty+(state.skeletonViews?sh[1]-oldSh[1]:0)-state.holdBreath[1]] : carryGoal;
-            const hand = state.skeletonViews||state.offer?.prop===state.holding ? travelHand(previous,carryGoal,0.1,480,dt) : carryGoal;
+            const refusal = !recipient && !state.handGesture && !state.handDrive && !state.fallen && !state.hang && state.refusal?.held === state.holding ? state.refusal : undefined;
+            const refusedProp = refusal ? props.get(refusal.target) : undefined;
+            const goal = refusal && refusedProp ? pickupRefusalGoal(state, refusal, refusedProp, sh, carryGoal, now) : carryGoal;
+            const hand = refusal ? retractHand(state, previous, goal, dt, sh)
+              : state.skeletonViews || state.offer?.prop === state.holding ? travelHand(previous, carryGoal, 0.1, 480, dt) : carryGoal;
+            if (refusal && now - refusal.at >= PICKUP_REFUSAL_END && Math.hypot(hand[0] - carryGoal[0], hand[1] - carryGoal[1]) < .01) delete state.refusal;
             const breath = holdBreath(state, dt);
             state.holdBreath = breath;
             const reached = clampHandToReach(state,[hand[0] + breath[0], hand[1] + breath[1]]);
@@ -2245,6 +2648,10 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
               // every substep, so the hand point sits on the drawn socket
               // through the whole carry instead of drifting on a bind-time
               // offset.
+              for(const pour of pours){
+                if(pour.actor===state.id && pour.pot.id===prop.id && now>=pour.start)
+                  prop.rotation=tilt((now-pour.start)/pour.duration);
+              }
               const socket=rotateVector(prop.grip.at,prop.rotation);
               prop.x=hand[0]-socket[0];prop.y=hand[1]-socket[1];
             }
@@ -2347,7 +2754,28 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
             ? [state.off.reach.tx + (state.skeletonViews ? sh[0] - (state.off.shoulder?.[0] ?? sh[0]) : 0),
                state.off.reach.ty + (state.skeletonViews ? sh[1] - (state.off.shoulder?.[1] ?? sh[1]) : 0)]
             : carry;
-          desired = state.skeletonViews ? travelHand(previous, carry, 0.1, 480, delta) : carry;
+          const refusal = !state.fallen && !state.hang && state.off.refusal?.held === state.off.holding ? state.off.refusal : undefined;
+          const refusedProp = refusal ? props.get(refusal.target) : undefined;
+          const goal = refusal && refusedProp ? pickupRefusalGoal(state, refusal, refusedProp, sh, carry, now) : carry;
+          desired = refusal ? retractHand(state, previous, goal, delta, sh)
+            : state.skeletonViews ? travelHand(previous, carry, 0.1, 480, delta) : carry;
+          if (refusal && now - refusal.at >= PICKUP_REFUSAL_END && Math.hypot(desired[0] - carry[0], desired[1] - carry[1]) < .01) delete state.off.refusal;
+        }
+        const stroke=state.stroke;
+        if (stroke && stroke.racket===heldProp.id) {
+          const dir=state.facing, span=state.body.armReach*state.scale;
+          const ready = stroke.serve && state.holding===stroke.target;
+          const follow = stroke.hit!==undefined;
+          const progress=smoothstep01((now-stroke.start)/.48);
+          // Load under the serving hand, sweep up after release, then recover.
+          const lift = stroke.recover && !stroke.serve && follow;
+          const angle = lift ? 42 : follow ? 18 : ready ? 112 : stroke.serve ? 58 : 42;
+          heldProp.rotation=approach(heldProp.rotation,dir*angle,88*delta);
+          const extension = lift ? .80 : follow ? .74 : stroke.serve ? -.12 : .54;
+          const height = lift ? -.54 : follow ? .23 : ready ? .88 : stroke.serve ? .38 : .31;
+          const goal:[number,number]=[sh[0]+dir*span*extension,sh[1]+span*height];
+          const prev=state.off.reach;
+          if (prev) desired=travelHand([prev.tx,prev.ty],goal,.08,100+progress*230,delta);
         }
         const hand = clampHandToReach(state, desired, "l");
         heldProp.x = hand[0] + (state.off.grip?.ox ?? 0);
@@ -2389,6 +2817,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         else if (g.kind === "nod") state.waist = NOD_PITCH * nodEnvelope(g.t, g.dur);
         else state.lean = SHIVER_AMP * Math.sin(SHIVER_HZ * 2 * Math.PI * g.t);
       }
+
       if (state.handGesture) {
         const g = state.handGesture;
         g.t += delta;
@@ -2398,10 +2827,17 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         // (the IK clamps, the palm misses its own reach point by the hand
         // radius), and at the cap a point's elbow is almost straight.
         const bone = (state.skeleton ? state.skeleton.arm.upper + state.skeleton.arm.fore : state.body.armReach) * state.scale;
-        const aim: [number, number] = g.kind === "raise"
-          ? [sh[0] + state.facing * bone * 0.28, sh[1] - bone * 0.98]
+        // A reach gesture whose target is a prop aims at that prop's real
+        // touch box. The shoulder-height formulas below encode a stage
+        // direction ("point along the arm at the target's side"); applied to
+        // a prop they ignore the target's own y, so pointing at something on
+        // the ground aims over it. Actor targets keep the formulas verbatim.
+        const aimProp = g.target ? props.get(g.target) : undefined;
+        const aim: [number, number] = aimProp ? propAim(aimProp) : g.kind === "raise"
+          ? g.sweep ? [sh[0] + state.facing * bone * .32, sh[1] - bone * .89]
+            : [sh[0] + state.facing * bone * 0.28, sh[1] - bone * 0.98]
           : g.kind === "think"
-            ? [sh[0] + state.facing * bone * 0.06, sh[1] - bone * 0.42]
+            ? thinkingAim(state, sh, bone, g.chin)
             : g.kind === "point"
               ? [sh[0] + state.facing * bone * POINT_BONE_EXTENSION, sh[1]]
               : [sh[0] + state.facing * bone * 0.94, sh[1] + Math.sin(g.t * 14) * bone * 0.05];
@@ -2417,10 +2853,19 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         // motor's reach point (the IK otherwise clamps and the palm-contact
         // proposal rejects the beat).
         const odx = overshot[0] - sh[0], ody = overshot[1] - sh[1], od = Math.hypot(odx, ody);
-        const goal: [number, number] = od > bone
-          ? [sh[0] + (odx / od) * bone, sh[1] + (ody / od) * bone] : overshot;
+        const goal: [number, number] = reachableHand(state, sh, od > bone
+          ? [sh[0] + (odx / od) * bone, sh[1] + (ody / od) * bone] as [number, number] : overshot);
         const previous: [number, number] = state.reach ? [state.reach.tx, state.reach.ty] : restHandAt(state);
-        const remaining = Math.hypot(aim[0] - previous[0], aim[1] - previous[1]);
+        // An overhead or prop aim can sit outside the arm. When it does, the hand settles
+        // on the reachable point of the bone circle, and THAT point is what the
+        // travel is measured against: measuring to the unreachable aim keeps
+        // `remaining` above 1 forever, so the key pose is never reached and the
+        // gesture never ends (it would hold the arm out to the end of the cut).
+        const aimGap = Math.hypot(aim[0] - sh[0], aim[1] - sh[1]);
+        const terminus: [number, number] = aimGap > bone
+          ? [sh[0] + (aim[0] - sh[0]) / aimGap * bone, sh[1] + (aim[1] - sh[1]) / aimGap * bone]
+          : aim;
+        const remaining = Math.hypot(terminus[0] - previous[0], terminus[1] - previous[1]);
         // A shaped reach must reach and hold its key pose: away from the pose
         // the accent runs at 55% of the hand cap, so an authored interval that
         // only covers the fast leg ends mid-travel and never draws the pose.
@@ -2429,10 +2874,11 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         }
         // M5 accent: hard acceleration into the key pose, slower elsewhere,
         // inside the unchanged 480 px/s hand cap.
-        const hand = travelHand(previous, goal, 0,
+        const hand = travelHand(previous, g.sweep ? sweepGoal(previous, goal, bone, state.facing) : goal, 0,
           480 * smoothstep01(g.t / 0.25) * accentSpeed(remaining, span, g.accent), delta);
         if (g.keyAt === null && remaining <= 1) g.keyAt = g.t;
-        state.reach = {tx: hand[0], ty: hand[1], target: g.target, contact: false};
+        const placed = reachableHand(state, sh, hand as [number, number]);
+        state.reach = {tx: placed[0], ty: placed[1], target: g.target, contact: false, chin: g.chin, sweepSpan: g.sweep ? bone : undefined};
         if (g.t >= g.dur) {
           state.handGesture = null;
           state.retract = true;
@@ -2456,19 +2902,37 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         const previous: [number, number] = state.reach ? [state.reach.tx, state.reach.ty] : rest;
         // Decelerate near rest: a constant-speed wrist can make the elbow
         // whip through the final near-straight IK pose before the target clears.
-        const hand = travelHand(previous, rest, state.skeletonViews ? .05 : .1, state.skeletonViews ? 240 : 480,delta);
+        const sweepSpan = state.reach?.sweepSpan;
+        const target = sweepSpan ? sweepGoal(previous, rest, sweepSpan, state.facing) : rest;
+        const hand = retractHand(state, previous, target, delta);
         if (Math.hypot(hand[0] - rest[0], hand[1] - rest[1]) < 0.01 && state.retractInfluence === 0 &&
             (!state.skeletonViews || state.retractElapsed >= state.retractDuration + 1 / FPS)) {
           state.reach = null;
           state.retract = false;
         } else {
-          state.reach = {tx: hand[0], ty: hand[1], target: state.reach?.target ?? "", contact: false};
+          state.reach = {tx: hand[0], ty: hand[1], target: state.reach?.target ?? "", contact: false, chin: state.reach?.chin, sweepSpan};
         }
       }
       if (!presentationSampling && !state.hang) integrateRoot(state);
-      if (state.hang) advanceHang(state, delta, diagnostics);
+      if (state.hang) advanceHang(state, delta, rejectAction);
     }
 
+    for (const state of actors.values()) {
+      const stroke=state.stroke;
+      if (!stroke) continue;
+      const bird=props.get(stroke.target)!;
+      const gear=props.get(stroke.racket)!;
+      if (stroke.hit===undefined && bird.falling && state.off.holding===gear.id &&
+          racketTouches(gear,propBoxWorld(bird,bird.strikeBox))) {
+        strikeProjectile(bird,state.facing,stroke.force,stroke.sec,now+delta);
+        stroke.hit=now+delta;
+      }
+      if (stroke.hit!==undefined && now-stroke.hit>(stroke.recover ? (stroke.serve ? .22 : .9) : .5)) delete state.stroke;
+      if (stroke.hit===undefined && now-stroke.start>2.5) {
+        rejectAction(`racket missed: ${state.id} could not reach ${bird.id} with ${gear.id} after ${stroke.start.toFixed(3)}s; check release and racket reach`);
+        delete state.stroke;
+      }
+    }
     // Prop integration (I4): a prop moves only by carrying (handled in the
     // hold block), gravity after release, or friction slide from an impulse.
     for (const prop of props.values()) {
@@ -2530,11 +2994,28 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         ...(isPresentation?{presentationReference:{state:lastPresentation??baseline,time:lastPresentationTime??now-DT}}:{}),
       },(snapshot,progress)=>{
         actors=snapshot.controllers.actors;props=snapshot.controllers.props;queues=snapshot.controllers.queues;
+        failedActions=snapshot.controllers.failedActions;
         diagnostics=snapshot.controllers.diagnostics;exhaustedActors=snapshot.controllers.exhaustedActors;
         const reduction=-Math.log2(progress);
         const realizedProgress=reduction<8?(8-reduction)/8:2**(4-reduction);
         advanceSubstep(DT*realizedProgress);
-        const candidate=capture(now);
+        // Root integration saw the previous pose. A reaching actor may have
+        // bent farther during this step. Re-solve against the same foot and
+        // hand targets before the proposal checks rate, grip and support.
+        const heads = new Map<string,{headTilt:number;headY:number}>();
+        let candidate=capture(now,heads);
+        let moved=false;
+        for (const a of actors.values()) for (const b of actors.values()) {
+          if (a.id >= b.id || !heads.has(a.id) || !heads.has(b.id) || a.hang || b.hang) continue;
+          const dir = a.x <= b.x ? 1 : -1;
+          const gap = drawnBodyReach(a,dir,heads.get(a.id)) + drawnBodyReach(b,dir===1?-1:1,heads.get(b.id));
+          const push = gap - Math.abs(a.x-b.x);
+          if (push <= 1e-6) continue;
+          a.x -= dir*push/2;
+          b.x += dir*push/2;
+          moved=true;
+        }
+        if (moved) candidate=capture(now);
         const events:OwnershipEvent[]=Object.entries(candidate.props).flatMap(([id,prop])=>{
           const old=snapshot.props[id]!;
           return old.owner===prop.owner?[]:[{prop:id,from:old.owner,to:prop.owner,
@@ -2543,6 +3024,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         return {state:candidate,samples:isPresentation?[candidate]:[],events};
       });
       actors=result.state.controllers.actors;props=result.state.controllers.props;queues=result.state.controllers.queues;
+      failedActions=result.state.controllers.failedActions;
       diagnostics=result.state.controllers.diagnostics;exhaustedActors=result.state.controllers.exhaustedActors;
       publishProjectileEvents();
       if(!result.accepted){
@@ -2565,11 +3047,22 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         state.stepPlanted = false;
         const precision=state.skeletonViews?1e6:100;
         const round=(value:number)=>Math.round(value*precision)/precision;
+        // The shared IK chain follows the midpoint. Open the projected
+        // shoulders and palms together before the rail carries the weight.
+        const {hang,skeleton:sk}=state;
+        let pose=state.skeletonPose;
+        if (hang?.tuck && sk && pose && pairedProfile(state,sk)) {
+          const rail=hang.support.grip!;
+          const half=Math.min(2*sk.arm.handRadius,(rail.x1-rail.x0)/(2*state.scale));
+          const u=hang.engaged?1:Math.min(1,hang.t/.2);
+          pose={...pose,railHalfSpan:half*u*u*(3-2*u),
+            ...(hang.engaged && rail.oblique ? {railView:rail.oblique} : {})};
+        }
         frames.push({
           ...(state.feet?{worldFootTargets:{l:state.feet.l.target,r:state.feet.r.target},
             // A hanging body's feet are not on a surface: the grip carries it.
             footSupport:state.hang?.engaged?{l:false,r:false}:{l:!state.feet.l.swing,r:!state.feet.r.swing},
-            ...(scene.actors.find(a=>a.id===id)!.poseTracks?{skeletonPose:state.skeletonPose}:{}),
+            ...(scene.actors.find(a=>a.id===id)!.poseTracks?{skeletonPose:pose}:{}),
             orientation:state.orientation}:{}),
           x: round(state.x),
           // The hang placement's ground line differs from the staged one, and the
@@ -2578,18 +3071,24 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
           // the mount descends continuously in the bake.
           ...(state.hang?{y:round(state.groundY)}:{}),
           ...(state.hang?.engaged?{rotation:round(-swingAngle(state.hang)),
-            grip:[round(state.hang.grip[0]),round(state.hang.grip[1])] as [number,number]}:{}),
+            // On the first loaded samples the root can still be moving
+            // under the hands. Express the fixed rail in this frame's box.
+            grip:(pose?.railView ? [
+              round(state.hang.grip[0]+(state.hang.x-state.x)/state.scale),
+              round(state.hang.grip[1]+(state.hang.groundY-state.groundY)/state.scale),
+            ] : [round(state.hang.grip[0]),round(state.hang.grip[1])]) as [number,number]}:{}),
           lean: round(state.lean),
           facing: state.facing,
           walk: Math.round(state.walkPhase * 1000) / 1000,
           ...(state.waist ? {waist: round(state.waist)} : {}),
           ...(state.crouch > (state.skeletonViews?0:0.01) ? {crouch: round(state.crouch)} : {}),
           ...(state.holding ? {holds: state.holding, ...(props.get(state.holding)?.grip ? {gripDepth:props.get(state.holding)!.grip!.depth} : {})} : {}),
-          ...(state.off.holding ? {holdsL: state.off.holding, ...(props.get(state.off.holding)?.grip ? {gripDepth:props.get(state.off.holding)!.grip!.depth} : {})} : {}),
+          ...(state.off.holding ? {holdsL: state.off.holding, ...(props.get(state.off.holding)?.grip ? {[state.holding ? "gripDepthL" : "gripDepth"]:props.get(state.off.holding)!.grip!.depth} : {})} : {}),
           ...(state.off.reach ? {reachL: [round(state.off.reach.tx), round(state.off.reach.ty)] as [number,number]} : {}),
           ...(planted ? {step: 1} : {}),
           ...(state.reach ? {
             reach: [round(state.reach.tx), round(state.reach.ty)],
+            ...(state.reach.chin ? {chin:true} : {}),
             ...(state.retract ? {reachInfluence: state.retractInfluence} : {}),
             ...(state.reach.contact ? { contact: true } : {}),
           } : {}),
@@ -2602,10 +3101,24 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
     }
   }
 
+  for (const {id,stroke} of actors.values()) {
+    if (stroke && stroke.hit===undefined)
+      rejectAction(`racket missed: ${id} did not strike ${stroke.target} with ${stroke.racket} before the cut; check release and stroke timing`);
+  }
+  for(const {actor,pot,cup,start,duration} of pours){
+    const frames=actorFrames.get(actor)!;
+    if(frames.length < Math.floor((start+duration)*FPS) ||
+       frames.slice(Math.round(start*FPS),Math.ceil((start+duration)*FPS)).some(f=>f.holds!==pot.id))
+      throw new Error("pour requires an uninterrupted right-hand grip through recovery");
+    const beats=bakeTea(propFrames.get(pot.id)!,propFrames.get(cup.id)!,pot.scale??1,cup.scale??1,start,duration,FPS);
+    events.push(...beats.map(e=>({...e,prop:pot.id})));
+  }
+  if(pours.length)events.sort((a,b)=>a.at-b.at);
   return {
     actors: Object.fromEntries(actorFrames),
     props: Object.fromEntries(propFrames),
     ...(diagnostics.length ? {diagnostics} : {}),
+    ...(failedActions.length ? {failedActions} : {}),
     ...(events.length ? {events} : {}),
   };
 }
@@ -2616,7 +3129,7 @@ export interface MotorSceneSource {
   actors: Record<string, {at: readonly [number, number]; facing?: number; scale?: number; skeleton?: Skeleton;skeletonViews?:Record<FigureView,Skeleton>}>;
   /** Global scene start, used by native figures' absolute IR event times. */
   startSec?: number;
-  objects: Record<string, {at: readonly [number, number]; size?: [number, number]; scale?: number; solid?: PropSolid; grip?: MotorGrip; rotation?: number; touchBox?: {a: [number, number]; b: [number, number]}; projectile?: Projectile; heldBy?: {actor: string; hand?: MotorHand}}>;
+  objects: Record<string, {art?: string; at: readonly [number, number]; size?: [number, number]; scale?: number; solid?: PropSolid; grip?: MotorGrip; rotation?: number; strikeBox?: MotorPropInput["touchBox"]; touchBox?: MotorPropInput["touchBox"]; aim?: [number, number]; projectile?: Projectile; heldBy?: {actor: string; hand?: MotorHand}}>;
   /** Declared support surfaces in stage space (released props land here; a
    *  hanging one carries a body, slice B). */
   supports?: MotorSupport[];
@@ -2686,7 +3199,7 @@ export function bakeSceneMotor(
         if (recipe.kind !== "motor") continue;
         for (const item of recipe.events ?? []) {
           const intent = (item.value ?? item) as Record<string, unknown>;
-          const GESTURE_INTENTS = ["bow", "nod", "shiver", "point", "wave", "raise", "think", "fall", "swing"] as const;
+          const GESTURE_INTENTS = ["bow", "nod", "shiver", "point", "wave", "raise", "think", "fall", "swing", "pour"] as const;
           const kind = String(intent.intent);
           if (kind !== "move" && kind !== "push" && kind !== "release" && kind !== "grab" && !(GESTURE_INTENTS as readonly string[]).includes(kind)) continue;
           // An intent may drive an actor other than the invoking subject
@@ -2698,9 +3211,15 @@ export function bakeSceneMotor(
             duration: Number(intent.duration ?? (Number(event.end ?? Number(event.start ?? 0) + 1) - Number(event.start ?? 0))),
             intent: kind as MotorIntent["intent"],
             target: intent.target as string | undefined,
+            ...(intent.tuck === true ? {tuck:true} : {}),
+            ...(intent.chin === true ? {chin:true} : {}),
+            ...(intent.sweep === true ? {sweep:true} : {}),
+            ...(typeof intent.cup === "string" ? {cup:intent.cup} : {}),
             force: typeof intent.force === "number" ? intent.force : undefined,
             reach: typeof intent.reach === "number" ? intent.reach : undefined,
             forceSec: typeof intent.forceSec === "number" ? intent.forceSec : undefined,
+            ...(typeof intent.racket === "string" ? {racket:intent.racket} : {}),
+            ...(intent.recover === true ? {recover:true} : {}),
             grab: typeof intent.grab === "string" ? intent.grab : undefined,
             releaseMode: intent.releaseMode === 'free' ? 'free' : 'place',
             // M5 acting shape (docs/7_SCHEMAS.md): data on the intent, 0 = pre-M5.
@@ -2718,7 +3237,7 @@ export function bakeSceneMotor(
   // bake, even with no intent to move anybody.
   const startsHeld = Object.values(source.objects ?? {}).some((staged) => staged.heldBy !== undefined);
   if (totalIntents === 0 && !startsHeld) return undefined;
-  const planned: Array<{actor:string;prop:string;cue:number}> = [];
+  const planned: Array<{actor:string;giver:string;prop:string;cue:number}> = [];
   for (const actor of actorInputs) {
     actor.intents = intentsByActor.get(actor.id)!;
     for (const intent of [...actor.intents].sort((a,b)=>a.at-b.at)) {
@@ -2734,7 +3253,7 @@ export function bakeSceneMotor(
         + Math.min(ANTICIPATION_MAX_SEC, Math.max(0, Number(intent.anticipation ?? 0)));
       intent.at=Math.max(earliest,cue-lead);
       intent.contactAt=cue;
-      planned.push({actor:actor.id,prop:intent.grab,cue});
+      planned.push({actor:actor.id,giver:giver.id,prop:intent.grab,cue});
       const priorGiver=(intentsByActor.get(giver.id)??[]).filter(i=>(i.contactAt??i.at)<cue);
       const giverEarliest=Math.max(0,...priorGiver.map(i=>(i.contactAt??i.at)+i.duration));
       intentsByActor.get(giver.id)!.push({intent:'grab',target:intent.grab,offerTo:actor.id,at:Math.max(giverEarliest,cue-.95),contactAt:cue,duration:intent.duration});
@@ -2743,7 +3262,7 @@ export function bakeSceneMotor(
   const movie = simulateScene({
     durationSec: source.durationSec,
     actors: actorInputs,
-    props: Object.entries(source.objects ?? {}).map(([id, staged]) => ({id, x: staged.at[0] * video.width, y: staged.at[1] * video.height, size: staged.size ?? [80, 120] as [number, number], touchBox: staged.touchBox, solid: staged.solid, grip: staged.grip, rotation: staged.rotation, projectile: staged.projectile, ...(staged.heldBy ? {heldBy: staged.heldBy} : {}), intents: []})),
+    props: Object.entries(source.objects ?? {}).map(([id, staged]) => ({id, art:staged.art, scale:staged.scale, x: staged.at[0] * video.width, y: staged.at[1] * video.height, size: staged.size ?? [80, 120] as [number, number], touchBox: staged.touchBox, strikeBox: staged.strikeBox, aim: staged.aim, solid: staged.solid, grip: staged.grip, rotation: staged.rotation, projectile: staged.projectile, ...(staged.heldBy ? {heldBy: staged.heldBy} : {}), intents: []})),
     supports: source.supports,
     groundY: actorInputs[0]?.groundY,
     resolveX: (id) => {
@@ -2757,8 +3276,23 @@ export function bakeSceneMotor(
   for (const plan of planned) {
     const frames=movie.actors[plan.actor]!;
     const cueFrame=Math.ceil(plan.cue*FPS);
-    const contact=frames.findIndex((f,i)=>i>=cueFrame&&f.holds===plan.prop);
-    if (contact<0 || contact>cueFrame+1) diagnostics.push(`contact cue missed: ${plan.actor} receiving ${plan.prop} at ${plan.cue.toFixed(3)}s; ${contact<0?'no contact':`contact at ${(contact/FPS).toFixed(3)}s`}. Provide sufficient scene pre-roll or free earlier motor motion; no snapping was applied.`);
+    const holds = (actor:string, index:number) => {
+      if (index < 0) return source.objects[plan.prop]?.heldBy?.actor === actor;
+      const frame = movie.actors[actor]?.[index];
+      return frame?.holds === plan.prop || frame?.holdsL === plan.prop;
+    };
+    // A possession that started before the cue cannot prove a handover.
+    const contact = frames.findIndex((_, i) => i >= cueFrame &&
+      holds(plan.giver, i-1) && !holds(plan.actor, i-1) &&
+      holds(plan.actor, i) && !holds(plan.giver, i));
+    if (contact >= 0 && contact <= cueFrame+1) continue;
+    const reason = contact >= 0 ? `contact at ${(contact/FPS).toFixed(3)}s`
+      : holds(plan.actor, cueFrame-1) ? `${plan.actor} already held ${plan.prop} before the cue`
+      : !holds(plan.giver, cueFrame-1) ? `${plan.giver} did not hold ${plan.prop} before the cue. Check pickup timing and earlier releases`
+      : "no contact";
+    const message=`contact cue missed: ${plan.actor} receiving ${plan.prop} at ${plan.cue.toFixed(3)}s; ${reason}. Provide sufficient scene pre-roll or free earlier motor motion; no snapping was applied.`;
+    diagnostics.push(message);
+    if(contact<0) (movie.missingTransfers??=[]).push(message);
   }
   if (diagnostics.length) movie.diagnostics=diagnostics;
   return movie;

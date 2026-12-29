@@ -1,5 +1,6 @@
 import {existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync} from "node:fs";
 import {tmpdir} from "node:os";
+import {fileURLToPath} from "node:url";
 import {join} from "node:path";
 import {test} from "node:test";
 import assert from "node:assert/strict";
@@ -128,7 +129,7 @@ test("a declared event of an implemented capability has an emitter in packages/*
   // real. `swing.grip` and `swing.release` were declared and emitted by
   // nothing — the same lie the fail-loud gate closed for a capability with no
   // implementation, and one a per-slice test cannot see.
-  const packages = join(packagesRoot.pathname, "packages");
+  const packages = join(fileURLToPath(packagesRoot), "packages");
   const dirs = readdirSync(packages, {withFileTypes: true})
     .filter((entry) => entry.isDirectory())
     .map((entry) => join(packages, entry.name, "src"))
@@ -209,11 +210,8 @@ test("swing is admitted by the gate once slice B implements it", () => {
   assert.equal(DECLARED_CAPABILITIES.swing.implemented, true);
 });
 
-test("pour fails loud naming the missing capability, not a missing export", async () => {
-  await assert.rejects(
-    compileCall("action.pour(lin)"),
-    /action\.pour\(lin\) needs the "pour" capability, which is declared but not implemented — Wave 2 \(slice C, pouring tea\) implements it/,
-  );
+test("pour is admitted by the capability gate", () => {
+  assert.doesNotThrow(() => assertCapabilityImplemented("intent","pour","action.pour(host,pot,cup)"));
 });
 
 /** A prop placement declaring flight physics, and a set whose only support is

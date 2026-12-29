@@ -30,6 +30,15 @@ const THEME_BY_ID: Record<string, PerformanceSceneTheme> = {
   workflow: "workflow-command", ending: "ending-stage",
 };
 
+function layerShift(keys: ReadonlyArray<readonly [number,number]>, seconds:number):number {
+  const next=keys.findIndex(([t])=>t>=seconds);
+  if(next<0) return keys[keys.length-1]![1];
+  if(next===0) return keys[0]![1];
+  const [start,a]=keys[next-1]!, [end,b]=keys[next]!;
+  const u=(seconds-start)/(end-start);
+  return a+(b-a)*u*u*(3-2*u);
+}
+
 /** Pure scene lookup: compiled scene seconds are converted with manifest fps. */
 export function sceneForFrame(manifest: PerformanceManifest, frame: number): PerformanceSceneContext {
   const scenes = manifest.sceneTrack ?? [];
@@ -45,13 +54,15 @@ export function sceneForFrame(manifest: PerformanceManifest, frame: number): Per
   const location = scene.location || scene.layout || "office";
   const setLayers = (scene.setLayers ?? []).flatMap((layer) => {
     const text = manifest.locationScenes?.[`${location}/${layer.id}`];
+    const seconds=(safeFrame-Math.round(scene.start*fps))/fps;
+    const shift=layer.offsetX?.length ? layerShift(layer.offsetX,seconds) : 0;
     return typeof text === "string" ? [{
       id: layer.id,
       foreground: layer.foreground === true,
       ...(layer.blend ? {blend: layer.blend} : {}),
       ...(layer.opacity === undefined ? {} : {opacity: layer.opacity}),
       ...(layer.depth === undefined ? {} : {depth: layer.depth}),
-      text,
+      text: shift ? `<g transform="translate(${shift} 0)">${text}</g>` : text,
     }] : [];
   });
   return {

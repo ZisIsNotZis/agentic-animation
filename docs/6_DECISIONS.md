@@ -8,7 +8,23 @@
 - Licensing choices require re-verification before any new, monetized use; a
   stack candidate is not proof of installed capability or execution authority.
 
+- Project model experiments use the designated OpenAI-compatible service.
+  Both addresses share one server. Fail over serially, retry transient failures
+  indefinitely with capped jitter, allow hours for a reply, and persist results.
+  Keep credentials outside the repository. This does not configure subagents.
+
 # INFERRED
+
+## Model review
+
+Run the local review client in `tools/model_review.py` with a JSON request
+file, `ANIM_MODEL_TOKEN` and `ANIM_MODEL_ENDPOINTS` (two approved HTTP host:port addresses separated by a comma) in the environment. One canonical request hash
+identifies one observation. Use a distinct explicit sample id for replicates.
+The client locks one observation at a time and atomically stores completed
+responses outside the repository. After a lost response the same idempotency
+key is reused. Server-side deduplication depends on the service.
+Treat HTTP 400 as temporary only when the service explicitly reports no device memory for the image encoder. Other bad requests stop without retry.
+
 
 ## Tool & licensing decisions
 
@@ -62,3 +78,9 @@ from stack choices. Inspect local configuration before execution; exact capture
 environment belongs in evidence receipts ([M0](../evidence/art/ART_BASELINE_M0.md)). Current M2
 capability limits belong in [M2](../evidence/art/ART_CHARACTER_M2.md). Image generation and render
 must not run concurrently. No provider/model change is authorized by this table.
+
+### Mixed Windows and Linux worktrees
+
+Git checks source-file whitespace with CRLF recognized as a line ending.
+Trailing spaces, spaces before tabs and extra blank lines at EOF remain errors.
+This leaves checkout and index conversion settings alone.

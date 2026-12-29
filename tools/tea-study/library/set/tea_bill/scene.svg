@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <g id="wood"><rect width="1920" height="1080" fill="#624431"/></g>
+  <g id="receipt" font-family="'Noto Sans CJK SC',sans-serif" font-weight="900" fill="#453e32">
+    <rect width="1920" height="1080" fill="#94613f"/>
+    <path d="M0 180H1920M0 530H1920M0 880H1920" stroke="#72452d" stroke-width="16"/>
+    <g transform="rotate(-3 960 540)">
+      <rect x="352" y="106" width="1280" height="930" rx="26" fill="#432a20" opacity=".48"/>
+      <rect x="320" y="72" width="1280" height="930" rx="24" fill="#fff3d4" stroke="#4d3626" stroke-width="12"/>
+      <path d="M380 294H1540M380 682H1540" stroke="#c19d72" stroke-width="8" stroke-dasharray="27 17"/>
+      <text x="960" y="233" text-anchor="middle" font-size="102" fill="#56654c">一 茶 一 会 · 账 单</text>
+      <g font-size="118">
+        <text x="426" y="454">茶水</text><text x="1490" y="454" text-anchor="end">免费</text>
+        <text x="426" y="616">闻香 × 2</text><text x="1490" y="616" text-anchor="end">¥ 98</text>
+      </g>
+      <g fill="#ad3824" font-size="155">
+        <text x="420" y="896">已扣款</text><text x="1500" y="896" text-anchor="end">¥ 98</text>
+      </g>
+    </g>
+  </g>
+</svg>

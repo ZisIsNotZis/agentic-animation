@@ -1,6 +1,6 @@
 # Documentation index
 
-`docs/` is the single source of truth. A document's **level** is its distance
+Start at [AGENTS.md](../AGENTS.md) for project state and recovery. `docs/` owns the detailed contracts and acceptance records. A document's **level** is its distance
 from purpose — lower index is closer to purpose and wins on conflict — and its
 **source zones** are the `EXPLICIT` / `CONFIRMED` / `INFERRED` H1s inside it:
 the person's own words, what the person agreed to, and what the agent decided.
@@ -12,7 +12,7 @@ Read the owning document before changing implementation, an asset or an episode.
 | level | document | owns |
 | --- | --- | --- |
 | 0 | [0_STAGING](0_STAGING.md) | information in flight; it is emptied into its level, never marked done |
-| 0 | [0_ROADMAP](0_ROADMAP.md) | the person's verdicts, milestone state, the package order, open work |
+| 0 | [0_ROADMAP](0_ROADMAP.md) | human verdicts, milestone evidence, technical dependencies and open tickets |
 | 1 | [1_PROBLEM](1_PROBLEM.md) | why the work is worth doing; the defect classes it removes |
 | 2 | [2_GOAL](2_GOAL.md) | success order, scope, prioritization, budget |
 | 3 | [3_REQUIREMENT](3_REQUIREMENT.md) | functional, non-functional and constraint requirements |

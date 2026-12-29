@@ -1,0 +1,26 @@
+episode:
+  id: comedy_checkin
+  title: 师父的原则（喜剧试作）
+  language: zh-CN
+actors:
+  apprentice: {use: figure/gymnast_b, voice: voice/zh/awei}
+  master: {use: figure/lin_b_draft, voice: voice/zh/aqiang}
+locations:
+  courtyard: {use: set/qingyun_courtyard}
+objects:
+  ledger: {use: prop/scroll, anchor: [95, 63.5]}
+scenes:
+  - id: loophole
+    location: courtyard
+    actors:
+      apprentice: {facing: master}
+      master: {facing: apprentice}
+    objects:
+      ledger: center
+    script:
+      - apprentice: '{camera.cut(), pose.orient(apprentice, "front-right"), {...emotion.proud(apprentice), mode: "nonblock"}}师父，我一晚上，涨了三十年修为！'
+      - master: '{camera.cut(master, 1.7), {...emotion.shocked(master), mode: "nonblock"}}你昨天才入门！'
+      - apprentice: '{camera.cut(ledger, {shot: "close", zoom: 3.6}), {...action.mark(apprentice, ledger, {count: 8}), mode: "nonblock"}}我把每日签到，改成每秒签到了。'
+      - master: '{camera.cut(master, {shot: "close", zoom: 2.7}), {...emotion.skeptical(master), mode: "nonblock"}}……这等歪门邪道……'
+      - master: '{camera.cut(master, {shot: "medium", zoom: 1.55}), pose.orient(master, "front-left"), {...emotion.excited(master), mode: "nonblock"}, {...action.bow(master), mode: "nonblock"}}那……教为师一下。'
+      - apprentice: '{camera.cut(apprentice, {shot: "close", zoom: 2.5}), pose.orient(apprentice, "front"), {...emotion.shocked(apprentice), mode: "nonblock"}}…'

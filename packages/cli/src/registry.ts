@@ -19,6 +19,7 @@ export const ADAPTER_PACKAGES = [
   "@anim/adapter-tts-say",
   "@anim/adapter-tts-espeak",
   "@anim/adapter-tts-edge",
+  "@anim/adapter-tts-sapi",
   "@anim/adapter-lipsync-rhubarb",
   "@anim/adapter-music-raga",
   "@anim/adapter-imagegen-comfyui",

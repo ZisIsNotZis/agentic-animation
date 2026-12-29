@@ -21,6 +21,7 @@ export interface BakedActorFrame {
   x: number;
   facing?: number;
   lean?: number;
+  walk?: number;
   skeletonPose?: {waistPitch?: number; waistY?: number; torsoScaleY?: number; facing?: number};
 }
 
@@ -58,7 +59,7 @@ export function drawnBodyQuads(skeleton: Skeleton, frame: BakedActorFrame, scale
     return add([0, drop], add(waist, rot(pitch, [v[0], v[1] * sy])));
   };
   // Head follow-through: solveActorFigure adds damped lean to the neck hinge.
-  const headTilt = (frame.lean ?? 0) * 0.45;
+  const headTilt = (frame.lean ?? 0) * 0.45 - 1.5 * Math.sin((frame.walk ?? 0) * 2 * Math.PI);
   const headPoint = (p: Point): Point => add(neck, rot(headTilt, sub(p, neck)));
   const boxQuad = (box: [[number, number], [number, number]], transform: (p: Point) => Point): Quad => {
     const [a, b] = box;

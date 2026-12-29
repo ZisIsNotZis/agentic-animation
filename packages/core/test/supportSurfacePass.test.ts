@@ -78,6 +78,57 @@ test("on(X) against an undeclared surface fails compilation loudly", async () =>
   );
 });
 
+test("on(prop) measures the support with the target's DRAWN scale, not staging's placeholder", async () => {
+  // A prop's staged scale is normalized from its declared stageWidth (this is
+  // what the renderer draws at). Resolving `on(desk)` before that normalization
+  // used the placeholder 0.18 and put the resting object 87*0.18 = 15.7 px above
+  // the floor instead of 87*2.8 = 243.6 px, i.e. on a surface that is not where
+  // the desk is painted. The scroll could then never be reached by a hand.
+  const PROPS = `
+episode: {id: proppass, title: Prop support, language: en}
+actors: {lin: {use: figure/x/lin, voice: voice/x/lin}}
+locations: {room: {use: set/x/room}}
+objects:
+  desk: {use: prop/x/desk}
+  scroll: {use: prop/x/scroll}
+scenes:
+  - id: props
+    location: room
+    actors: {lin: {facing: audience}}
+    objects:
+      desk: center
+      scroll: on(desk)
+    script:
+      - lin: "hello"
+`;
+  const ASSETS: Record<string, unknown> = {
+    "set/x/room": {},
+    "prop/x/desk": {placement: {base: 143, size: [200, 160], stageWidth: 560, supports: [{name: "top", x: [20, 180], y: 56}]}},
+    "prop/x/scroll": {placement: {base: 113, size: [200, 160], stageWidth: 302, body: [40, 14, 150, 113]}},
+  };
+  const root = mkdtempSync(join(tmpdir(), "anim-prop-support-"));
+  try {
+    const dir = join(root, "episodes", "demo");
+    mkdirSync(dir, {recursive: true});
+    const episodePath = join(dir, "episode.yml");
+    writeFileSync(episodePath, PROPS);
+    const compiled = await compileEpisode(episodePath, {
+      registry: (ref: string) => ASSETS[ref] ?? {},
+      plugins: [{category: "action", manifest: {}, namespace: {}}],
+      speechTimingProvider: () => ({durationSec: 0.5}),
+    });
+    const staging = compiled.sceneTrack[0]!.staging;
+    const desk = staging.objects.desk!;
+    const scroll = staging.objects.scroll!;
+    assert.equal(desk.scale, 560 / 200, "the desk is drawn at its declared stage width");
+    // Desk base line is 691.2 (0.64 of 1080); its top surface sits
+    // (143 - 56) * 2.8 = 243.6 px above that base.
+    assert.equal(scroll.at[1] * 1080, 691.2 - 87 * 2.8);
+  } finally {
+    rmSync(root, {recursive: true, force: true});
+  }
+});
+
 test("legacy sets keep raw art-unit support resolution", async () => {
   const legacy = {supports: [{name: "counter", x: [240, 1680], y: 450}]};
   const scene = await compileWithSet(legacy);

@@ -92,12 +92,47 @@
             "concurrency": {
               "type": "integer",
               "exclusiveMinimum": 0,
-              "default": 4
+              "default": 1
             },
             "offthreadVideoCacheSizeInBytes": {
               "type": "integer",
               "exclusiveMinimum": 0,
               "default": 2147483648
+            },
+            "encode": {
+              "type": "object",
+              "properties": {
+                "codec": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "av1",
+                    "h265",
+                    "h264"
+                  ],
+                  "default": "auto"
+                },
+                "crf": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                },
+                "preset": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "audioBitrate": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "default": {}
             }
           },
           "additionalProperties": false,

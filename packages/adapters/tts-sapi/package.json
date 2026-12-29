@@ -1,0 +1,13 @@
+{
+  "name": "@anim/adapter-tts-sapi",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TTS adapter: Windows System.Speech (SAPI) — offline local voices, dev/preview only.",
+  "exports": { ".": "./src/index.ts" },
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@anim/core": "*",
+    "execa": "^9.5.2"
+  }
+}

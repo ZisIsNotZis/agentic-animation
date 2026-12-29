@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<g id="wood"><rect width="1920" height="1080" fill="#aa7754"/></g>
+<g id="stock" stroke="#48352c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="-20" y="-20" width="1960" height="1120" fill="#bd8c68"/>
+  <path d="M0 68H1920M0 392H1920M0 718H1920M0 1036H1920" stroke="#956044"/>
+  <path d="M0 80H1920M0 404H1920M0 730H1920M0 1048H1920" stroke="#dfaf7e"/>
+  <path d="M180 205Q720 180 825 200T1485 182M43 916Q315 950 600 916T1233 911M1620 281L1920 265" stroke="#aa7554" fill="none" stroke-width="7"/>
+  <g transform="rotate(-5 960 540)">
+    <g id="shadow">
+    <rect x="398" y="278" width="1170" height="606" rx="26" fill="#573221" opacity=".34" stroke="none"/>
+    </g>
+    <g id="clerk-cuff">
+      <path d="M-120 295L204 350L158 663L-120 641Z" fill="#427b71"/>
+      <path d="M135 330L217 345L171 670L90 657Z" fill="#eee2bb"/>
+      <path d="M210 377L350 324Q392 303 472 318L594 352L550 546L365 650Q325 665 175 621Z" fill="#eaba8c"/>
+    </g>
+    <g id="finder-cuff">
+      <path d="M2040 659L1704 611L1664 904L2055 982Z" fill="#a54130"/>
+      <path d="M1711 601L1787 612L1744 931L1662 915Z" fill="#e1b682"/>
+      <path d="M1702 646L1521 532L1348 617L1280 835Q1358 923 1514 902L1665 875Z" fill="#eaba8c"/>
+    </g>
+    <g id="ticket">
+    <rect x="372" y="227" width="1176" height="606" rx="28" fill="#fff2cd"/>
+    <path d="M405 260H1515V800H405Z" fill="none" stroke="#b65a3c" stroke-width="6"/>
+    <path d="M606 475H1314" stroke="#c79461" stroke-width="7" stroke-dasharray="14 14"/>
+    <g font-family="'Noto Sans CJK SC',sans-serif" font-weight="900" text-anchor="middle" stroke="none">
+      <text x="960" y="421" font-size="124" letter-spacing="14" fill="#344e49">谢你捡杯</text>
+      <text x="960" y="717" font-size="222" letter-spacing="15" fill="#b13a28">百元券</text>
+    </g>
+    </g>
+    <g id="clerk-thumb">
+    <path d="M302 433Q362 394 449 402L524 412C591 424 575 500 510 505L408 508Q377 572 301 582" fill="#eaba8c"/>
+    <path d="M480 425L521 430Q561 437 536 473L487 475Q471 452 480 425Z" fill="#f8d3ad" stroke="#bf815e" stroke-width="5"/>
+    </g>
+    <g id="finder-thumb">
+    <path d="M1602 769Q1548 752 1512 712L1397 677C1326 653 1358 571 1420 580L1537 601Q1588 609 1619 640" fill="#eaba8c"/>
+    <path d="M1445 607L1403 599Q1366 602 1376 637L1426 652Q1446 636 1445 607Z" fill="#f8d3ad" stroke="#bf815e" stroke-width="5"/>
+    </g>
+  </g>
+</g></svg>

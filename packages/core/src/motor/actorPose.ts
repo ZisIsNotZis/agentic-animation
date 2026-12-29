@@ -8,7 +8,7 @@ export interface PoseTrackEvent {
 export interface PoseActor {
   id:string;x:number;y:number;scale:number;flip:boolean;
   pose?:string;motor?:boolean;lean?:number;walk?:number;facing?:1|-1;
-  orientation?:string;reach?:[number,number];reachInfluence?:number;
+  orientation?:string;reach?:[number,number];reachInfluence?:number;chin?:boolean;
   /** The OFF hand's world point (R7). Present only while the left hand holds
    *  or reaches; the left arm is then solved onto it, exactly as `reach`
    *  drives the right one. Inert on every pre-R7 actor. */
@@ -23,9 +23,9 @@ export interface PoseActor {
     gaze:[number,number];lipsPart:number;smile:number};
   tracks:Array<{kind:string;events:PoseTrackEvent[]}>;
 }
-import {solveSkeleton, plantedLegAngles, type SolvedSkeleton} from "./skeleton";
+import {solveSkeleton, solveArmIK, plantedLegAngles, type SolvedSkeleton} from "./skeleton";
 import {nativeCrouchDrop} from "./skeleton";
-import {solveReach, solveArmOntoReach, designHandToWorld} from "./reach";
+import {isFlipped, solveReach, solveArmOntoReach, designHandToWorld} from "./reach";
 
 export type Side = "left" | "right";
 export type HandShape = "rest" | "open" | "point" | "fist" | "splayed";
@@ -79,6 +79,23 @@ type SemanticEvent = {
 };
 const clamp = (v: number, min: number, max: number) =>
   Math.max(min, Math.min(max, v));
+/** An eyeline the gaze channel declares also turns the head, at most this much
+ *  at the +-34 full lock (6.0 deg). A pupil alone is clamped to +-2.5 art px by
+ *  the artwork (ArtFigure.tsx:85), which is 4.4 screen px in this show's
+ *  close-ups -- under reading size. The head is the lever that carries the
+ *  direction (79.43 art px from neck to eye in figure/athlete_a). Capped where
+ *  the aim still reads as an aim and not as a head pose
+ *  (.scratch/2026-11-21-gaze-headtilt/CRITERIA.md). */
+const GAZE_HEAD_TILT_PER_UNIT = 6 / 34;
+/** Does this actor have an eyeline -- a gaze-CHANNEL event that names a
+ *  direction -- running on this frame? Only that kind of claim owns the head
+ *  (see the chin rule below). A resting expression direction is not a claim. */
+function eyelineLive(actor: PoseActor): boolean {
+  return actor.tracks.some((track) => track.kind === "gaze" &&
+    track.events.some((event) => event.active &&
+      Number.isFinite(number((event.value as Record<string, unknown>)?.targetX ??
+        (event.value as Record<string, unknown>)?.gazeX, Number.NaN))));
+}
 const number = (v: unknown, fallback: number) =>
   typeof v === "number" && Number.isFinite(v) ? v : fallback;
 const record = (v: unknown): Record<string, unknown> =>
@@ -295,7 +312,7 @@ function poseSample(actor: PoseActor, frame: number, before?: number): PoseActor
       })}))};
 }
 
-export function deriveActorPose(actor: PoseActor, continuity = true): ActorPose {
+export function deriveActorPose(actor: PoseActor, continuity = true, gazeHead = true): ActorPose {
   const expression = actor.expression;
   const expressionText = [
     expression.name,
@@ -315,6 +332,22 @@ export function deriveActorPose(actor: PoseActor, continuity = true): ActorPose 
   let torsoScaleY = 1;
   let headTilt = 0;
   let headY = 0;
+  // A posture verb ("chin rises into the eyeline", "cant the head") is a way of
+  // HOLDING the head, not a direction. While an eyeline is live it owns the head
+  // outright: two claims on one hinge added up to 10.88 deg at
+  // showcase-states f7, past the 6.5 deg where a turn stops reading as an aim
+  // and starts reading as a pose (.scratch/2026-11-21-head-ownership/CRITERIA.md).
+  // With no eyeline the posture term is the only owner and behaves exactly as
+  // before. Actions with real contact (sip, scratch, pat) are NOT covered: a cup
+  // must reach the mouth whatever the eyes are doing.
+  const headHasOwner = eyelineLive(actor);
+  // The head term of an eyeline is kept aside and added once, AFTER the loop.
+  // A compiled manifest carries every event twice (measured: 5 gaze and 8 bone
+  // tracks on one actor where 1 and 4 were authored), so accumulating inside the
+  // loop turned a 6.0 deg cap into 10.75 deg. `gaze` itself already answers this
+  // with last-writer-wins; the head follows the same rule as the pupils it is
+  // carrying, so the two can never disagree in scale.
+  let gazeHeadTilt: number | undefined;
   let gaze: [number, number] = [
     clamp(expression.gaze[0], -1, 1) * 20,
     clamp(expression.gaze[1], -1, 1) * 13,
@@ -343,8 +376,20 @@ export function deriveActorPose(actor: PoseActor, continuity = true): ActorPose 
       semantic.trackKind === "gaze" ||
       semantic.event.kind === "gaze" ||
       /gaze|look|eyeline|attention|speaker|target/.test(text)
-    )
-      gaze = gazeDirection(semantic.value, text, gaze);
+    ) {
+      const aimed = gazeDirection(semantic.value, text, gaze);
+      // Compiler targets are in stage space. Local gazeX overrides and
+      // expression offsets are already in the artwork's coordinate system.
+      if (semantic.trackKind === "gaze" && semantic.value.gazeX == null &&
+          Number.isFinite(semantic.value.targetX) && isFlipped(actor)) {
+        aimed[0] = -aimed[0];
+      }
+      // Only an eyeline the GAZE CHANNEL declares turns the head: a resting
+      // expression direction and a bone alias did not ask for a look.
+      if (semantic.trackKind === "gaze")
+        gazeHeadTilt = clamp(aimed[0], -34, 34) * GAZE_HEAD_TILT_PER_UNIT * eased;
+      gaze = aimed;
+    }
     if (
       semantic.trackKind === "speech" ||
       semantic.event.kind === "speech" ||
@@ -490,14 +535,77 @@ export function deriveActorPose(actor: PoseActor, continuity = true): ActorPose 
       gaze = [0, -5];
     } else if (action === "scratch") {
       const side = sides.includes("right") ? "right" : "left";
+      // A scratch is a REACH WITH A HOLD, not a wave. The shared bell envelope
+      // is zero at both ends of every event, which is right for a gesture that
+      // passes through and wrong for one that has to arrive and stay: measured
+      // on the shipped beat the hand peaked 143.5 design px from the head
+      // centre (head radius 31) and never entered it
+      // (.scratch/2026-12-05-scratch-reach).
+      //
+      // The shares are MEASURED, not styled. The drawn hand must travel 463
+      // design px to reach this figure's head, and `joint-rate` caps a drawn
+      // joint at 720 world px/s; with a smoothstep leg (peak = 1.5x its
+      // average speed) that is 0.849 s per leg at the figure's 0.88 stage
+      // scale. Two legs plus a hold is 2.5 s, so each leg takes 0.46 of the
+      // interval and the hold is the 0.08 between them
+      // (.scratch/2026-12-06-scratch-beat/ikbeat.py).
+      const hold = smooth(p / .46) * (1 - smooth((p - .54) / .46)) * amount;
+      // 118/32 does not reach THIS figure's head either: the drawn hand landed
+      // 143 px away. Solve the reach onto the head box the figure declares, so
+      // the pose belongs to the drawing rather than to one measurement of it.
+      let reachU = 118, reachL = 32;
+      const headPart = actor.skeleton?.parts?.head;
+      if (actor.skeleton && headPart && "box" in headPart) {
+        const [[bx0, by0], [bx1, by1]] = headPart.box;
+        const sk = actor.skeleton;
+        const key = side === "left" ? "l" : "r";
+        const S = sk.joints[`shoulder_${key}`]!, E = sk.joints[`elbow_${key}`]!,
+          H = sk.joints[`hand_${key}`]!;
+        const ik = solveArmIK(
+          {x: (bx0 + bx1) / 2, y: (by0 + by1) / 2},
+          {upper: sk.arm.upper, fore: sk.arm.fore, shoulder: S,
+            upperDir: [E[0] - S[0], E[1] - S[1]],
+            foreDir: [H[0] - E[0], H[1] - E[1]]},
+          1, -1,
+        );
+        reachU = Math.abs(ik.upper);
+        reachL = Math.abs(ik.lower);
+      }
+      // An OPT-IN rub stroke: `rub` is how far, in degrees, the hand travels
+      // ALONG the hair while it is in contact, so the beat reads as scratching
+      // instead of as a hand resting on the head. Absent `rub` is the old bake,
+      // byte for byte: every shipped call omits it, verified over six episodes
+      // (.scratch/2026-12-10-scratch-rub/blast.py).
+      //
+      // The direction is measured, not styled. On this figure's drawing the hand
+      // sits right of the head box, so REDUCING the solved magnitude slides the
+      // drawn hand up-and-out along the hair -- and that is also the direction
+      // that un-hides it: at f312 of comedy-checkin-2shot-b the delivered pose
+      // shows 0.622 of its drawn hand, +6/+6 shows 0.832, +6/+4 shows 0.964, all
+      // still ~3 px from the head silhouette; +8/+6 lets go (gap 11.3 px). So
+      // the amplitude is capped at 7, between the last sample that touches and
+      // the first that does not (.scratch/2026-12-10-scratch-rub/read2.py).
+      //
+      // `setArm` multiplies by the side sign, so the stroke is SUBTRACTED from
+      // the magnitude: adding it would push the right arm further negative and
+      // bury the hand in the hair (measured: upper -124.07 instead of -110.07).
+      //
+      // The oscillation is windowed to the CONTACT span, not the whole event: the
+      // shared `hold` is only high between p .46 and p .54, so a stroke spread
+      // over the full interval would rub the air on the way up.
+      const rub = clamp(number(semantic.value.rub, 0), 0, 7);
+      const rubWindow = smooth((p - 0.40) / 0.07) * (1 - smooth((p - 0.60) / 0.07));
+      const rubPhase = 0.5 - 0.5 * Math.cos(2 * Math.PI * (p - 0.40) / 0.20);
+      const rubU = rub * rubWindow * rubPhase;
+      const rubL = (rub * 2) / 3 * rubWindow * rubPhase;
       setArm(
         side === "left" ? armLeft : armRight,
         side,
-        118 * eased,
-        32 * eased,
-        "splayed",
+        reachU * hold - (side === "left" ? -rubU : rubU),
+        reachL * hold - (side === "left" ? -rubL : rubL),
+        "rest",
       );
-      headTilt += (side === "left" ? -1 : 1) * 9 * bell(p);
+      headTilt += (side === "left" ? -1 : 1) * 9 * Math.min(1, hold);
     } else if (action === "touch") {
       for (const side of sides)
         setArm(
@@ -529,7 +637,7 @@ export function deriveActorPose(actor: PoseActor, continuity = true): ActorPose 
         headY += 16 * eased;
       }
       const gesture = bell(p) * amount;
-      if (hasPart(semantic, "head") && /\b(?:cant|chin)\b/.test(text)) {
+      if (!headHasOwner && hasPart(semantic, "head") && /\b(?:cant|chin)\b/.test(text)) {
         headTilt += (/back|rise|rises/.test(text) ? -3 : 3) * gesture;
       }
       if (hasPart(semantic, "torso") && /\bsternum\b/.test(text))
@@ -567,7 +675,12 @@ export function deriveActorPose(actor: PoseActor, continuity = true): ActorPose 
       const weight = 1-smooth(claim.progress/.5);
       if (weight === 0) continue;
       const start = eventStart(claim.event);
-      const seed = deriveActorPose(poseSample(actor,start,start));
+      // The seed is a FULL pose, so it carries its own eyeline term. Blending the
+      // head toward it would inject that term a second time (measured 9.07 deg at
+      // f248 against a 6.0 deg cap). The eyeline term is a pure function of the
+      // live gaze event -- it has no history to be continuous with -- so it is
+      // left out of the blend and added once at the end.
+      const seed = deriveActorPose(poseSample(actor,start,start), true, false);
       for (const side of eachSide(claim)) {
         if (corrected.has(side)) continue;
         corrected.add(side);
@@ -621,7 +734,7 @@ export function deriveActorPose(actor: PoseActor, continuity = true): ActorPose 
     torsoTilt: clamp(torsoTilt, -34, 42),
     torsoY: clamp(torsoY, 0, 72),
     torsoScaleY: clamp(torsoScaleY, 0.78, 1),
-    headTilt: clamp(headTilt, -28, 30),
+    headTilt: clamp(headTilt + (gazeHead ? gazeHeadTilt ?? 0 : 0), -28, 30),
     headY: clamp(headY, -16, 42),
     armLeft: {
       upper: clamp(armLeft.upper, -150, 150),
@@ -714,13 +827,7 @@ export function solveActorFigure(actor: PoseActor): ActorFigure {
   // physics joints (docs/8_MOTOR.md Slice 1).
   const sk = actor.skeleton;
   const space = sk?.space ?? { width: 400, height: 720 };
-  const orientation = actor.orientation ?? "front";
-  const flipped =
-    orientation === "front" || orientation === "back"
-      ? actor.flip
-      : orientation === "left" || orientation.endsWith("-left")
-        ? true
-        : false;
+  const flipped = isFlipped(actor);
   let waistPitch = pose.torsoTilt + (actor.motor ? (actor.waist ?? 0) : 0);
   if (actor.artwork && sk) {
     if (actor.motor && semanticEvents(actor).some(event => semanticAction(event) === 'present')) {

@@ -11,10 +11,11 @@
 //
 // Usage: node tools/docs-lint.mjs [--quiet]
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const repo = path.resolve(import.meta.dirname, "..");
+const repo = fileURLToPath(new URL("../", import.meta.url));
 const ZONES = ["EXPLICIT", "CONFIRMED", "INFERRED"];
 const LIMIT = 200;
 
@@ -32,8 +33,8 @@ const problems = [];
 const fail = (file, message) => problems.push(`${path.relative(repo, file)}: ${message}`);
 
 // Every authored Markdown file, excluding third-party and generated trees.
-const authored = execSync("git ls-files '*.md'", { encoding: "utf8", cwd: repo })
-  .split("\n")
+const authored = execFileSync("git", ["ls-files", "-z", "--", "*.md"], { encoding: "utf8", cwd: repo })
+  .split("\0")
   .filter(Boolean)
   .filter((f) => !f.startsWith("vendor/") && !f.startsWith("node_modules/") && !f.startsWith("py/.venv/"));
 
@@ -105,7 +106,7 @@ for (const stale of [".scratch/active-work.md", "docs/STATUS.md"]) {
 }
 
 if (problems.length) {
-  console.error(`docs-lint: ${problems.length} problem(s)`);
+  console.error(`docs-lint: ${problems.length} problem(s) (${authored.length} authored Markdown files checked)`);
   for (const p of problems) console.error(`  ${p}`);
   process.exit(1);
 }

@@ -27,6 +27,17 @@ test("retries one Edge request internally beyond the old attempt limit", async (
   assert.deepEqual(waits, [500, 1000, 2000, 4000, 8000, 8000]);
 });
 
+test("persistent Edge failure exits after eight attempts and keeps the cause", async () => {
+  let calls = 0;
+  const waits: number[] = [];
+  await assert.rejects(retryEdgeRequest(async () => {calls++; throw new Error("NoAudioReceived");}, async ms => {
+    waits.push(ms);
+    if (waits.length >= 8) throw new Error("test runaway guard: retry never ended");
+  }), /after 8 attempts.*NoAudioReceived/);
+  assert.equal(calls, 8);
+  assert.equal(waits.length, 7, "there is no wait after the final failure");
+});
+
 test("parses exact SRT cue timing and text", () => {
   const cues = parseSubtitleBoundaries(readFileSync(join(fixtures, "boundaries.srt"), "utf8"));
   assert.deepEqual(cues, [

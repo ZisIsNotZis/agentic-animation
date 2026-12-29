@@ -35,7 +35,8 @@ export function detectTeleports(
   // frame right after it, and interior samples across each event span — so
   // eased displacements read as gradual steps, while instant repositioning
   // (a real teleport) still shows as one large jump between candidates.
-  const candidates = new Set<number>([0]);
+  const cuts = new Set(normalized.sceneTrack?.map(scene => Math.round(scene.start * (normalized.video?.fps ?? 24))));
+  const candidates = new Set<number>([0, ...cuts]);
   for (const track of normalized.actors ?? []) {
     for (const key of track.placementTrack ?? []) candidates.add(Math.max(0, Math.floor(Number(key.frame) || 0)));
     for (const trackItem of track.tracks ?? []) {
@@ -66,6 +67,7 @@ export function detectTeleports(
   const warnings: TeleportWarning[] = [];
   const reported = new Set<string>();
   for (let index = 1; index < frames.length; index++) {
+    if (cuts.has(frames[index]!)) continue;
     const before = positions.get(frames[index - 1]!)!;
     const after = positions.get(frames[index]!)!;
     for (const [actor, to] of after) {
@@ -163,7 +165,12 @@ export function detectPropDiscontinuities(
   // is rigid, so a joint's own travel is measured after the current rotation is
   // removed, and only posture change counts as a jump (slice B).
   let previousTurn = new Map<string, {pivot: [number, number]; rotation: number}>();
+  const cuts = new Set(normalized.sceneTrack?.map(scene => Math.round(scene.start * fps)));
   for (let frame = 0; frame < frames; frame++) {
+    if (cuts.has(frame)) {
+      previous.clear();
+      previousTurn.clear();
+    }
     const state = evaluatePerformance(normalized, frame);
     const current = new Map<string, Sample>();
     const turns = new Map<string, {pivot: [number, number]; rotation: number}>();

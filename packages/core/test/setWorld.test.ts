@@ -188,3 +188,27 @@ test("svgGroupElement extracts balanced nested layer groups", () => {
   assert.equal(svgGroupElement(nested, "inner"), `<g id="inner"><rect/></g>`);
   assert.equal(svgGroupElement(nested, "missing"), undefined);
 });
+
+test("only one flat surface may set the cast scale", () => {
+  const manifest = JSON.parse(worldManifest());
+  const surface = manifest.supports[0];
+  const read = () => normalizeSetWorld({manifest,sceneSvg:worldScene()});
+  surface.actorScale = .58;
+  assert.equal(read().supports[0]!.actorScale,.58);
+  manifest.supports.push({...surface,name:"second"});
+  assert.throws(read,/standing/);
+  manifest.supports.pop();
+  Object.assign(surface,{kind:"hanging",grip:{x:surface.x,y:390},rotationLimit:{forward:360,back:360}});
+  assert.throws(read,/standing/);
+});
+
+test("set layer offsets preserve ordered scene times and reject ambiguous curves",()=>{
+  const manifest=JSON.parse(worldManifest());
+  const read=(offsetX:number[][])=>{
+    manifest.layers[2].offsetX=offsetX;
+    return normalizeSetWorld({manifest,sceneSvg:worldScene()})!.layers[2]!.offsetX;
+  };
+  assert.deepEqual(read([[0,-20],[1,0]]),[[0,-20],[1,0]]);
+  for(const bad of [[],[[0,1]],[[0,1],[0,2]],[[1,2],[0,2]],[[-1,1],[1,0]],[[0,1],[1,Infinity]]])
+    assert.throws(()=>read(bad));
+});

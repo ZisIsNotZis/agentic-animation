@@ -106,3 +106,27 @@ test("legacy locations without scene art keep the current no-op behavior", () =>
     cleanup(f.root);
   }
 });
+
+for (const layered of [false, true]) {
+  test(`outside art is never loaded through traversal or a sibling prefix (${layered ? "layered" : "legacy"})`, () => {
+    const f = fixture({}, []);
+    try {
+      // Both targets exist: nonexistence must not be what rejects the path.
+      for (const sibling of ["outside", "library-copy"]) {
+        mkdirSync(join(f.root, sibling), {recursive: true});
+        writeFileSync(join(f.root, sibling, "scene.svg"), SCENE);
+        const manifest = f.manifest({
+          assets: {locations: {escape: {resolved: {identity: `../${sibling}`}}}},
+          sceneTrack: [{location: "escape", ...(layered ? {setLayers: [{id: "backdrop"}]} : {})}],
+        });
+        if (layered) {
+          assert.throws(() => preloadLocationScenes(f.manifestPath, manifest as never), /escape: world-declaring location has no scene\.svg/);
+        } else {
+          assert.equal(preloadLocationScenes(f.manifestPath, manifest as never).locationScenes, undefined);
+        }
+      }
+    } finally {
+      cleanup(f.root);
+    }
+  });
+}

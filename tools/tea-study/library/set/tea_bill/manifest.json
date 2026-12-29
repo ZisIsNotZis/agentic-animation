@@ -1,0 +1,7 @@
+{
+  "source": "scene.svg",
+  "coordinateSpace": "1920x1080",
+  "layers": ["wood", {"id":"receipt","foreground":true}],
+  "safeActorArea": {"x":220,"y":180,"width":1480,"height":720},
+  "provenance": {"artwork":"Original printed bill for the tea room.","license":"Repository license"}
+}

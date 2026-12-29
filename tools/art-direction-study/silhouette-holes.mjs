@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from "node:url";
 /**
  * Mechanical silhouette check for an svg-bone-parts figure.
  *
@@ -37,7 +38,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import sharp from "sharp";
 
-const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "../..");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const BACKGROUNDS = [{ r: 255, g: 0, b: 255 }, { r: 0, g: 0, b: 0 }];
 const VIEWS = ["front", "quarter", "side", "back", "quarter_back"];
 const LEG_CHAIN = ["leg_u_l", "leg_l_l", "foot_l", "leg_u_r", "leg_l_r", "foot_r"];
