@@ -1,0 +1,230 @@
+episode:
+  id: quota
+  title: 还差四块
+  language: zh-CN
+actors:
+  player: {use: figure/athlete_a, voice: voice/zh/student_a, captionName: 周总}
+  receiver: {use: figure/returner, voice: voice/zh/aqiang}
+  gymnast: {use: figure/gymnast_b, voice: voice/zh/aqiang}
+  host: {use: figure/tea_host, voice: voice/zh/lin}
+  clerk: {use: figure/lin_b_draft, voice: voice/zh/lin, captionName: 前台}
+locations:
+  counter: {use: set/canteen_counter_m3}
+  gift: {use: set/resale_stock}
+  award: {use: set/top_seller}
+  total: {use: set/final_sale}
+  chalk: {use: set/score_math}
+  meter: {use: set/tea_meter}
+  hall: {use: set/badminton_hall}
+  yard: {use: set/outdoor_bar}
+  room: {use: set/tea_room}
+  receipt: {use: set/tea_bill}
+  surcharge: {use: set/tea_extra}
+  pause_fee: {use: set/tea_stopped}
+objects:
+  thermos: {use: prop/thermos}
+  shuttle: {use: prop/shuttle, anchor: [100, 79]}
+  racket: {use: prop/racket}
+  spare: {use: prop/racket}
+  pot: {use: prop/teapot}
+  cup: {use: prop/teacup}
+scenes:
+  - id: pickup
+    location: counter
+    actors:
+      clerk: {lane: left, facing: player}
+      player: {lane: right, facing: clerk}
+    objects: {thermos: held-by(clerk)}
+    script:
+      - player: '{camera.cut(player, {shot: "pair", zoom: 1.22}), {...gaze.at(player, clerk), mode: "nonblock"}}听说你们这儿有个销售冠军。'
+      - player: '{camera.cut(player, 1.65), {...emotion.skeptical(player), mode: "nonblock"}}一句话不说，一天能开八十单？'
+      - clerk: '{camera.cut(clerk, 1.62), {...action.nod(clerk), mode: "nonblock"}}八十一。您找他？'
+      - player: '{camera.cut(), {...action.nod(player), mode: "nonblock"}}我来挖人。让他开个价。'
+      - clerk: '{...movement.to(player, thermos), mode: "nonblock"}{sound.steel(thermos)}{...prop.release(clerk, thermos), mode: "nonblock"}…'
+      - player: '{{...camera.cut(), durationSec: 0.33, mode: "block"}, {...prop.pickup(player, thermos), mode: "nonblock"}}{{...camera.cut(), durationSec: 2.5, mode: "block"}, player.say("你杯子掉了。")}'
+      - player: '{camera.cut(player, {shot: "pair", zoom: 1.22}), prop.handover(player, thermos, clerk)}给。'
+      - clerk: '谢谢老板。'
+  - id: ticket
+    location: gift
+    actors: {player: {facing: audience}}
+    objects: {}
+    script:
+      - player: '{sound.voucher()}……'
+      - player: '捡个杯子，送一百块钱？'
+      - player: '满两百才能用啊。'
+  - id: deposit
+    location: counter
+    actors:
+      clerk: {lane: left, facing: player}
+      player: {lane: right, facing: clerk}
+    objects: {}
+    script:
+      - player: '{camera.cut(player, {shot: "close", zoom: 2.9}), {...emotion.satisfied(player), mode: "nonblock"}}我干了十年销售。想让我掏钱？'
+      - clerk: '{camera.cut(clerk, {shot: "pair", zoom: 1.35}), {...action.dismiss(clerk), mode: "nonblock"}}哪能呢。冠军还在忙，您先进去玩会儿。'
+      - clerk: '{camera.cut(clerk, 1.72), {...action.nod(clerk), mode: "nonblock"}}押金两百，没消费就全退。'
+      - player: '{camera.cut(player, 1.84), {...emotion.skeptical(player), mode: "nonblock"}}行。这券，肯定用不上。'
+      - player: '{camera.cut(), {...action.raise_hand(player, {sweep: true}), mode: "nonblock"}}那个打球的，一声不吭。是你们冠军吧？'
+  - id: serve
+    location: hall
+    actors:
+      player:
+        lane: right
+        facing: left
+      receiver:
+        lane: left
+        facing: right
+    objects:
+      shuttle: held-by(player)
+      racket: held-by(player, left)
+      spare: held-by(receiver, left)
+    script:
+      - player: '{sound.shuttle(shuttle, {landing: true})}{pose.orient(player, "left")}{pose.orient(receiver, "right")}'
+      - player: '{...action.push(player, shuttle, 1.3333333333333333, 0.29, {racket: racket, returnInFront: true, recover: true}), mode: "nonblock"}…'
+      - receiver: '{...camera.punch_in(player, 1.06), mode: "nonblock"}……'
+      - player: '{...prop.release(player, shuttle), mode: "nonblock"}{...action.push(receiver, shuttle, 1.3333333333333333, 0.27, {racket: spare, recover: true}), mode: "nonblock"}…{...action.bow(player), mode: "nonblock"}…'
+      - receiver: '…{camera.cut(shuttle, {shot: "close", zoom: 3.5})}……'
+  - id: dodge
+    location: yard
+    actors:
+      player: {lane: left, facing: gymnast}
+      gymnast: {lane: right, facing: right}
+    script:
+      - player: '{camera.cut(player, {shot: "close", zoom: 2.65}), {...emotion.skeptical(player), mode: "nonblock"}}不像。哪有销售把客人打跑的。'
+      - player: '{camera.cut(), {...gaze.at(player, gymnast), mode: "nonblock"}}这位也不说话。我先观察观察。'
+  - id: giant_swing
+    location: yard
+    actors:
+      gymnast: {lane: right, facing: right}
+      player: {lane: left, facing: gymnast}
+    script:
+      - gymnast: '{pose.orient(gymnast, "right")}…'
+      - gymnast: '{sound.bar_turn(), {...action.swing(gymnast, {tuck: true}), mode: "nonblock"}}…'
+      - player: '…'
+      - player: '{...action.raise_hand(player, {sweep: true}), mode: "nonblock"}…'
+      - player: '…'
+      - gymnast: '…'
+      - gymnast: '{camera.cut(gymnast, 1.35)}…'
+      - player: '{camera.cut(player, {shot: "close", zoom: 2.65}), {...action.raise_hand(player, {sweep: true}), mode: "nonblock"}, {...emotion.excited(player), mode: "nonblock"}}再来一圈！'
+  - id: thirsty
+    location: room
+    actors:
+      host: {lane: left, facing: player}
+      player: {lane: right, facing: host}
+    objects: {pot: held-by(host)}
+    script:
+      - player: '{camera.cut(player, 1.55), {...emotion.calm(player), mode: "nonblock"}, {...action.nod(player), mode: "nonblock"}}喊得我嗓子都干了。'
+      - player: '{camera.cut(), {...emotion.skeptical(player), mode: "nonblock"}}哎，茶水免费，杯子另算是吧？'
+      - player: '{camera.cut(player, {shot: "close", zoom: 2.62}), {...emotion.satisfied(player), mode: "nonblock"}}这回，我连杯子都不碰。'
+  - id: welcome
+    location: room
+    actors:
+      host: {lane: left, facing: player}
+      player: {lane: right, facing: host}
+    objects:
+      pot: held-by(host)
+      cup: on(tray)
+    script:
+      - player: '{...emotion.calm(player), mode: "nonblock"}…'
+      - host: '{camera.cut(cup, {shot: "close", zoom: 1.32}), sound.water(), {...action.pour(host, pot, cup), mode: "nonblock"}}……'
+      - host: '{camera.cut(cup, {shot: "close", zoom: 5.2})}………'
+      - player: '{camera.cut(player, {shot: "close", zoom: 3.0}), sound.sniff(player), {...emotion.relief(player), mode: "nonblock"}, {...action.nod(player), mode: "nonblock"}}…'
+      - player: '{...emotion.proud(player), mode: "nonblock"}…'
+  - id: bill
+    location: receipt
+    actors:
+      player: {facing: audience}
+    objects: {}
+    script:
+      - player: '{sound.till()}…………'
+  - id: reaction
+    location: room
+    actors:
+      host: {lane: left, facing: player}
+      player: {lane: right, facing: host}
+    objects: {pot: held-by(host)}
+    script:
+      - player: '{camera.cut(player, {shot: "close", zoom: 3.4}), sound.gasp(player), {...emotion.shocked(player), mode: "nonblock"}}…'
+  - id: extra
+    location: surcharge
+    actors:
+      player: {facing: audience}
+    objects: {}
+    script:
+      - player: '{sound.till()}………'
+  - id: hold
+    location: room
+    actors:
+      host: {lane: left, facing: player}
+      player: {lane: right, facing: host}
+    objects: {pot: held-by(host)}
+    script:
+      - player: '{camera.cut(player, {shot: "close", zoom: 3.4}), sound.double_take(), emotion.shocked(player), {...action.blink(player), durationSec: 0.21}}{{...emotion.embarrassed(player), mode: "nonblock"}}…'
+  - id: freeze
+    location: meter
+    actors:
+      host: {lane: left, facing: player}
+      player: {lane: right, facing: host}
+    objects: {pot: held-by(host)}
+    script:
+      - player: '{camera.cut(player, {shot: "close", zoom: 3.4}), {...emotion.fearful(player), mode: "nonblock"}}……'
+  - id: pause_fee
+    location: pause_fee
+    actors:
+      host: {lane: left, facing: player}
+      player: {lane: right, facing: host}
+    objects: {pot: held-by(host)}
+    script:
+      - player: '{camera.cut(player, {shot: "close", zoom: 3.4}), sound.till(), {...emotion.fearful(player), mode: "nonblock"}}…'
+      - player: '{...emotion.desperate(player), mode: "nonblock"}……'
+  - id: balance
+    location: chalk
+    actors: {player: {facing: audience}}
+    objects: {}
+    script:
+      - player: '出茶室我才敢喘气。'
+      - player: '押了两百，还剩四块。'
+      - player: '{sound.double_take()}等等，我有券啊！'
+  - id: deal
+    location: counter
+    actors:
+      clerk: {lane: left, facing: player}
+      player: {lane: right, facing: clerk}
+    objects: {}
+    script:
+      - player: '{camera.cut(player, {shot: "pair", zoom: 1.24}), {...emotion.confused(player), mode: "nonblock"}, {...movement.to(player, clerk, {halfway: true}), mode: "nonblock"}}快，卖我四块钱的东西，凑满两百！'
+      - clerk: '{camera.cut(clerk, 1.7), {...emotion.thoughtful(clerk), mode: "nonblock"}}您要什么？'
+      - player: '{camera.cut(player, {shot: "pair", zoom: 1.32})}矿泉水。'
+      - clerk: '{...action.dismiss(clerk), mode: "nonblock"}免费。'
+      - player: '毛巾！'
+      - clerk: '{...action.nod(clerk), mode: "nonblock"}也免费。'
+      - player: '{camera.cut(player, {shot: "close", zoom: 3.2}), {...emotion.shocked(player), mode: "nonblock"}}你们开店怎么能什么都免费呢！'
+      - clerk: '{camera.cut(clerk, {shot: "close", zoom: 3.1}), {...emotion.secretive(clerk), mode: "nonblock"}}要不，回茶室再吸一口？'
+      - player: '{camera.cut(), {...movement.to(player, player, {backward: true}), mode: "nonblock"}}一口四十九！算了，叫你们冠军来。'
+      - clerk: '{camera.cut(clerk, 1.64), {...emotion.confused(clerk), mode: "nonblock"}}刚才您不是跟他握过手了吗？'
+      - player: '{camera.cut(player, {shot: "close", zoom: 3}), {...emotion.confused(player), mode: "nonblock"}}我就捡了个……'
+  - id: portrait
+    location: award
+    actors: {player: {facing: audience}}
+    objects: {}
+    script:
+      - player: '{sound.double_take()}……'
+      - player: '保温杯？'
+  - id: price
+    location: counter
+    actors:
+      clerk: {lane: left, facing: player}
+      player: {lane: right, facing: clerk}
+    objects: {thermos: held-by(clerk)}
+    script:
+      - clerk: '{camera.cut(clerk, {shot: "pair", zoom: 1.32}), {...emotion.confused(player), mode: "nonblock"}, {...emotion.proud(clerk), mode: "nonblock"}}这杯子往地上一躺，您就自己进去了。'
+      - player: '{camera.cut(player, 1.85), {...emotion.skeptical(player), mode: "nonblock"}}多少钱能把他挖走？'
+      - clerk: '{camera.cut(clerk, {shot: "close", zoom: 2.82}), {...action.blink(clerk), mode: "nonblock"}}四块。'
+      - player: '{camera.cut(player, {shot: "close", zoom: 3.1}), {...emotion.shocked(player), mode: "nonblock"}}…'
+      - player: '{...emotion.laughing(player), mode: "nonblock"}并到刚才那单里！'
+  - id: checkout
+    location: total
+    actors: {player: {facing: audience}}
+    objects: {}
+    script:
+      - player: '{sound.till()}………'
+      - player: '他把自己也卖了？'

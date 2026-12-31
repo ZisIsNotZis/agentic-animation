@@ -1,0 +1,172 @@
+episode: {id: fare, title: 别把船钱吵醒了, language: zh-CN}
+actors:
+  elder: {use: figure/supervisor, voice: voice/zh/elder, captionName: 师父}
+  clerk: {use: figure/lin_b_draft, voice: voice/zh/aqiang, captionName: 小满}
+  chief: {use: figure/elder, voice: voice/zh/senior, captionName: 掌门}
+locations:
+  port: {use: set/last_ferry}
+  room: {use: set/duty_room}
+  memory: {use: set/dumplings}
+  code: {use: set/duty_rule}
+  wake: {use: set/wake_up}
+  reveal: {use: set/impatient}
+  sleep: {use: set/duty_sleep}
+  fine: {use: set/fare_slip}
+  letter: {use: set/invite}
+  hall: {use: set/outer_hall}
+  door: {use: set/closed_door}
+objects:
+  paper: {use: prop/scroll}
+scenes:
+  - id: ferry
+    location: port
+    actors: {clerk: {facing: audience}}
+    objects: {}
+    script:
+      - clerk: '{sound.bell()}除夕，回家的船就剩最后一班了。'
+      - clerk: '我还差二两银子。'
+  - id: debt
+    location: room
+    actors:
+      elder: {lane: left, facing: clerk}
+      clerk: {lane: right, facing: elder}
+    objects: {}
+    script:
+      - clerk: '{camera.cut(), {...movement.to(clerk, elder, {halfway: true}), mode: "nonblock"}, {...gaze.at(elder, clerk), mode: "nonblock"}}师父，再借我二两呗。'
+      - clerk: '{camera.cut(clerk, {shot: "pair", zoom: 1.48}), {...emotion.proud(clerk), mode: "nonblock"}, {...action.raise_hand(clerk), mode: "nonblock"}, {...gaze.at(clerk, elder), mode: "nonblock"}}明年我还给您四两！'
+      - elder: '{{...action.blink(clerk), mode: "nonblock"}, {...emotion.skeptical(elder), mode: "nonblock"}}上回那二两呢？'
+      - clerk: '{camera.cut(clerk, {shot: "close", zoom: 3.38}), {...action.blink(clerk), mode: "nonblock"}}…'
+      - clerk: '{...emotion.embarrassed(clerk), mode: "nonblock"}这不，也算在四两里头了吗？'
+      - elder: '{camera.cut(clerk, {shot: "pair", zoom: 1.48}), {...action.dismiss(elder), mode: "nonblock"}}不借。'
+      - clerk: '{camera.cut(), {...emotion.somber(clerk), mode: "nonblock"}, {...movement.to(clerk, clerk, {backward: true}), mode: "nonblock"}}那我走回去吧。'
+      - elder: '{camera.cut(elder, 1.92), {...emotion.confused(elder), mode: "nonblock"}}又走七天？'
+  - id: bowl
+    location: memory
+    actors: {clerk: {facing: audience}}
+    objects: {}
+    script:
+      - clerk: '去年我娘怕我回来吃不上热饺子。'
+      - clerk: '每天早晚，各热一遍。'
+      - clerk: '……'
+      - clerk: '到家喝了两碗。'
+  - id: stay
+    location: room
+    actors:
+      elder: {lane: left, facing: clerk}
+      clerk: {lane: right, facing: elder}
+    objects: {}
+    script:
+      - elder: '{camera.cut(elder, {shot: "close", zoom: 3.1}), {...emotion.confused(elder), mode: "nonblock"}, {...action.blink(elder), mode: "nonblock"}}喝？'
+      - clerk: '{camera.cut(clerk, {shot: "close", zoom: 2.9}), {...emotion.calm(clerk), mode: "nonblock"}}饺子粥。'
+      - elder: '{camera.cut(elder, {shot: "close", zoom: 3.1}), {...emotion.somber(elder), mode: "nonblock"}}……'
+      - elder: '{camera.cut(), {...action.raise_hand(elder), mode: "nonblock"}, {...gaze.at(elder, clerk), mode: "nonblock"}, {...movement.to(clerk, elder, {halfway: true}), mode: "nonblock"}}小满，回来。'
+      - elder: '{camera.cut(clerk, {shot: "pair", zoom: 1.48}), {...gaze.at(clerk, elder), mode: "nonblock"}, {...action.nod(elder), mode: "nonblock"}}今天谁管执律？'
+      - clerk: '{{...emotion.skeptical(elder), mode: "nonblock"}, {...action.nod(clerk), mode: "nonblock"}}我呀！我专抓当班偷懒的。'
+      - elder: '{{...action.point(elder, clerk), mode: "nonblock"}, {...emotion.thoughtful(clerk), mode: "nonblock"}}把墙上那条，念念。'
+  - id: rules
+    location: code
+    actors: {clerk: {facing: audience}}
+    objects: {}
+    script:
+      - clerk: '当班睡觉，罚银二两。'
+      - clerk: '谁抓到，二两银子就归谁。'
+  - id: clue
+    location: room
+    actors:
+      elder: {lane: left, facing: clerk}
+      clerk: {lane: right, facing: elder}
+    objects: {}
+    script:
+      - elder: '{camera.cut(clerk, {shot: "pair", zoom: 1.48}), {...action.point(elder, clerk), mode: "nonblock"}, {...gaze.at(elder, clerk), mode: "nonblock"}}行。我值班，你抓人。'
+      - clerk: '{camera.cut(clerk, 1.8), {...emotion.desperate(clerk), mode: "nonblock"}, {...gaze.at(clerk, elder), mode: "nonblock"}}可这屋里，除了我就您啊。'
+      - elder: '{camera.cut(elder, {shot: "close", zoom: 3.35}), {...emotion.satisfied(elder), mode: "nonblock"}}正好。'
+  - id: snore
+    location: wake
+    actors: {elder: {facing: audience}}
+    objects: {}
+    script:
+      - elder: '{sound.snore()}………'
+  - id: rescue
+    location: room
+    actors:
+      elder: {lane: left, facing: clerk}
+      clerk: {lane: right, facing: elder}
+    objects: {}
+    script:
+      - clerk: '{camera.cut(clerk, {shot: "close", zoom: 3.35}), {...emotion.shocked(clerk), mode: "nonblock"}}师父，快醒醒！'
+      - clerk: '{...action.shiver(clerk), mode: "nonblock"}执律的来了！'
+      - elder: '{camera.cut(elder, {shot: "close", zoom: 3.1}), {...emotion.shocked(elder), mode: "nonblock"}}谁？'
+      - clerk: '{camera.cut(clerk, {shot: "close", zoom: 3.1}), {...emotion.proud(clerk), mode: "nonblock"}, {...action.raise_hand(clerk), mode: "nonblock"}}我呀！'
+      - elder: '{camera.cut(elder, {shot: "close", zoom: 3.3}), {...emotion.desperate(elder), mode: "nonblock"}, sound.double_take()}……'
+      - elder: '{camera.cut(clerk, {shot: "pair", zoom: 1.48}), {...action.point(elder, clerk), mode: "nonblock"}, {...gaze.at(clerk, elder), mode: "nonblock"}}你把我喊醒了，你抓谁去？'
+      - clerk: '{camera.cut(), {...emotion.embarrassed(clerk), mode: "nonblock"}, {...movement.to(elder, clerk, {halfway: true}), mode: "nonblock"}, {...gaze.at(clerk, elder), mode: "nonblock"}}我怕您挨罚。'
+      - elder: '{camera.cut(elder, {shot: "pair", zoom: 1.65}), {...emotion.somber(elder), mode: "nonblock"}, {...gaze.at(elder, clerk), mode: "nonblock"}}我怕你娘今年又得熬粥。'
+      - clerk: '{camera.cut(clerk, {shot: "close", zoom: 3.1}), {...emotion.confused(clerk), mode: "nonblock"}, {...action.blink(clerk), mode: "nonblock"}}……'
+      - clerk: '{...emotion.relief(clerk), mode: "nonblock"}您是故意的？'
+      - elder: '{camera.cut(), {...movement.to(elder, elder, {backward: true}), mode: "nonblock"}, {...emotion.skeptical(elder), mode: "nonblock"}}少废话。再来。'
+  - id: repeat
+    location: sleep
+    actors: {elder: {facing: audience}}
+    objects: {}
+    script:
+      - elder: '{sound.snore()}……'
+  - id: ticket
+    location: fine
+    actors: {clerk: {facing: audience}}
+    objects: {}
+    script:
+      - clerk: '当班睡觉，抓到了！'
+      - clerk: '罚我师父，二两银子。'
+  - id: sendoff
+    location: room
+    actors:
+      elder: {lane: left, facing: clerk}
+      clerk: {lane: right, facing: elder}
+    objects:
+      paper: held-by(clerk)
+    script:
+      - clerk: '{camera.cut(), {...emotion.excited(clerk), mode: "nonblock"}}对了，还有封信。'
+      - clerk: '{camera.cut(clerk, 1.6), {...action.nod(clerk), mode: "nonblock"}}她说，等我凑够船钱，再给您看。'
+      - elder: '{camera.cut(elder, 1.85), {...emotion.confused(elder), mode: "nonblock"}}念来听听。'
+  - id: invitation
+    location: letter
+    actors: {clerk: {facing: audience}}
+    objects: {}
+    script:
+      - clerk: '今年，带你师父一块儿回来。'
+      - clerk: '饺子包了三碗。'
+  - id: missing
+    location: hall
+    actors:
+      elder: {lane: left, facing: clerk}
+      clerk: {lane: right, facing: elder}
+    objects: {}
+    script:
+      - clerk: '{camera.cut(clerk, {shot: "pair", zoom: 1.48}), {...action.bow(clerk), mode: "nonblock"}, {...gaze.at(elder, clerk), mode: "nonblock"}}走吧，师父。'
+      - elder: '{camera.cut(elder, {shot: "close", zoom: 2.8}), {...emotion.relief(elder), mode: "nonblock"}}傻小子，二两银子，只够一张船票。'
+      - clerk: '{camera.cut(), {...movement.to(clerk, elder, {halfway: true}), mode: "nonblock"}, {...emotion.secretive(clerk), mode: "nonblock"}}您那张票，也有了。'
+      - clerk: '{camera.cut(clerk, {shot: "pair", zoom: 1.48}), {...gaze.at(clerk, elder), mode: "nonblock"}, {...action.nod(clerk), mode: "nonblock"}}听，隔壁也睡了。'
+  - id: behind
+    location: door
+    actors: {chief: {facing: audience}}
+    objects: {}
+    script:
+      - chief: '{sound.rumble()}………'
+  - id: hunt
+    location: hall
+    actors:
+      elder: {lane: left, facing: clerk}
+      clerk: {lane: right, facing: elder}
+    objects: {}
+    script:
+      - elder: '{camera.cut(elder, {shot: "close", zoom: 3.1}), {...emotion.fearful(elder), mode: "nonblock"}}那可是掌门！'
+      - clerk: '{camera.cut(clerk, {shot: "close", zoom: 3.05}), {...emotion.excited(clerk), mode: "nonblock"}}也是您师父呀。'
+      - elder: '{camera.cut(clerk, {shot: "pair", zoom: 1.48}), {...gaze.at(elder, clerk), mode: "nonblock"}, {...gaze.at(clerk, elder), mode: "nonblock"}, {...movement.to(elder, clerk, {halfway: true}), mode: "nonblock"}, {...emotion.secretive(elder), mode: "nonblock"}}轻点儿，别把船钱吵醒了。'
+  - id: call
+    location: reveal
+    actors: {chief: {facing: audience}}
+    objects: {}
+    script:
+      - chief: '……'
+      - chief: '我都装睡半天了，你俩倒是抓呀！'
+      - chief: '船都要开了！'

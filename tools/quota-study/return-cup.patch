@@ -1,0 +1,11 @@
+--- a/episodes/quota/episode.yml
++++ b/episodes/quota/episode.yml
+@@ -219,7 +219,7 @@
+       - clerk: '{camera.cut(clerk, {shot: "pair", zoom: 1.32}), {...emotion.confused(player), mode: "nonblock"}, {...emotion.proud(clerk), mode: "nonblock"}}这杯子往地上一躺，您就自己进去了。'
+       - player: '{camera.cut(player, 1.85), {...emotion.skeptical(player), mode: "nonblock"}}多少钱能把他挖走？'
+       - clerk: '{camera.cut(clerk, {shot: "close", zoom: 2.82}), {...action.blink(clerk), mode: "nonblock"}}四块。'
+-      - player: '{camera.cut(player, {shot: "close", zoom: 3.1}), {...emotion.shocked(player), mode: "nonblock"}}…'
++      - player: '{camera.cut(player, {shot: "pair", zoom: 1.22}), {...emotion.shocked(player), mode: "nonblock"}, prop.handover(clerk, thermos, player)}…'
+       - player: '{...emotion.laughing(player), mode: "nonblock"}并到刚才那单里！'
+   - id: checkout
+     location: total

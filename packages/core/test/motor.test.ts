@@ -355,3 +355,16 @@ test("handover distinguishes an existing hold from a transfer and reports a miss
   assert.deepEqual(dropped.missingTransfers,dropped.diagnostics);
   assert.match(dropped.diagnostics?.join(" ") ?? "", /giver did not hold cup.*pickup/);
 });
+
+test("dialogue: meet halfway, then back up to the staged mark without turning", () => {
+  const scene: MotorScene = {...baseScene, durationSec: 4,
+    actors: [{...baseScene.actors[0]!, intents:[
+      {at:0, duration:1.4, intent:"move", target:"awei", halfway:true},
+      {at:1.6, duration:1.4, intent:"move", target:"aqiang", backward:true},
+    ]},baseScene.actors[1]!],
+  };
+  const frames=simulateScene(scene).actors.aqiang!;
+  assert.ok(Math.abs(frames[36]!.x-924)<2);
+  assert.ok(frames.every(f=>f.facing===1));
+  assert.ok(Math.abs(frames.at(-1)!.x-600)<2);
+});

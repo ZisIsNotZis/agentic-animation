@@ -27,6 +27,8 @@ export interface MotorIntent {
   intent: "move" | "push" | "grab" | "release"
     | "bow" | "nod" | "shiver" | "point" | "wave" | "raise" | "think" | "fall" | "swing" | "pour";
   cup?: string;
+  halfway?: boolean;
+  backward?: boolean;
   tuck?: boolean;
   sweep?: boolean;
   chin?: boolean;
@@ -1818,14 +1820,19 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
         // M5 anticipation: the beat waits out its pre-roll and is re-queued.
         if (startAnticipation(state, intent, now, queue)) continue;
         if (intent.intent === "move") {
-          const tx = intent.target !== undefined ? scene.resolveX(intent.target) : undefined;
+          const partner = intent.halfway && intent.target ? actors.get(intent.target) : undefined;
+          if (intent.halfway && (!partner || partner === state || intent.grab)) {
+            throw new Error("Halfway movement requires a different actor and no grab");
+          }
+          const tx = partner ? (state.x + partner.x) / 2
+            : intent.target !== undefined ? scene.resolveX(intent.target) : undefined;
           if (tx !== undefined) {
             // M5 putdown visibility (docs/8_MOTOR.md): a holder
             // sent to a mark behind its facing steps back instead of turning.
             // The facing is what mirrors a held prop, so a carrying turn would
             // teleport it; the backward step keeps the prop continuous.
             const travel = Math.sign(tx - state.x) || 0;
-            state.walkBackward = !intent.grab && state.holding !== null && travel !== 0 && travel !== state.facing;
+            state.walkBackward = !intent.grab && (state.holding !== null || intent.backward === true) && travel !== 0 && travel !== state.facing;
             // A carrying step-back from a mid-stride pose settles its feet
             // under the body first; the walk then translates without an
             // overstretched stance leg (the earlier move's landing belonged to
@@ -1880,7 +1887,7 @@ export function simulateScene(scene: MotorScene): MotorTrajectory {
             } else {
               state.moveTarget = tx;
               state.grabTarget = null;
-              state.pursue = actors.has(intent.target!) && intent.target !== state.id ? intent.target! : null;
+              state.pursue = !partner && actors.has(intent.target!) && intent.target !== state.id ? intent.target! : null;
             }
           } else {
             state.moveTarget = state.x;
@@ -3211,6 +3218,8 @@ export function bakeSceneMotor(
             duration: Number(intent.duration ?? (Number(event.end ?? Number(event.start ?? 0) + 1) - Number(event.start ?? 0))),
             intent: kind as MotorIntent["intent"],
             target: intent.target as string | undefined,
+            ...(intent.halfway === true ? {halfway:true} : {}),
+            ...(intent.backward === true ? {backward:true} : {}),
             ...(intent.tuck === true ? {tuck:true} : {}),
             ...(intent.chin === true ? {chin:true} : {}),
             ...(intent.sweep === true ? {sweep:true} : {}),

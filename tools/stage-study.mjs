@@ -24,7 +24,7 @@ export function studyDestination(destination) {
 export function stageStudy(destination,study) {
   const root=studyDestination(destination);
   if(existsSync(root)) throw new Error('Existing destination: choose a new path to preserve prior work');
-  if(!['tea','bar','rally','comedy','club','payroll'].includes(study)) throw new Error('Unknown study');
+  if(!['tea','bar','rally','comedy','club','payroll','fare'].includes(study)) throw new Error('Unknown study');
   mkdirSync(dirname(root),{recursive:true});
   mkdirSync(root);
   cpSync(join(repo,'library'),join(root,'library'),{recursive:true});
