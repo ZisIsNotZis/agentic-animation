@@ -1,5 +1,8 @@
 # agentic-animation
 
+[Current CPU animation workflow and handoff / 当前工作流与交接](https://github.com/ZisIsNotZis/agentic-animation/blob/feature/cpu-animation-workflow/HANDOFF.md) · [Source branch](https://github.com/ZisIsNotZis/agentic-animation/tree/feature/cpu-animation-workflow)
+
+
 **English** | [简体中文](README.zh-CN.md)
 
 ![agentic-animation](assets/logo.svg)
