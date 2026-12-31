@@ -8,7 +8,7 @@
 
 ![agentic-animation](assets/logo.svg)
 
-An agent-operated toolkit that turns a written story into a narrated, deterministic 2D animated MP4.
+The goal is a reusable capability: a weaker model writes and stages commercial-grade Chinese 沙雕动画 on its own. What this repository ships is the code-driven toolkit that capability is exercised through — a written story becomes a narrated, deterministic 2D animated MP4; independent model production has **not** yet passed.
 
 The target is AI-made **Bilibili commercial-quality 沙雕动画**: engaging stories,
 expressive performance, exaggeration and editing that make viewers want to keep

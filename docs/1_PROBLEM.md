@@ -12,6 +12,10 @@ What the person said the work is for.
   2D animated MP4 — deterministically, locally, with **zero generative video**.
   Generated still images are allowed for asset creation only; all motion is
   code-driven.
+- The capability being tested is the weaker model's own independent production:
+  it writes and stages the animation itself, with the reusable toolkit only as
+  the environment it works through. A strong agent or human carrying the
+  creative work does not count as passing this criterion.
 - Delivery was slower than wanted, so the quality bar is “coarse is correct”: a
   defect counts only when it is visible at normal viewing size, and effort goes
   into not looking wrong rather than into being exact.
