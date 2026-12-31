@@ -1,5 +1,9 @@
 # EXPLICIT
 
+- The object of the capability verdict is the weaker model's independent production:
+  the model itself writes and stages the animation; a strong agent or human
+  filling in the creative work does not score. Audience effect, model
+  independence and production reliability are judged separately.
 - The target is watchable, funny Bilibili commercial-quality 沙雕动画. Basic
   correctness and natural movement alone do not meet it. Coarse production
   detail is acceptable; absent expression, rhythm and payoff are not.
