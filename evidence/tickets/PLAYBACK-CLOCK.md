@@ -51,7 +51,7 @@ video.muted 为 false，也可能没有可听输出。既有自动化结果只�
 
 ## 原始记录
 
-仓库旁 `agentic-animation-evidence/9feacc7cf295277e/playback-evidence.zip`，
+仓库内 `agentic-animation-evidence/9feacc7cf295277e/playback-evidence.zip`，
 含 32 条 JSONL 和四个脚本。SHA-256 为
 `9feacc7cf295277e91e2d2f61407b95b3d32d85472f004e085890ebc651e06e1`。
 脚本归档时把本机绝对路径换为 playwright-core 与 ANIM_BROWSER 环境变量。
@@ -85,7 +85,7 @@ Web Audio 通过 MediaElementSource、Analyser 接到默认输出，四片每次
 回退测试为加速验证使用跳转，不计入上表。原生仍可直接选用。
 仅能确认本机播放时钟表现，未测扬声器、端到端口型延迟或实体手机。
 
-仓库旁 `agentic-animation-evidence/1b2fa8a65fb078e9/g-clock.zip` 的 SHA-256 为
+仓库内 `agentic-animation-evidence/1b2fa8a65fb078e9/g-clock.zip` 的 SHA-256 为
 `1b2fa8a65fb078e9869e2bc64d5ae3316c20cdcd3340da9cdc1be288eb3e17bc`。
 在仓库根目录运行 `python3 /tmp/analyzeG.py /tmp/clockG.jsonl` 可复核原始记录。
 解压到 /tmp，设置 ANIM_BROWSER 指向 Chromium，PW_MODULE 指向 playwright-core。

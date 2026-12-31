@@ -50,7 +50,7 @@ s16le 的 SHA-256 前缀同为 `8985af4abd0352c8`。五秒预览与 CPU 重建
 ## 百元券的表情对照
 
 用 `--resale --fine-print` 从同一份八条原录音准备，四步 CPU 制作。
-仓库旁 agentic-animation-evidence/be548a3aca7550a9/coupon.mp4 与放映 D
+仓库内 agentic-animation-evidence/be548a3aca7550a9/coupon.mp4 与放映 D
 的 4f79680342e94f63 都是 228 帧，解码 s16le 相同。落杯、收银、双响分别在
 0.55、5.97746、7.62746 秒。券面少停 0.55 秒，换红衣人先笑，眨眼后
 收笑冒汗。放大「满一亿可用」，去掉重复门槛的反问。三个变化同时发生，不能单独归因。
@@ -65,7 +65,7 @@ Chromium 原速播放并截图，390 和 1200 像素宽窗口分别报告丢帧 
 ## 让谢礼有来处
 
 `--resale --gift` 使用同一份八条录音归档，照常 check、make、preview、render-yaml。
-仓库旁 agentic-animation-evidence/13ee3b04cc92657c/coupon.mp4 共 228 帧。
+仓库内 agentic-animation-evidence/13ee3b04cc92657c/coupon.mp4 共 228 帧。
 与先笑版相比，工程素材库仅柜台插画与其来源说明不同，表演清单除 generatedBy 外一致，
 全片解码 s16le 字节相同。约 5.98 至 7.08 秒用静态递券特写，绿袖在左，红袖在右，
 把货架广告换成「谢你捡杯」。没有逐帧表现手指松开或券的移动。

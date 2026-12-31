@@ -54,7 +54,7 @@ CPU 预览和成片实听，复看第 30、31、36、73、95、128、155、210 �
 ## 谁会买这个杯子
 
 原版货架只说店员转卖杯子。观众如果把杯子认作店员自己的东西，
-就可能觉得他卖掉杯子天经地义。[价签版](../../../agentic-animation-evidence/ea350d7892adf0f7/give.mp4)
+就可能觉得他卖掉杯子天经地义。[价签版](../../agentic-animation-evidence/ea350d7892adf0f7/give.mp4)
 把“二手保温杯／现捡现卖”改成“捡杯人专享价／只要¥99”。
 预期观众能复述店员向帮忙的人开价。也可能只记得价格，或以为是奖励折扣。
 [复现](../../tools/comedy-study/resale/README.md)只改临时货架上的两行字。
@@ -80,7 +80,7 @@ CPU 预览和成片实听，复看第 30、31、36、73、95、128、155、210 �
 
 --resale --foley 从 --reply 分出。杯底触地用短促金属余振，留出首字。递券先听纸响，券停稳才响收银铃，抽走再轻擦。保持原录音、表演、反应声和全片时长。比较落地与首字间隔、交接方向是否清楚、收银铃是否压过纸声。
 
-用 `node tools/comedy-study/prepare.mjs ROOT --resale --foley --takes ../agentic-animation-evidence/c706bc2b6572f2e7`，新目录走标准四步。537204b5d2b50574/foley.mp4，221 帧，−23.4 LUFS、−2.0 dBTP。自录用 --record 替代 --takes 及目录。
+用 `node tools/comedy-study/prepare.mjs ROOT --resale --foley --takes agentic-animation-evidence/c706bc2b6572f2e7`，新目录走标准四步。537204b5d2b50574/foley.mp4，221 帧，−23.4 LUFS、−2.0 dBTP。自录用 --record 替代 --takes 及目录。
 
 落杯沿用触地事件，105 ms 内衰减。44.1 kHz 单声道解码，1.41–1.43 秒峰值 −69.3 dBFS，1.43–5.35 秒与 J 的波形相关 0.99999。四句源录音一致。第一版库内纸响像持续电流，改成固定种子、短脉冲包络塑形的摩擦声。赠券场第 0.01、0.32、0.78 秒对应递出、停稳响铃和抽走。实听能分开三拍，杯声偏卡通。复看 31、140、153、190 帧。未获得独立听审，不根据音效判定观众能否认出杯主。
 

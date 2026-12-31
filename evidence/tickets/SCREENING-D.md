@@ -143,7 +143,7 @@ F 同时变更字幕和部分镜头，不能用整组反馈单独归因于字幕
 
 当前渲染器采用[新版字幕](PAYROLL.md)。有声对白的旧片重建时字幕外观会变，以下差异表是改版前的测量。
 
-保留完整工作树、依赖，以及仓库旁的 `agentic-animation-evidence/c706bc2b6572f2e7`。
+保留完整工作树、依赖，以及仓库内的 `agentic-animation-evidence/c706bc2b6572f2e7`。
 这个 1.5 MiB 的本地录音包有八条原始 WAV、两条师父求教的修订 WAV 和 SHA256SUMS。
 后两条的来源见[同画面换读法](LOCAL-REFERENCES.md)。账房对白从项目已有
 [《名册》成片](PAYROLL.md)取得。原片放在 episodes/m7-transfer/dist 下。误重渲后用 git show HEAD:episodes/m7-transfer/dist/m7-transfer.mp4 导出到新文件，核对 SHA256 为 59247a587be31610b60d1054e6becd5fa45e01ad300ef003cef6c79504d7a451 后在独立副本重建，保留改稿。
@@ -194,6 +194,6 @@ done
 全片平均差 0.0371。单靠换浏览器无法解释全部差异。编码后差异可跨帧传播，无法据此定位源帧或归因。
 旧版三片的重复渲染结果不能外推到这组。复核反馈时保留原放映文件。
 
-重建核对包位于仓库旁的 agentic-animation-evidence/2f76e57ae10fe2fa/rebuild-d.zip，
+重建核对包位于仓库内的 agentic-animation-evidence/2f76e57ae10fe2fa/rebuild-d.zip，
 含四套剧本、表演清单、预览、成片与 SHA256SUMS。压缩包 SHA-256 为
 `2f76e57ae10fe2fac2f01ba1af1e55027b7f0cf76d6bcb276c637796216ccb0b`。

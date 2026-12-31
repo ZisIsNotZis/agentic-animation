@@ -28,7 +28,7 @@ PerformanceEpisode 相机容器的 CSS will-change 提示，保留相机变换�
 SHA-256 均为 `ead68739463542b5ccb93c1c91fde00e12df95c3f66968fdd5a1bf9b814407c5`。
 这是相同输入在本机的一组结果，不保证跨机器或重新编译后字节相同。
 
-仓库旁 agentic-animation-evidence 内的 06f8140010a077bd（柜台）
+仓库内 agentic-animation-evidence 内的 06f8140010a077bd（柜台）
 和 ead68739463542b5（倒茶）各有 capture.zip 和 SHA256SUMS。
 压缩包的 frames.txt 逐帧列出 PNG 的 SHA-256，在 png 目录按哈希取图。
 reta、retb 保留提示，omita、omitb 去掉提示，drink1、drink2 为倒茶复验。
@@ -77,7 +77,7 @@ disable-partial-raster。只在显式 CPU 模式生效。不同设置下的像�
 跨浏览器版本以及重新制作清单后的精确一致性仍未证明。
 旧配置也曾两遍一致，当前样本不能估算长期失败率。
 
-仓库旁 agentic-animation-evidence/b54703c7c32017dd 的 comparisons.zip
+仓库内 agentic-animation-evidence/b54703c7c32017dd 的 comparisons.zip
 按试验名保存 frames.txt、final.mp4 及部分 PNG。frames.txt 每行是从零
 开始的帧号与编码前 PNG 的 SHA-256。key2w/190.png 是缺图反例。
 

@@ -15,12 +15,12 @@ export function pack(html, read = readFileSync) {
     if (attr === 'src') verifyMedia(path,bytes,read);
     return attr + '="data:' + (film ? 'video/mp4' : 'image/jpeg') + ';base64,' + bytes.toString('base64') + '"';
   }).replace(/href="([^"#]+)"/g, (_, path) => {
-    const link=path.match(/^\.\.\/agentic-animation-evidence\/screening-([a-z])\.html$/);
+    const link=path.match(/^agentic-animation-evidence\/screening-([a-z])\.html$/);
     if (link && Object.hasOwn(editions,link[1].toUpperCase())) {
       const page=screening(html,read,link[1].toUpperCase());
       return 'href="data:text/html;base64,'+Buffer.from(page).toString('base64')+'"';
     }
-    const archive = path.match(/^\.\.\/agentic-animation-evidence\/([a-f0-9]{16})\/cpu-reference\.zip$/);
+    const archive = path.match(/^agentic-animation-evidence\/([a-f0-9]{16})\/cpu-reference\.zip$/);
     if (archive) {
       const bytes = read(path);
       if (!verifyMedia(path,bytes,read).startsWith(archive[1])) throw Error('Archive directory mismatch: ' + path);
@@ -32,7 +32,7 @@ export function pack(html, read = readFileSync) {
       escape(basename(path)) + '</h2><pre>' + escape(read(path).toString()) + '</pre></aside>');
     return 'href="#' + id + '"';
   }).replace('</style>', 'aside{display:none}aside:target{display:block;padding:2em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>')
-    .replace('播放器读取本机仓库旁的证据目录，单独复制网页时可对照', '本页内嵌视频，离线也可查看')
+    .replace('播放器读取本机仓库内的证据目录，单独复制网页时可对照', '本页内嵌视频，离线也可查看')
     .replace('</html>', () => notes.join('') + '</html>');
 }
 
@@ -141,7 +141,7 @@ export function screening(html,read=readFileSync,trial=false) {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const html=readFileSync('dashboard.html','utf8');
   for(const [name,page] of [['screening',screening(html)],['screening-b',screening(html,readFileSync,true)],['screening-c',screening(html,readFileSync,'C')],...Object.keys(editions).map(id=>['screening-'+id.toLowerCase(),screening(html,readFileSync,id)]),['dashboard',pack(html)]]) {
-    const target='../agentic-animation-evidence/'+name+'.html';
+    const target='agentic-animation-evidence/'+name+'.html';
     const temp=target+'.'+process.pid;
     writeFileSync(temp,page);
     renameSync(temp,target);

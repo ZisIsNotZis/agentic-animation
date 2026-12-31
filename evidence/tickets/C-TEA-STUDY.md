@@ -23,7 +23,7 @@ done
 第 27 帧出水，第 58 帧停水。逐帧把手柄坐标旋转回握点的回归误差小于 0.01 px。
 手绘茶面仍小，蒸汽是渐显笔触。两人同一骨架，客人的反应偏弱。
 
-97 帧、24 fps、无音轨。仓库旁 agentic-animation-evidence/1e02ad1cee0a5501/tea.mp4
+97 帧、24 fps、无音轨。仓库内 agentic-animation-evidence/1e02ad1cee0a5501/tea.mp4
 的 SHA-256 为 `1e02ad1cee0a5501d170d2ef61f828ea18b5927d5dfcfee92f026213607fbe13`。
 
 按中英文快速开始在新建空目录依次执行 check、make、preview、render-yaml，
@@ -123,7 +123,7 @@ facing。这里恢复主人持壶，未全局修改旧片站位。第 188 帧账
 在该工程依次运行 check、make、preview、render-yaml，CPU 预览 120 帧，成片 211 帧。
 复看第 30、52、90、116、164、205 帧，试听水声、两次闻香、首次扣款、
 倒吸气和再次扣款。预览到 98 元，成片到 147 元。与看板 f1af1b5d377eaa71
-解码 PCM 相同，MP4 字节不同。仓库旁 agentic-animation-evidence/fd8bf620c9119954
+解码 PCM 相同，MP4 字节不同。仓库内 agentic-animation-evidence/fd8bf620c9119954
 保留 tea-preview.mp4、tea.mp4 和 SHA256SUMS。未验证全新系统安装。
 
 ## 两次闻香和一声倒吸气
@@ -140,7 +140,7 @@ facing。这里恢复主人持壶，未全局修改旧片站位。第 188 帧账
 新版真峰值 −7.0 dBTP。试听时鼻息与张嘴的区别更明显，仍是夸张合成音。
 尚无观众听辨或笑点数据。
 
-仓库旁 agentic-animation-evidence/223a5a77b72eefd9 存放 before.mp4
+仓库内 agentic-animation-evidence/223a5a77b72eefd9 存放 before.mp4
 （ead68739463542b5）与 steam.mp4（223a5a77b72eefd9）。首次准备自动补齐
 缺失音效。若本机留有旧版生成文件，确认未自定义后用 npm run cues 更新源库，
 再准备新工程。已有工程保留自己的音效。

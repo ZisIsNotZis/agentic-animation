@@ -116,7 +116,7 @@ test('the offline contact comparison embeds a verified JPEG without treating it 
 
 test('the offline board embeds only the verified CPU reference archive from its hash directory',()=>{
   const hash='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
-  const link='<a download="cpu-reference.zip" href="../agentic-animation-evidence/'+hash.slice(0,16)+'/cpu-reference.zip">核对包</a>';
+  const link='<a download="cpu-reference.zip" href="agentic-animation-evidence/'+hash.slice(0,16)+'/cpu-reference.zip">核对包</a>';
   const read=path=>Buffer.from(path.endsWith('SHA256SUMS')?hash+'  cpu-reference.zip\n':'abc');
   assert.match(pack(link,read),/download="cpu-reference.zip" href="data:application\/zip;base64,YWJj"/);
   assert.throws(()=>pack(link.replace(hash.slice(0,16),'0'.repeat(16)),read));

@@ -23,7 +23,7 @@
 
 ## 编码复核
 
-本机包 `../agentic-animation-evidence/fd074bd24d102966/`（相对仓库根目录）。
+本机包 `agentic-animation-evidence/fd074bd24d102966/`（相对仓库根目录）。
 `voices.mp4` SHA-256 为
 `fd074bd24d102966d99ddc8d352af22f7789f54d9303f407bcd62c5eead7f546`。
 CPU 合成 1280×720、24 fps、271 帧。全片解码通过，AAC 时长 10.742925 秒，
@@ -51,7 +51,7 @@ CPU 合成 1280×720、24 fps、271 帧。全片解码通过，AAC 时长 10.742
 古装版服装和景别更协调，合成配音的断句依然偏硬。未做观众实验。
 
 单并发 CPU，278 帧，24 fps，约 11.58 秒，−20.1 LUFS，真峰值 −1.9 dBTP。
-仓库旁文件 `agentic-animation-evidence/b9f6ef889b8bc654/master.mp4` 的 SHA-256
+仓库内文件 `agentic-animation-evidence/b9f6ef889b8bc654/master.mp4` 的 SHA-256
 为 `b9f6ef889b8bc6548a72d81098d2fd4dd0a15187549afd81043c92b375cd1d17`。
 
 ## 师父算了一笔账

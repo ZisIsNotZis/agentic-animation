@@ -42,7 +42,7 @@ fe3f08beae1d 读出两种呼吸收费，却虚构昏倒和醒来，还用后来�
 解释早先的眩晕。5a0d3c745b9f 读出免费承诺与 147 元的矛盾，误称高低杠。
 两次均认出同一蓝衣人，不能证明笑点成立。未取得参考影片或真人首看反馈。
 
-仓库旁 agentic-animation-evidence/2b2d5ec00999bcd2 内有预览、成片、
+仓库内 agentic-animation-evidence/2b2d5ec00999bcd2 内有预览、成片、
 海报和 SHA256SUMS。club.mp4 的 SHA-256 为
 `2b2d5ec00999bcd21aa08a8049e425ac259f5999c935e8fd5d49e00eed7187e1`。
 
@@ -69,7 +69,7 @@ fe3f08beae1d 读出两种呼吸收费，却虚构昏倒和醒来，还用后来�
 仅凭脸不能稳定判断角色是怕再花钱才憋气。
 
 四步通过，24 fps，475 帧，−23.5 LUFS，−1.8 dBTP。
-仓库旁 agentic-animation-evidence/b23e892db218257a 保留两种时长的输出和校验。
+仓库内 agentic-animation-evidence/b23e892db218257a 保留两种时长的输出和校验。
 club.mp4 的 SHA-256 为
 `b23e892db218257ae9b5313ff2515b838950576e6de6a03fc82ce7385dc0679e`。
 
@@ -77,7 +77,7 @@ club.mp4 的 SHA-256 为
 
 保留张嘴、鼓腮两拍，第三拍脸颊再涨大变红，瞳孔上移，另一边也出汗。
 用同一机位连续拍两次 1.95 秒的结尾。第二次只在第三拍多一块
-“呼吸计费 / 已暂停”牌子。对照短片在仓库旁 agentic-animation-evidence/0d44fc0284a718d5/pair.mp4。
+“呼吸计费 / 已暂停”牌子。对照短片在仓库内 agentic-animation-evidence/0d44fc0284a718d5/pair.mp4。
 复看第 0、14、19、20、23、38 帧及后移 47 帧的第二段，两版均两声拨弦。
 逐段比较只采用四个远离切点的采样，未做逐像素配准。
 
@@ -136,7 +136,7 @@ club.mp4 的 SHA-256 为
 
 ## 两次鼻息能看出来吗
 
-[气流版](../../../agentic-animation-evidence/e819fed7ca14fb26/club.mp4)与
+[气流版](../../agentic-animation-evidence/e819fed7ca14fb26/club.mp4)与
 [核对包里的单进程原版](SCREENING-SOURCES.md)
 从第 12.6 秒对照。重做方法见[装入实验画稿并改两处剧本](../../tools/club-study/README.md)。
 两版均为 490 帧。FFmpeg 解码到 s16le 后 SHA-256 均为
@@ -164,7 +164,7 @@ B 组为 288、308、314、316、318、320、322、324、332、359、392、396�
 
 ## 蓝衣人接住了吗
 
-[身前回球版](../../../agentic-animation-evidence/a39e0fa0af6e29b3/club.mp4)与
+[身前回球版](../../agentic-animation-evidence/a39e0fa0af6e29b3/club.mp4)与
 [核对包原版](SCREENING-SOURCES.md)都从第 2 秒起看。只在蓝衣人的
 发球调用中加入 `returnInFront: true`。原版第 69 帧切远景，随后羽球
 被身体挡住，容易把折返读成接住。新版第 61 帧仍在红手套处转向，

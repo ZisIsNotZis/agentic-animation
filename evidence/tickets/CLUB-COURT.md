@@ -117,7 +117,7 @@ PerformanceActor，在 Chromium 将左右 hand 图层的 (220,368) 经 getScreen
 
 先用默认轨迹试演（4536179e92b05273）。近景举手时肘部折到耳边，前臂像从脸后伸出。
 正式对照用 `node tools/club-study/prepare.mjs "$draft" --cheer` 后走同样四步，
-两处都使用 sweep。成片保存在仓库旁 agentic-animation-evidence/54218f55bd026c36/club.mp4。
+两处都使用 sweep。成片保存在仓库内 agentic-animation-evidence/54218f55bd026c36/club.mp4。
 比较单杠场 player 的 skeletonPose.armR.lower，按前 92 个采样与其后 27 个采样分段，
 每格依次为最大绝对折角、段内相邻采样最大变化，单位度。
 
@@ -135,7 +135,7 @@ PerformanceActor，在 Chromium 将左右 hand 图层的 (220,368) 经 getScreen
 
 ## 球托朝前
 
-`--flight` 从喝彩版准备。成片在仓库旁 agentic-animation-evidence/990185c15c229469/club.mp4。
+`--flight` 从喝彩版准备。成片在仓库内 agentic-animation-evidence/990185c15c229469/club.mp4。
 四步 CPU 制作，522 帧，21.75 秒。后八场 sceneTrack 与 E 相同。E 文件保持原样，
 旧工程用现渲染器重做也会看到转向。
 

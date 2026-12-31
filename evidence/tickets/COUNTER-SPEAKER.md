@@ -39,7 +39,7 @@
 
 I 版四片依次为 −19.9、−23.5、−23.8、−18.8 LUFS。无对白球馆片有长停顿，不据此统一抬高音量。逐句使用清单 speech 的绝对起止时间截取成片，尾补 0.4 秒静音后用 FFmpeg ebur128 测量。短语的读数受切点与静音影响，仅作相同时段的对照。师徒结尾求教约 −24.6 LUFS，保留刻意放轻的语气。账房四句在 −24.2 至 −16.6 LUFS。柜台店员收回杯子时的道谢最弱，影响下一拍的赠券动机。
 
-`node tools/comedy-study/prepare.mjs ROOT --resale --reply --takes ../agentic-animation-evidence/c706bc2b6572f2e7` 后走标准四步。成片 163757b73b848eaf/reply.mp4。仅对已知录音增益，自录工程的剧本与 --lift 相同。
+`node tools/comedy-study/prepare.mjs ROOT --resale --reply --takes agentic-animation-evidence/c706bc2b6572f2e7` 后走标准四步。成片 163757b73b848eaf/reply.mp4。仅对已知录音增益，自录工程的剧本与 --lift 相同。
 
 | 对白 | 起点（秒） | I 版 LUFS | 对照 LUFS |
 |---|---:|---:|---:|

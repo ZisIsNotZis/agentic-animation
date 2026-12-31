@@ -104,3 +104,6 @@ library/figure/_testrig/v1/
 /episodes/comedy-checkin-2shot/dist/comedy-checkin-2shot.mp4
 /episodes/comedy-checkin-2shot-b/dist/comedy-checkin-2shot-b.mp4
 /evidence/tickets/orient-same-frame-stills/*.png
+
+# Local-only screenings, recordings and private recovery material
+/agentic-animation-evidence/

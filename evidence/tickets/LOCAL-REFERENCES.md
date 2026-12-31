@@ -17,7 +17,7 @@
 
 ## 师父的原则 · 同声对照
 
-在仓库根目录设 ANIM_RENDER_DEVICE=cpu。用新目录作 D，运行 `node tools/comedy-study/prepare.mjs "$D" --cast --ink --takes ../agentic-animation-evidence/1db55d65e6623c9f`。依次运行 `npm run anim -- --cwd "$D" STEP episodes/comedy-voices/episode.yml`，STEP 取 check、make、preview、render-yaml。去掉 --ink 可重建气泡版。
+在仓库根目录设 ANIM_RENDER_DEVICE=cpu。用新目录作 D，运行 `node tools/comedy-study/prepare.mjs "$D" --cast --ink --takes agentic-animation-evidence/1db55d65e6623c9f`。依次运行 `npm run anim -- --cwd "$D" STEP episodes/comedy-voices/episode.yml`，STEP 取 check、make、preview、render-yaml。去掉 --ink 可重建气泡版。
 
 原版 ab5945e55b198dc2，新版 2afc0c1328961a3d。两片均为 24 fps、283 帧，解码为 16 kHz 单声道 WAV 的 SHA-256 同为 7c1a46a1963c979f62a2198a4eca13646b3e3f73ab9284a2e6991b88b4541160。仅替换草稿内的眉眼、怒气符号和停顿嘴形，原来显示算式的时段改为皱眉。
 

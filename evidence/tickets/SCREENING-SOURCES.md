@@ -3,7 +3,7 @@
 浏览器自动化记录指页面播放状态，不能证明扬声器出声。详见[播放对照](PLAYBACK-CLOCK.md)。
 
 师徒片用五条旧录音，柜台片用三条。它们是本机文件，未随 Git 分发。
-把仓库旁的 `agentic-animation-evidence/1db55d65e6623c9f` 整个目录
+把仓库内的 `agentic-animation-evidence/1db55d65e6623c9f` 整个目录
 一起备份。只含八条未做本轮剪辑的 WAV 和一份 SHA256SUMS，约 1.3 MiB。
 清单本身的 SHA-256 应为
 `1db55d65e6623c9f55158d3f5869b6493092771c2fcc5408fc25863c82586824`。
@@ -15,7 +15,7 @@
 FFmpeg、ffprobe 和 Rhubarb。移动录音目录后只需改第一行。
 
 ```sh
-takes="$PWD/../agentic-animation-evidence/1db55d65e6623c9f"
+takes="$PWD/agentic-animation-evidence/1db55d65e6623c9f"
 (
   set -e
   export ANIM_RENDER_DEVICE=cpu RHUBARB_PATH="$PWD/vendor/rhubarb/rhubarb"
@@ -89,7 +89,7 @@ Chrome for Testing 151.0.7922.34、Rhubarb 1.14.0，单工作进程。
 预览哈希仅记录这次结果，未做重复性断言。
 
 离线看板“同一份清单做两遍”下可下载 cpu-reference.zip，文件也在
-仓库旁 agentic-animation-evidence/a0a47a7422fd3f00。解压后可用
+仓库内 agentic-animation-evidence/a0a47a7422fd3f00。解压后可用
 `sha256sum -c SHA256SUMS` 自检。在新工程 episode.yml 所在目录执行
 `sha256sum -c /绝对路径/对应剧名/reference.sha256`，可同时检查剧本、
 预览和成片。核对包没有原始对白，仍需保留八条录音。旧放映版用于追溯

@@ -41,7 +41,7 @@
 1.6 秒内读完纸条、气泡并看到表情，还需看片复述。勿把模型当作观众。
 
 六片解码为 s16le 后 SHA-256 相同。以下按表格顺序列出本机影片，
-路径为仓库旁 agentic-animation-evidence/哈希前16位/give.mp4。
+路径为仓库内 agentic-animation-evidence/哈希前16位/give.mp4。
 
 - `c3a1c16f9fe8adc6c6f1a7ab391eb1fefdea567022770a45cd6d222ce8ca0531`
 - `2cfc73d5548876c307a513e31c4941137aa0a20be33b8c54fa4fc6942a123696`
@@ -76,7 +76,7 @@
 - 实看第 35、68、105、111、164、180 帧，重听全片，未见动作错位。
   两次交付按内容验收，文件哈希仅标识各自版本。
 
-中文软字幕样片存放于仓库旁 `agentic-animation-evidence/57393bc8ef503302/soft.mp4`。
+中文软字幕样片存放于仓库内 `agentic-animation-evidence/57393bc8ef503302/soft.mp4`。
 ffprobe 读取 AAC 和 mov_text 的语言均为 zho。提取 SRT 后三句起点为
 0、2.828、3.076 秒，末句止于 4.627 秒，与原始对白边界相差不到一毫秒。
 音频解码与送审版一致。软轨可能被播放器自动显示，默认交付仍只烧录字幕。

@@ -21,7 +21,7 @@ done
 
 ## 版本和复核
 
-本地证据根为仓库旁 agentic-animation-evidence。每版子目录用原片 SHA-256 前 16 位命名，保留原片、当版 YAML、voice 和表演清单，进入目录运行 `sha256sum -c SHA256SUMS`。复建当前版可在 prepare 后复制该版 voice 下全部 WAV 到新工程 episodes/fare/voice，跳过试音。当前试音依赖 Windows Huihui Desktop、FFmpeg 和 Praat。去掉 --directed 则使用旧版 rubberband 调速变调路径，调速变调仍有机械感，限本地审片。
+本地证据根为仓库内 agentic-animation-evidence。每版子目录用原片 SHA-256 前 16 位命名，保留原片、当版 YAML、voice 和表演清单，进入目录运行 `sha256sum -c SHA256SUMS`。复建当前版可在 prepare 后复制该版 voice 下全部 WAV 到新工程 episodes/fare/voice，跳过试音。当前试音依赖 Windows Huihui Desktop、FFmpeg 和 Praat。去掉 --directed 则使用旧版 rubberband 调速变调路径，调速变调仍有机械感，限本地审片。
 
 - 初剪 36ef73007a4923fe，102.46 秒。首次完整听审发现吸气声盖住“师父”，纸声突兀，“差、着、嗯”误读。独立读者看每两秒一帧的无声接触表，能读出罚款换船钱，误以为师父惯常打瞌睡。末段怀疑在筹第二张票但不确定，抽样也漏了最后一句。此证据不能替代连续首看。离线 Chromium 390 / 1366 宽原速各放完一次，报告丢 13 / 5 帧。
 - 修订版去掉抢词的声效，改写多音字，徒弟主动说师父那张票有了，最后掌门自己承认装睡。代价是观众更早猜到抓人，笑点更依赖等得不耐烦的掌门。保留两次打盹与饺子粥，避免解释每个人的内心。

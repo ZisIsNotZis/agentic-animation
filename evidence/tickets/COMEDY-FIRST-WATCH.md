@@ -2,7 +2,7 @@
 
 ## 看完整片
 
-在仓库根执行 `node tools/offline-board.mjs`。初看只打开仓库旁 agentic-animation-evidence 下的一页，先不看项目看板。
+在仓库根执行 `node tools/offline-board.mjs`。初看只打开仓库内 agentic-animation-evidence 下的一页，先不看项目看板。
 screening.html 是原版，screening-b.html 是[试剪版](SCREENING-SOURCES.md)。分给不同的初看者，同一个人看第二遍不能再算初看。
 本页只内嵌看板选中的两部对白片和一部无对白片，经 SHA-256 校验，不含海报、剧情介绍和旧剪辑。
 播完一支再显示同一组开放问题。允许跳过、拖动、重播。下载记录含片源哈希、

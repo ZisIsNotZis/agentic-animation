@@ -184,7 +184,7 @@ check、make、preview 和 render-yaml。用七段测试工程的开场原声
 出现“三十年”。相同录音剪去两处停顿的放映版在第 36 帧切近景。
 完整片第 144 帧仍是每日，第 145 帧换每秒，168 帧八印齐全。
 232 帧皱眉说“那”，233 帧求教，277 帧徒弟微笑。帧号从零起算。
-284 帧试片存放于仓库旁 agentic-animation-evidence/9a82e0c8d2646a6c，
+284 帧试片存放于仓库内 agentic-animation-evidence/9a82e0c8d2646a6c，
 同目录有 preview.mp4 和 SHA256SUMS。takes.mp4 的 SHA-256 为
 `9a82e0c8d2646a6c1b7b2332052418836f7d66a482735893ea4ce3ee95fd864d`。
 

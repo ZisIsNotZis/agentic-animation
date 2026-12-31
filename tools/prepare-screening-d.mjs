@@ -60,7 +60,7 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   if(!dest || dest.startsWith("--") || extra.length) throw Error('Usage: node tools/prepare-screening-d.mjs [--edition-e|--edition-f|--edition-g|--edition-h|--edition-i|--edition-j|--edition-k] NEW_ROOT [TAKES]');
   const root=resolve(dest);
   requireNew(root);
-  const takes=archive?resolve(archive):join(repo,'../agentic-animation-evidence',indexHash.slice(0,16));
+  const takes=archive?resolve(archive):join(repo,'agentic-animation-evidence',indexHash.slice(0,16));
   const replacements=verifyTakes(takes);
   verifyPayrollArchive();
   assembleScreening(root,draft=>{

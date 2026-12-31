@@ -4,7 +4,7 @@
 [分开收拍](CLUB-COURT.md)，保留以整屏暂停费账单结束的结构。
 检验两条路线，一条让计费继续升级，另一条让人物演完最后一响。
 
-|准备参数|仓库旁 agentic-animation-evidence 下的成片|帧数|最后一拍|
+|准备参数|仓库内 agentic-animation-evidence 下的成片|帧数|最后一拍|
 |---|---|---:|---|
 |--follow|5c5dd5619cf7abba/club.mp4|522|切到合计 196 元的账单|
 |--trap|01e16cb55f8d70b0/trap.mp4|562|憋气被扣 49 元，吸气又收恢复费，合计 245 元|

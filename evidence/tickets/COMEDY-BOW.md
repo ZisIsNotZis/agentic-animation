@@ -1,6 +1,6 @@
 # 师父的原则 · 同声对照
 
-本机证据包在仓库旁的 `agentic-animation-evidence/c2b3ff54c5bc692a/`。
+本机证据包在仓库内的 `agentic-animation-evidence/c2b3ff54c5bc692a/`。
 用包内的 `sha256sum -c SHA256SUMS` 核对文件。原片仍在原处。
 
 | 文件 | SHA-256 |

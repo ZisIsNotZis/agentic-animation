@@ -22,7 +22,7 @@ done
 复看 0、18、25、32、39、49、59、69、91 帧，完整圆周在画内，
 旁观者举手。双手侧投影重叠，无法从画面分别判定两只手的抓握。
 片尾脚尖看似贴垫，转体仍较僵硬。试听只有持续音，未配对白。
-仓库旁 agentic-animation-evidence/1d7b5e04d49e4e82/bar.mp4 的 SHA-256 为
+仓库内 agentic-animation-evidence/1d7b5e04d49e4e82/bar.mp4 的 SHA-256 为
 `1d7b5e04d49e4e82ca9d3b673b358eea2a37c84213566a3b1ac652c6ea84f9dd`。
 
 ## 屈膝与接触

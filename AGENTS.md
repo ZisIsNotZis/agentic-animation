@@ -32,16 +32,16 @@
 完整 CPU 制作路径，四短片 K 保留。分支 feature/cpu-animation-workflow，工作流独立于 main。试作与复现补丁本地保存。公开版从 ANIM_MODEL_ENDPOINTS 注入地址。还差四块版 599 项测试、类型检查、标准冒烟、差异检查通过。WSL 高并发读盘报内存不足时使用 taskset 限制 npm test 在 1 个可用 CPU 上（3 核也曾 ENOMEM）。累计多版试剪、数百万 token，不再靠零散微调、重复抽帧投票、加工具推进。
 
 - 用户已看完 K，要求尝试长故事。先读[K 反馈及参考片连续段落](evidence/tickets/SCREENING-K-RESPONSE.md)。已核对四片，按摘要去重。与[A 记录](evidence/tickets/SCREENING-A-RESPONSE.md)可能同人。师徒熟悉且认可，保留轻声求教。柜台从 A 不懂到 K 主动猜店员故意掉杯送券，保留人物的可疑好意。球馆认可画面和小故事，酝酿不足，运动未逐项验收。账房回看仍不懂两人职责，判失败，优先于无声分段复述。
-- 当前两部连续故事在仓库旁 ../agentic-animation-evidence/dashboard.html 首页。先看[还差四块](tools/quota-study/README.md)，6a4bcab414665b72/quota.mp4，104 秒。周总挖人，捡杯得券，躲收费到主动凑单，开头的杯子同时回收两条线。保留 K 球馆十场。自审最强是免费反成障碍。首版无声读者漏掉开场挖人，结尾误读买人。修订让周总按沉默找错人，补喊声，收据列保温杯。另一位无声读者记住挖人和凑单，仍混淆杯子归属与闻茶。[结尾交杯对照](tools/quota-study/README.md)已渲染。杯子仍挡在前台胸前，双人景削弱惊讶反应，保留原版。用户已签收此版首看，认可周总连续吃亏的喜感。尚缺从踢馆到服气的铺垫及更鲜明的表情，不能将这次签收外推至交杯版、追看意愿或小模型能力。核查细节和重建见试作文档。
+- 当前两部连续故事在仓库内 agentic-animation-evidence/dashboard.html 首页。先看[还差四块](tools/quota-study/README.md)，6a4bcab414665b72/quota.mp4，104 秒。周总挖人，捡杯得券，躲收费到主动凑单，开头的杯子同时回收两条线。保留 K 球馆十场。自审最强是免费反成障碍。首版无声读者漏掉开场挖人，结尾误读买人。修订让周总按沉默找错人，补喊声，收据列保温杯。另一位无声读者记住挖人和凑单，仍混淆杯子归属与闻茶。[结尾交杯对照](tools/quota-study/README.md)已渲染。杯子仍挡在前台胸前，双人景削弱惊讶反应，保留原版。用户已签收此版首看，认可周总连续吃亏的喜感。尚缺从踢馆到服气的铺垫及更鲜明的表情，不能将这次签收外推至交杯版、追看意愿或小模型能力。核查细节和重建见试作文档。
 - [船钱试作](tools/fare-study/README.md)，da016906e997678f/fare.mp4，95 秒。保住债、饺子和第二张票的关系。叫醒伸手、掌门抢先开门，借钱和叫回用 halfway 与 backward 呼应。仍多正面并排，孤立特写易误读成争执。两片都有分句原声包，本机单源试音偏平，不能靠再调音高或多切镜头解决。目标让陌生观众先关心人物，再读懂他改变选择的原因。参考正片会让同一规则反复改变处境，小剧场可借用既有人物关系。判断下一稿先问上场的选择如何逼出下场的行动，别靠头衔、解释或多加秒数。自行完成整片审美、因果、声音、表演复核。用户时间有限，复用反馈，不逐版要求复审。《船钱》真人笑点与追看意愿保留未知，不能代签。
-- 仓库旁 ../agentic-animation-evidence/ 存放实物。放映页、离线打包器和 K 重建都依赖这个相对路径。将来迁移须同步修改引用、验证素材摘要和重建、重开放映与导出，现保持原位。screening-k.html 四片约 54 秒，screening-k-offline.zip 已核验，dashboard.html 含剧透。保留 A–J。J 整合柜台 --reply 和球馆 --savor，K 仅换账房 --nap。旧版对照见下。K 真人原生播放未观察到掉帧，其他环境仍有[丢帧记录](evidence/tickets/PLAYBACK-CLOCK.md)，可选 Web Audio。指定模型仅收图文，不能独立听审。J 空目录重建四剧本及 16 个音频文件逐字节一致。
+- 仓库内 agentic-animation-evidence/ 存放实物。放映页、离线打包器和 K 重建都依赖这个相对路径。将来迁移须同步修改引用、验证素材摘要和重建、重开放映与导出，现保持原位。screening-k.html 四片约 54 秒，screening-k-offline.zip 已核验，dashboard.html 含剧透。保留 A–J。J 整合柜台 --reply 和球馆 --savor，K 仅换账房 --nap。旧版对照见下。K 真人原生播放未观察到掉帧，其他环境仍有[丢帧记录](evidence/tickets/PLAYBACK-CLOCK.md)，可选 Web Audio。指定模型仅收图文，不能独立听审。J 空目录重建四剧本及 16 个音频文件逐字节一致。
 
 ## 恢复与验证
 
 - [文档地图](docs/INDEX.md) → [问题](docs/1_PROBLEM.md)、[目标依据](docs/2_GOAL.md)、[要求](docs/3_REQUIREMENT.md)、[使用](docs/4_USECASE.md)。[路线图](docs/0_ROADMAP.md)保留用户原裁决、分项验收、技术依赖与未结事项，按需查，不按历史包顺序重跑。过程技能在 .agents/skills/，跨子系统先读 .agents/skills/agentic-animation/SKILL.md。第三方技能只读，长期 Agent 经验归 .agents/knowledge/。
 - [放映与版本](evidence/tickets/SCREENING-D.md)、[参考片观察](evidence/tickets/LOCAL-REFERENCES.md)、[师徒](evidence/tickets/COMEDY-SPEECH.md)、[柜台](evidence/tickets/COUNTER-SPEAKER.md)、[球馆](evidence/tickets/CLUB-ENDING.md)、[账房](evidence/tickets/PAYROLL.md)、[自录](evidence/tickets/LOCAL-RECORDINGS.md)。ref/ 为用户参考，学习表达原则，勿复制作品、角色、音乐或未授权素材。
 - 从仓库根运行。先查 Node 依赖、FFmpeg 含 rubberband、ffprobe、Rhubarb、Chromium 和中文字体。Linux 可设 ANIM_RENDER_DEVICE=cpu，RHUBARB_PATH 指向仓库 vendor/rhubarb/rhubarb，ANIM_BROWSER 指向可执行 Chromium。临时文件放 /tmp 或原生 Linux 临时目录，跨会话不可依赖。
-- 四片重建用 `node tools/prepare-screening-d.mjs --edition-k "$root"`，root 是仓库外尚不存在的路径。需相邻证据目录 c706bc2b6572f2e7 原声包及原始 episodes/m7-transfer/dist/m7-transfer.mp4。缺失先查摘要和原件，勿覆盖。组装报错修复后重试原路径。成功后保留项目，只重做受影响步骤。
+- 四片重建用 `node tools/prepare-screening-d.mjs --edition-k "$root"`，root 是仓库外尚不存在的路径。需本地证据目录 c706bc2b6572f2e7 原声包及原始 episodes/m7-transfer/dist/m7-transfer.mp4。缺失先查摘要和原件，勿覆盖。组装报错修复后重试原路径。成功后保留项目，只重做受影响步骤。
 - 对 comedy-voices、resale、club、payroll 各用 `npm run anim -- --cwd "$root/$name" "$step" "episodes/$name/episode.yml"`。step 按上述四步。首次制作、换稿录音见 [中文入口](README.zh-CN.md) 和 [管线](docs/9_PIPELINE.md)。按清单、解码音频和画面比较复现性，编码字节可能不同。
 - dashboard.html 是静态源，证据更新后跑 `node tools/offline-board.mjs` 打包，断网验证观看、对照与导出。面向人说明价值、原理、实物、投入、风险、未解和下一步。只呈现摘要，状态随本文件更新，禁凭据与私密原文。
 

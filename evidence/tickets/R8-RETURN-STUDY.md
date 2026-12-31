@@ -25,7 +25,7 @@ done
 九次位移警告发生在回球后的高速下落和弹跳，保留原阈值。
 本次仅为可见回球试片，原发球的认可不延伸到这次试作。
 
-135 帧，24 fps，无对白。仓库旁 agentic-animation-evidence/a71b51ceb13744f8/return.mp4
+135 帧，24 fps，无对白。仓库内 agentic-animation-evidence/a71b51ceb13744f8/return.mp4
 的 SHA-256 为 `a71b51ceb13744f81f02433e6922009f4eac477a622d24ba76e97c6ba56d9a4d`。
 
 ## 拍柄和落点
@@ -167,7 +167,7 @@ caec6e03d13b957c、b32d124a91c13ae9、eb8c5d8f4be21c19。
 | 2.32 | 2.547 | 4.125 | 1397.94 | 8 | 35991661438a769b |
 | 2.40 | 2.582 | 4.125 | 1379.05 | 7 | 9c8db289208f6554 |
 
-各目录位于仓库旁 agentic-animation-evidence，影片名 hits.mp4，
+各目录位于仓库内 agentic-animation-evidence，影片名 hits.mp4，
 同目录 SHA256SUMS 可验证。主片前 63 个羽球采样与上一节相同。
 
 同模型同问题复核。43dc5c06ce9a 冒烟认出衣色。取 57、59 至 64、
